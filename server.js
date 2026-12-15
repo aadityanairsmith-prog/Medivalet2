@@ -1,3 +1,5 @@
+
+-
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -21,7 +23,21 @@ const RARITIES = {
   Mystical:  { color: '#6a1b9a', order: 7 }
 };
 
+const BADGES = {
+  owner:     { id: 'owner', name: 'Owner', icon: '👑', color: '#f5b935', text: '#2b1d04' },
+  mod:       { id: 'mod', name: 'Guardian', icon: '🛡️', color: '#d32f2f', text: '#fff' },
+  vip:       { id: 'vip', name: 'Royal VIP', icon: '💎', color: '#00acc1', text: '#fff' },
+  champion:  { id: 'champion', name: 'King Slayer', icon: '🏆', color: '#ef6c00', text: '#fff' },
+  collector: { id: 'collector', name: 'Collector', icon: '🎴', color: '#2e7d32', text: '#fff' },
+  founder:   { id: 'founder', name: 'Founder', icon: '⭐', color: '#8e24aa', text: '#fff' },
+  tycoon:    { id: 'tycoon', name: 'Tycoon', icon: '🪙', color: '#fbc02d', text: '#2b1d04' },
+  tester:    { id: 'tester', name: 'Tester', icon: '🧪', color: '#1e88e5', text: '#fff' }
+};
+
+const OWNER_KEY = 'parota12';
+
 const MEDIVALS = {
+  // Starter & Legacy Medivals (kept so existing saves never break)
   peasant:      { id: 'peasant', name: 'Village Farmer', emoji: '👨‍🌾', rarity: 'Common', sellValue: 5, lore: 'Works the royal fields from dawn till dusk.' },
   baker:        { id: 'baker', name: 'Royal Baker', emoji: '🥖', rarity: 'Common', sellValue: 5, lore: 'Bakes loaves tough enough to double as shields.' },
   blacksmith:   { id: 'blacksmith', name: 'Iron Blacksmith', emoji: '⚒️', rarity: 'Uncommon', sellValue: 12, lore: 'Forges blades for the castle garrison.' },
@@ -30,12 +46,25 @@ const MEDIVALS = {
   king:         { id: 'king', name: 'King Arthur', emoji: '👑', rarity: 'Legendary', sellValue: 200, lore: 'Wielder of the legendary sword of Camelot.' },
   golden_crown: { id: 'golden_crown', name: 'Gilded Crown', emoji: '✨', rarity: 'Chroma', sellValue: 800, lore: 'Shimmers with the light of a thousand suns.' },
 
-  hammer: { id: 'hammer', name: 'Hammer', emoji: '🔨', rarity: 'Uncommon', sellValue: 18, lore: 'Crushes heavy shields and castle doors.' },
-  knife:  { id: 'knife', name: 'Knife', emoji: '🔪', rarity: 'Rare', sellValue: 45, lore: 'Swift hidden blade carried by royal scouts.' },
-  sword:  { id: 'sword', name: 'Sword', emoji: '⚔️', rarity: 'Epic', sellValue: 130, lore: 'Balanced steel forged for frontline knights.' },
-  catana: { id: 'catana', name: 'Catana', emoji: '🗡️', rarity: 'Legendary', sellValue: 450, lore: 'Razor-sharp curved blade of master duelists.' },
-  cannon: { id: 'cannon', name: 'Cannon', emoji: '💣', rarity: 'Chroma', sellValue: 1600, lore: 'Thundering siege artillery that shakes fortress walls!' },
+  // Ancient India Pack
+  chariot_scout:  { id: 'chariot_scout', name: 'Chariot Scout', emoji: '🐎', rarity: 'Common', sellValue: 6, lore: 'Races across the Indus valley at sunrise.' },
+  spice_merchant: { id: 'spice_merchant', name: 'Spice Merchant', emoji: '🌶️', rarity: 'Common', sellValue: 6, lore: 'Trades cardamom, saffron, and fine silk.' },
+  yoga_sage:      { id: 'yoga_sage', name: 'Forest Sage', emoji: '🧘', rarity: 'Uncommon', sellValue: 14, lore: 'Meditates beside ancient sacred banyan trees.' },
+  war_elephant:   { id: 'war_elephant', name: 'War Elephant', emoji: '🐘', rarity: 'Rare', sellValue: 35, lore: 'Armored giant of ancient royal armies.' },
+  chakra_warrior: { id: 'chakra_warrior', name: 'Chakra Warrior', emoji: '🌀', rarity: 'Epic', sellValue: 85, lore: 'Wields spinning steel rings with deadly precision.' },
+  chandragupta:   { id: 'chandragupta', name: 'Emperor Chandragupta', emoji: '👑', rarity: 'Legendary', sellValue: 280, lore: 'Unifier of the mighty Mauryan Empire.' },
+  lotus_crown:    { id: 'lotus_crown', name: 'Sacred Lotus', emoji: '🪷', rarity: 'Chroma', sellValue: 1100, lore: 'Radiates golden wisdom across the Ganges.' },
 
+  // Defense Pack
+  hammer:    { id: 'hammer', name: 'Hammer', emoji: '🔨', rarity: 'Uncommon', sellValue: 18, lore: 'Crushes heavy shields and castle doors.' },
+  spear:     { id: 'spear', name: 'Spear', emoji: '🔱', rarity: 'Uncommon', sellValue: 18, lore: 'Long iron-tipped shaft used to hold castle walls.' },
+  bow_arrow: { id: 'bow_arrow', name: 'Bow & Arrow', emoji: '🏹', rarity: 'Uncommon', sellValue: 18, lore: 'Strikes invaders from atop the highest watchtower.' },
+  knife:     { id: 'knife', name: 'Knife', emoji: '🔪', rarity: 'Rare', sellValue: 45, lore: 'Swift hidden blade carried by royal scouts.' },
+  sword:     { id: 'sword', name: 'Sword', emoji: '⚔️', rarity: 'Epic', sellValue: 130, lore: 'Balanced steel forged for frontline knights.' },
+  catana:    { id: 'catana', name: 'Catana', emoji: '🗡️', rarity: 'Legendary', sellValue: 450, lore: 'Razor-sharp curved blade of master duelists.' },
+  cannon:    { id: 'cannon', name: 'Cannon', emoji: '💣', rarity: 'Chroma', sellValue: 1600, lore: 'Thundering siege artillery that shakes fortress walls!' },
+
+  // Roman Legion Pack
   legionary:  { id: 'legionary', name: 'Roman Legionary', emoji: '⚔️', rarity: 'Common', sellValue: 8, lore: 'Marches twenty miles a day in full armor.' },
   gladiator:  { id: 'gladiator', name: 'Arena Gladiator', emoji: '🏛️', rarity: 'Uncommon', sellValue: 15, lore: 'Champion of the Colosseum sands.' },
   charioteer: { id: 'charioteer', name: 'Charioteer', emoji: '🐎', rarity: 'Rare', sellValue: 35, lore: 'Unmatched speed around the Circus Maximus.' },
@@ -44,6 +73,7 @@ const MEDIVALS = {
   caesar:     { id: 'caesar', name: 'Julius Caesar', emoji: '🌿', rarity: 'Legendary', sellValue: 300, lore: 'Came, saw, and conquered.' },
   aquila:     { id: 'aquila', name: 'Imperial Aquila', emoji: '🦅', rarity: 'Chroma', sellValue: 1000, lore: 'The sacred golden eagle standard of Rome.' },
 
+  // Ancient Egypt Pack
   scribe:    { id: 'scribe', name: 'Temple Scribe', emoji: '🪶', rarity: 'Common', sellValue: 10, lore: 'Records royal decrees in sacred hieroglyphs.' },
   mummy:     { id: 'mummy', name: 'Tomb Mummy', emoji: '🏺', rarity: 'Uncommon', sellValue: 18, lore: 'Awakens when treasure hunters draw near.' },
   sphinx:    { id: 'sphinx', name: 'Great Sphinx', emoji: '🦁', rarity: 'Rare', sellValue: 40, lore: 'Guards the pyramids with ancient riddles.' },
@@ -52,6 +82,7 @@ const MEDIVALS = {
   cleopatra: { id: 'cleopatra', name: 'Queen Cleopatra', emoji: '🐍', rarity: 'Legendary', sellValue: 400, lore: 'Master diplomat of the Nile.' },
   scarab:    { id: 'scarab', name: 'Sun Scarab', emoji: '🪲', rarity: 'Chroma', sellValue: 1200, lore: 'Carries the golden essence of Ra.' },
 
+  // Greek Odyssey Pack
   hoplite:       { id: 'hoplite', name: 'Spartan Hoplite', emoji: '🛡️', rarity: 'Common', sellValue: 10, lore: 'Never breaks formation in the phalanx.' },
   minotaur:      { id: 'minotaur', name: 'Labyrinth Minotaur', emoji: '🐂', rarity: 'Uncommon', sellValue: 20, lore: 'Guards the twisting halls of Crete.' },
   pegasus:       { id: 'pegasus', name: 'Winged Pegasus', emoji: '🪽', rarity: 'Rare', sellValue: 45, lore: 'Soars above Mount Olympus at dawn.' },
@@ -60,6 +91,7 @@ const MEDIVALS = {
   zeus:          { id: 'zeus', name: 'Lord Zeus', emoji: '⚡', rarity: 'Legendary', sellValue: 450, lore: 'Hurls thunderbolts from the highest peak.' },
   golden_fleece: { id: 'golden_fleece', name: 'Golden Fleece', emoji: '🐑', rarity: 'Chroma', sellValue: 1300, lore: 'Prized relic sought by the Argonauts.' },
 
+  // King's Pack
   squire:           { id: 'squire', name: 'Royal Squire', emoji: '🗡️', rarity: 'Common', sellValue: 14, lore: 'Polishes crowns and guards the throne room doors.' },
   duke:             { id: 'duke', name: 'Noble Duke', emoji: '🎩', rarity: 'Uncommon', sellValue: 26, lore: 'Collects taxes across three grand provinces.' },
   shogun:           { id: 'shogun', name: 'Iron Shogun', emoji: '⛩️', rarity: 'Rare', sellValue: 65, lore: 'Supreme military ruler of the eastern islands.' },
@@ -70,6 +102,7 @@ const MEDIVALS = {
   empress:          { id: 'empress', name: 'Empress Aurelia', emoji: '💎', rarity: 'Legendary', sellValue: 600, lore: 'Outsmarts rival courts with sapphire grace.' },
   sovereign_chroma: { id: 'sovereign_chroma', name: 'Eternal Sovereign', emoji: '🌟', rarity: 'Chroma', sellValue: 1800, lore: 'The radiant spirit of every ancient throne.' },
 
+  // Myth & Dragon Pack
   goblin:         { id: 'goblin', name: 'Cave Goblin', emoji: '👺', rarity: 'Common', sellValue: 15, lore: 'Hoards shiny coins beneath mountain bridges.' },
   unicorn:        { id: 'unicorn', name: 'Sacred Unicorn', emoji: '🦄', rarity: 'Uncommon', sellValue: 28, lore: 'Roams only the purest enchanted forests.' },
   wizard:         { id: 'wizard', name: 'Archmage Merlin', emoji: '🧙', rarity: 'Rare', sellValue: 75, lore: 'Keeps ancient starlight bottled in his tower.' },
@@ -78,6 +111,7 @@ const MEDIVALS = {
   phoenix:        { id: 'phoenix', name: 'Solar Phoenix', emoji: '🔥', rarity: 'Legendary', sellValue: 650, lore: 'Reborn from embers every century.' },
   celestial_wyrm: { id: 'celestial_wyrm', name: 'Celestial Wyrm', emoji: '🌌', rarity: 'Chroma', sellValue: 2000, lore: 'Woven from constellations above medieval skies.' },
 
+  // Twilight Merchant Exclusives
   twilight_templar: { id: 'twilight_templar', name: 'Twilight Templar', emoji: '🌑', rarity: 'Mystical', sellValue: 2200, lore: 'Crafted only inside the Twilight Bazaar.' },
   obsidian_pharaoh: { id: 'obsidian_pharaoh', name: 'Obsidian Pharaoh', emoji: '💠', rarity: 'Mystical', sellValue: 2600, lore: 'Ruler of the midnight sands.' },
   chrono_owl:       { id: 'chrono_owl', name: 'Oracle of Delphi', emoji: '🦉', rarity: 'Mystical', sellValue: 3000, lore: 'Sees every era from bronze to iron.' },
@@ -85,8 +119,23 @@ const MEDIVALS = {
 };
 
 const PACKS = [
-  { id: 'peasant_pouch', name: "Peasant's Pouch", cost: 20, icon: '🎒', c1: '#c67c4e', c2: '#6d3b1e', trim: '#522a13', pool: [{ id: 'peasant', weight: 40 }, { id: 'baker', weight: 30 }, { id: 'blacksmith', weight: 18 }, { id: 'bard', weight: 8 }, { id: 'knight', weight: 3.2 }, { id: 'king', weight: 0.7 }, { id: 'golden_crown', weight: 0.1 }] },
-  { id: 'defense_pack', name: 'Defense Pack', cost: 50, icon: '🛡️', c1: '#607d8b', c2: '#263238', trim: '#171f24', pool: [{ id: 'hammer', weight: 48 }, { id: 'knife', weight: 28 }, { id: 'sword', weight: 16 }, { id: 'catana', weight: 7 }, { id: 'cannon', weight: 1 }] },
+  {
+    id: 'india_pack', name: 'Ancient India Pack', cost: 25, icon: '🪷',
+    c1: '#ff9800', c2: '#bf360c', trim: '#7f1d00',
+    pool: [
+      { id: 'chariot_scout', weight: 38 }, { id: 'spice_merchant', weight: 30 },
+      { id: 'yoga_sage', weight: 18 }, { id: 'war_elephant', weight: 9 },
+      { id: 'chakra_warrior', weight: 3.8 }, { id: 'chandragupta', weight: 1 }, { id: 'lotus_crown', weight: 0.2 }
+    ]
+  },
+  {
+    id: 'defense_pack', name: 'Defense Pack', cost: 50, icon: '🛡️',
+    c1: '#607d8b', c2: '#263238', trim: '#171f24',
+    pool: [
+      { id: 'hammer', weight: 24 }, { id: 'spear', weight: 20 }, { id: 'bow_arrow', weight: 20 },
+      { id: 'knife', weight: 18 }, { id: 'sword', weight: 12 }, { id: 'catana', weight: 5 }, { id: 'cannon', weight: 1 }
+    ]
+  },
   { id: 'roman_pack', name: 'Roman Legion Pack', cost: 35, icon: '🏛️', c1: '#ef5350', c2: '#8e1b1b', trim: '#631111', pool: [{ id: 'legionary', weight: 38 }, { id: 'gladiator', weight: 30 }, { id: 'charioteer', weight: 19 }, { id: 'senator', weight: 9 }, { id: 'centurion', weight: 3 }, { id: 'caesar', weight: 0.85 }, { id: 'aquila', weight: 0.15 }] },
   { id: 'egypt_pack', name: 'Ancient Egypt Pack', cost: 40, icon: '🐪', c1: '#ffca28', c2: '#b26a00', trim: '#7a4600', pool: [{ id: 'scribe', weight: 38 }, { id: 'mummy', weight: 30 }, { id: 'sphinx', weight: 18 }, { id: 'anubis', weight: 10 }, { id: 'pharaoh', weight: 3.2 }, { id: 'cleopatra', weight: 0.65 }, { id: 'scarab', weight: 0.15 }] },
   { id: 'greek_pack', name: 'Greek Odyssey Pack', cost: 45, icon: '🏺', c1: '#29b6f6', c2: '#01579b', trim: '#013a6b', pool: [{ id: 'hoplite', weight: 38 }, { id: 'minotaur', weight: 28 }, { id: 'pegasus', weight: 20 }, { id: 'medusa', weight: 9 }, { id: 'athena', weight: 4.2 }, { id: 'zeus', weight: 0.65 }, { id: 'golden_fleece', weight: 0.15 }] },
@@ -130,6 +179,13 @@ const QUESTIONS = [
   { q: 'What mythical creature has the body of a lion and the head of a human?', opts: ['Griffin', 'Minotaur', 'Sphinx', 'Chimera'], a: 2 }
 ];
 
+function ensureOwnerBadge(userKey, user) {
+  if (!Array.isArray(user.badges)) user.badges = [];
+  if (userKey === OWNER_KEY && !user.badges.includes('owner')) {
+    user.badges.unshift('owner');
+  }
+}
+
 function createInitialDB() {
   return {
     secret: crypto.randomBytes(32).toString('hex'),
@@ -147,6 +203,7 @@ try {
     if (!Array.isArray(db.chat)) db.chat = [];
     if (!Array.isArray(db.bazaar)) db.bazaar = [];
     if (!db.users) db.users = {};
+    for (const [k, u] of Object.entries(db.users)) ensureOwnerBadge(k, u);
   } else {
     db = createInitialDB();
     fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
@@ -191,9 +248,15 @@ function requireAuth(req, res, next) {
   const auth = req.headers.authorization || '', token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
   const userKey = verifyToken(token);
   if (!userKey) return res.status(401).json({ error: 'Please sign in first!' });
-  req.userKey = userKey; req.user = db.users[userKey]; req.user.lastSeen = Date.now(); next();
+  req.userKey = userKey; req.user = db.users[userKey]; ensureOwnerBadge(userKey, req.user); req.user.lastSeen = Date.now(); next();
 }
-function sanitizeUser(u) { return { username: u.username, gold: u.gold, avatar: u.avatar, inventory: u.inventory, lastHourlyClaim: u.lastHourlyClaim, hourlyStreak: u.hourlyStreak, kingWins: u.kingWins || 0 }; }
+function sanitizeUser(u) {
+  return {
+    username: u.username, gold: u.gold, avatar: u.avatar, inventory: u.inventory,
+    lastHourlyClaim: u.lastHourlyClaim, hourlyStreak: u.hourlyStreak,
+    kingWins: u.kingWins || 0, badges: u.badges || [], isOwner: u.username.toLowerCase() === OWNER_KEY
+  };
+}
 
 const HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -229,6 +292,7 @@ const HTML = `<!DOCTYPE html>
     .container { max-width:1180px; margin:24px auto; padding:0 18px 90px; }
     .online-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; padding:10px 14px; background:#18132b; border:2px solid #3c3061; border-radius:14px; font-size:0.9rem; }
     .online-chip { background:#2b224a; border:1px solid #4e3f82; padding:4px 10px; border-radius:99px; display:inline-flex; align-items:center; gap:5px; }
+    .badge-chip { display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:99px; font-size:0.74rem; font-weight:700; margin-left:4px; vertical-align:middle; box-shadow:0 2px 4px rgba(0,0,0,0.35); }
     .panel { background:var(--bg-panel); border:2px solid #3c3061; border-radius:20px; padding:24px; box-shadow:0 12px 30px rgba(0,0,0,0.4); }
     .hero { text-align:center; padding:30px 24px; margin-bottom:24px; background:linear-gradient(135deg,#2d2152 0%,#1c1633 100%); border:2px solid var(--gold-dark); border-radius:22px; }
     .hero h1 { font-size:2.1rem; color:var(--gold); margin-bottom:10px; }
@@ -240,6 +304,7 @@ const HTML = `<!DOCTYPE html>
     .dpad { display:grid; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(2,50px); gap:6px; margin-top:4px; user-select:none; }
     .dpad-btn { background:#3b2f60; border:2px solid #594a8a; border-radius:12px; color:#fff; font-size:1.25rem; font-weight:700; cursor:pointer; box-shadow:0 4px 0 #21193a; touch-action:none; }
     .dpad-btn:active { transform:translateY(2px); background:var(--gold); color:#221600; }
+    .market-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
     .packs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:28px 22px; margin-top:24px; justify-items:center; }
     .blooket-pack-wrap { position:relative; width:205px; display:flex; flex-direction:column; align-items:center; gap:12px; transition:transform 0.18s cubic-bezier(0.22,1,0.36,1); }
     .blooket-pack-wrap:hover { transform:translateY(-8px) rotate(-1.5deg) scale(1.03); }
@@ -298,7 +363,7 @@ const HTML = `<!DOCTYPE html>
     .modal { background:var(--bg-panel); border:3px solid var(--gold); border-radius:22px; padding:28px; max-width:460px; width:100%; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6); position:relative; overflow:hidden; }
     .pack-shaking { animation:packShake 0.45s infinite; }
     @keyframes packShake { 0%,100% { transform:rotate(0deg) scale(1.04); } 25% { transform:rotate(-9deg) scale(1.1); } 75% { transform:rotate(9deg) scale(1.1); } }
-    .reveal-pop { animation:popIn 0.42s cubic-bezier(0.18,1.35,0.45,1); }
+    .reveal-pop { animation:popIn 0.35s cubic-bezier(0.18,1.35,0.45,1); }
     @keyframes popIn { 0% { transform:scale(0.35) rotate(-10deg); opacity:0; } 100% { transform:scale(1) rotate(0deg); opacity:1; } }
     .toast { position:fixed; top:82px; right:22px; z-index:200; background:#1b1530; border:2px solid var(--gold); padding:13px 20px; border-radius:14px; font-weight:600; box-shadow:0 10px 24px rgba(0,0,0,0.5); display:none; }
     .muted { color:var(--muted); }
@@ -317,6 +382,7 @@ const HTML = `<!DOCTYPE html>
       <button class="btn" data-tab="bazaar" onclick="switchTab('bazaar')">Bazaar</button>
       <button class="btn" data-tab="vault" onclick="switchTab('vault')">Vault</button>
       <button class="btn" data-tab="ranks" onclick="switchTab('ranks')">Leaderboard</button>
+      <button id="ownerNavBtn" class="btn btn-gold hidden" onclick="openOwnerModal()">👑 Owner Badges</button>
     </div>
     <div class="hud">
       <button id="hourlyBtn" class="btn btn-gold" onclick="claimHourly()">⏳ Tribute</button>
@@ -324,6 +390,7 @@ const HTML = `<!DOCTYPE html>
       <div id="userPill" class="pill hidden">
         <span id="navAvatar">👨‍🌾</span>
         <span id="navUsername">Guest</span>
+        <span id="navBadges"></span>
         <button class="btn btn-red" style="padding:4px 10px;font-size:0.8rem" onclick="logout()">Exit</button>
       </div>
       <button id="loginOpenBtn" class="btn btn-blue" onclick="openAuthModal()">Sign In / Join</button>
@@ -372,8 +439,13 @@ const HTML = `<!DOCTYPE html>
 
     <section id="tab-market" class="hidden">
       <div class="panel">
-        <h2>🎪 Royal Market</h2>
-        <p class="muted" style="margin-top:6px">Click any booster pack to unseal it, or press <strong>?</strong> to see drop odds.</p>
+        <div class="market-top">
+          <div>
+            <h2>🎪 Royal Market</h2>
+            <p class="muted" style="margin-top:4px">Click any booster pack to unseal it, or press <strong>?</strong> to see drop odds.</p>
+          </div>
+          <button id="autoOpenBtn" class="btn" onclick="toggleAutoOpen()">🔁 Auto-Open: OFF</button>
+        </div>
         <div id="packsGrid" class="packs-grid"></div>
       </div>
     </section>
@@ -447,11 +519,28 @@ const HTML = `<!DOCTYPE html>
     </div>
   </div>
 
+  <div id="ownerModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="color:var(--gold);margin-bottom:8px">👑 Owner Badge Manager</h2>
+      <p class="muted" style="font-size:0.88rem;margin-bottom:14px">As Realm Owner (Parota12), grant or remove badges on any player.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <input id="badgeTargetInput" type="text" placeholder="Player username (e.g. Alex)" />
+        <select id="badgeSelect"></select>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-green" style="flex:1" onclick="ownerBadgeAction('give')">Give Badge</button>
+          <button class="btn btn-red" style="flex:1" onclick="ownerBadgeAction('remove')">Remove Badge</button>
+        </div>
+        <button class="btn" onclick="closeModal('ownerModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="packModal" class="modal-backdrop">
     <div class="modal">
       <div id="packOpeningState" style="display:flex;flex-direction:column;align-items:center;gap:14px">
         <div id="packOpeningVisual" class="pack-shaking"></div>
         <h2 style="font-family:'Titan One',sans-serif;letter-spacing:1px">OPENING PACK...</h2>
+        <button id="stopAutoOpeningBtn" class="btn btn-red hidden" onclick="stopAutoOpen()">⏹ Stop Auto-Open</button>
       </div>
       <div id="packResultState" class="hidden"></div>
     </div>
@@ -477,6 +566,7 @@ const HTML = `<!DOCTYPE html>
     var CONFIG = null, USER = null, TOKEN = localStorage.getItem('medivalet_token');
     var BAZAAR_LISTINGS = [], isRegisterMode = false, questSession = null, chatOpen = false, unreadCount = 0;
     var confettiPieces = [], confettiRunning = false;
+    var autoOpenEnabled = false, autoOpenActive = false, autoOpenTimer = null, autoOpenCount = 0;
 
     function launchConfetti(big) {
       var canvas = document.getElementById('confettiCanvas');
@@ -509,6 +599,19 @@ const HTML = `<!DOCTYPE html>
       else { confettiRunning = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
     }
 
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function badgesMarkup(list) {
+      if (!CONFIG || !list || !list.length) return '';
+      return list.map(function(id) {
+        var b = CONFIG.badges[id];
+        if (!b) return '';
+        return '<span class="badge-chip" title="' + esc(b.name) + '" style="background:' + b.color + ';color:' + b.text + '">' + b.icon + ' ' + esc(b.name) + '</span>';
+      }).join('');
+    }
+
     async function api(url, method, body) {
       var headers = { 'Content-Type': 'application/json' };
       if (TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
@@ -530,6 +633,7 @@ const HTML = `<!DOCTYPE html>
         try { USER = (await api('/api/me')).user; }
         catch (e) { TOKEN = null; localStorage.removeItem('medivalet_token'); }
       }
+      populateBadgeSelect();
       renderHUD(); renderMarket(); initCastleGame();
       await loadBazaar(); await loadLeaderboard(); connectLiveChat();
       setInterval(updateHourlyTimer, 1000);
@@ -537,6 +641,33 @@ const HTML = `<!DOCTYPE html>
       setInterval(function() { loadLeaderboard(); }, 8000);
     }
 
+    // Owner Badge Manager
+    function populateBadgeSelect() {
+      var sel = document.getElementById('badgeSelect');
+      sel.innerHTML = Object.values(CONFIG.badges).map(function(b) {
+        return '<option value="' + b.id + '">' + b.icon + ' ' + b.name + '</option>';
+      }).join('');
+    }
+    function openOwnerModal() {
+      if (!USER || !USER.isOwner) return;
+      document.getElementById('ownerModal').classList.add('open');
+    }
+    async function ownerBadgeAction(action) {
+      var username = document.getElementById('badgeTargetInput').value.trim();
+      var badgeId = document.getElementById('badgeSelect').value;
+      if (!username) return toast('Enter a player username!');
+      try {
+        var res = await api('/api/badges/' + action, 'POST', { username: username, badgeId: badgeId });
+        if (USER && res.target && res.target.username.toLowerCase() === USER.username.toLowerCase()) {
+          USER.badges = res.target.badges;
+          renderHUD();
+        }
+        await loadLeaderboard();
+        toast(action === 'give' ? 'Badge granted!' : 'Badge removed!');
+      } catch (e) { toast(e.message); }
+    }
+
+    // Castle Run
     var TILE = 40;
     var CASTLE_LEVELS = [
       { name:'Outer Gate', reward:35, map:['###############','#S..C.#...C...#','###.#.#.#####.#','#...#.......#.#','#.#####.###.#.#','#..C..#.#...#.#','#####.#.#.###.#','#....C..#....E#','###############'], enemies:[{x:5,y:3,minX:5,maxX:11,minY:3,maxY:3,vx:1.9,vy:0,emoji:'👺'},{x:2,y:7,minX:1,maxX:7,minY:7,maxY:7,vx:2.0,vy:0,emoji:'👺'}] },
@@ -711,6 +842,7 @@ const HTML = `<!DOCTYPE html>
       }
     }
 
+    // Live Chat
     function connectLiveChat() {
       var stream = new EventSource('/api/chat/stream');
       stream.addEventListener('init', function(e) {
@@ -735,8 +867,9 @@ const HTML = `<!DOCTYPE html>
       div.className = 'chat-msg' + (msg.type === 'system' ? ' sys' : '');
       if (msg.type === 'system') div.textContent = msg.text;
       else {
-        var ns = document.createElement('span'); ns.className = 'chat-user'; ns.textContent = (msg.avatarEmoji || '👨‍🌾') + ' ' + msg.username + ':';
-        var ts = document.createElement('span'); ts.textContent = msg.text;
+        var ns = document.createElement('span'); ns.className = 'chat-user';
+        ns.innerHTML = esc((msg.avatarEmoji || '👨‍🌾') + ' ' + msg.username) + badgesMarkup(msg.badges) + ':';
+        var ts = document.createElement('span'); ts.textContent = ' ' + msg.text;
         div.appendChild(ns); div.appendChild(ts);
       }
       container.appendChild(div); container.scrollTop = container.scrollHeight;
@@ -768,10 +901,12 @@ const HTML = `<!DOCTYPE html>
       document.getElementById('goldPill').classList.toggle('hidden', !loggedIn);
       document.getElementById('userPill').classList.toggle('hidden', !loggedIn);
       document.getElementById('loginOpenBtn').classList.toggle('hidden', loggedIn);
+      document.getElementById('ownerNavBtn').classList.toggle('hidden', !(loggedIn && USER.isOwner));
       if (loggedIn) {
         document.getElementById('goldAmount').textContent = USER.gold.toLocaleString();
         document.getElementById('navUsername').textContent = USER.username;
         document.getElementById('navAvatar').textContent = (CONFIG.medivals[USER.avatar] && CONFIG.medivals[USER.avatar].emoji) || '👨‍🌾';
+        document.getElementById('navBadges').innerHTML = badgesMarkup(USER.badges);
       }
       updateHourlyTimer();
     }
@@ -796,7 +931,10 @@ const HTML = `<!DOCTYPE html>
     }
 
     function openAuthModal() { document.getElementById('authError').textContent = ''; document.getElementById('authModal').classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      if (id === 'packModal') stopAutoOpen();
+      document.getElementById(id).classList.remove('open');
+    }
     function toggleAuthMode() {
       isRegisterMode = !isRegisterMode;
       document.getElementById('authTitle').textContent = isRegisterMode ? 'Forge New Account' : 'Enter the Kingdom';
@@ -814,6 +952,24 @@ const HTML = `<!DOCTYPE html>
     }
     function logout() { TOKEN = null; USER = null; localStorage.removeItem('medivalet_token'); renderHUD(); renderVault(); toast('Signed out.'); }
 
+    // Market & Auto-Open Packs
+    function toggleAutoOpen() {
+      autoOpenEnabled = !autoOpenEnabled;
+      var btn = document.getElementById('autoOpenBtn');
+      btn.textContent = autoOpenEnabled ? '🔁 Auto-Open: ON' : '🔁 Auto-Open: OFF';
+      btn.classList.toggle('btn-green', autoOpenEnabled);
+      if (!autoOpenEnabled) stopAutoOpen();
+    }
+    function stopAutoOpen() {
+      autoOpenActive = false;
+      clearTimeout(autoOpenTimer);
+      autoOpenTimer = null;
+      var stopBtn = document.getElementById('stopAutoOpeningBtn');
+      if (stopBtn) stopBtn.classList.add('hidden');
+      var resStop = document.getElementById('resStopAutoBtn');
+      if (resStop) resStop.classList.add('hidden');
+    }
+
     function buildPackMarkup(p) {
       var previews = p.pool.filter(function(_, i) { return i === 0 || i === Math.floor(p.pool.length/2) || i === p.pool.length - 1; })
         .map(function(item) { return CONFIG.medivals[item.id] ? CONFIG.medivals[item.id].emoji : ''; }).join(' ');
@@ -828,8 +984,8 @@ const HTML = `<!DOCTYPE html>
       document.getElementById('packsGrid').innerHTML = CONFIG.packs.map(function(p) {
         return '<div class="blooket-pack-wrap">' +
           '<button class="pack-info-btn" title="View Pack Contents" onclick="event.stopPropagation(); showPackOdds(\\'' + p.id + '\\')">?</button>' +
-          '<div onclick="openPack(\\'' + p.id + '\\')">' + buildPackMarkup(p) + '</div>' +
-          '<button class="pack-buy-pill" onclick="openPack(\\'' + p.id + '\\')"><span>👑</span> ' + p.cost + '</button></div>';
+          '<div onclick="startPackOpen(\\'' + p.id + '\\')">' + buildPackMarkup(p) + '</div>' +
+          '<button class="pack-buy-pill" onclick="startPackOpen(\\'' + p.id + '\\')"><span>👑</span> ' + p.cost + '</button></div>';
       }).join('');
     }
     function showPackOdds(packId) {
@@ -850,29 +1006,53 @@ const HTML = `<!DOCTYPE html>
       var chroma = m.rarity === 'Chroma' ? 'chroma-bg' : '';
       return '<div class="avatar-box ' + chroma + '" style="background:' + rColor + '">' + m.emoji + '</div>';
     }
-    async function openPack(packId) {
+
+    function startPackOpen(packId) {
       if (!USER) return openAuthModal();
+      autoOpenCount = 0;
+      autoOpenActive = autoOpenEnabled;
+      openPack(packId);
+    }
+
+    async function openPack(packId) {
       var pack = CONFIG.packs.find(function(p) { return p.id === packId; });
-      if (USER.gold < pack.cost) return toast('Need ' + pack.cost + ' Gold Crowns!');
+      if (USER.gold < pack.cost) {
+        if (autoOpenActive) { stopAutoOpen(); toast('Out of Gold! Auto-Open stopped.'); }
+        else toast('Need ' + pack.cost + ' Gold Crowns!');
+        return;
+      }
       document.getElementById('packOpeningVisual').innerHTML = buildPackMarkup(pack);
       document.getElementById('packOpeningState').classList.remove('hidden');
       document.getElementById('packResultState').classList.add('hidden');
+      document.getElementById('stopAutoOpeningBtn').classList.toggle('hidden', !autoOpenActive);
       document.getElementById('packModal').classList.add('open');
+
+      var waitMs = autoOpenActive ? 380 : 900;
       try {
-        var res = await Promise.all([api('/api/packs/open', 'POST', { packId: packId }), new Promise(function(r) { setTimeout(r, 900); })]);
-        var data = res[0]; USER = data.user; renderHUD();
+        var res = await Promise.all([api('/api/packs/open', 'POST', { packId: packId }), new Promise(function(r) { setTimeout(r, waitMs); })]);
+        var data = res[0]; USER = data.user; autoOpenCount++; renderHUD();
         var m = data.won, big = ['Epic','Legendary','Chroma','Mystical'].indexOf(m.rarity) !== -1;
         launchConfetti(big);
         document.getElementById('packOpeningState').classList.add('hidden');
         var el = document.getElementById('packResultState'); el.classList.remove('hidden');
         el.innerHTML = '<div class="reveal-pop">' +
+          (autoOpenActive ? '<div style="color:#69f0ae;font-weight:700;margin-bottom:6px">🔁 Auto-Opening #' + autoOpenCount + ' (👑 ' + USER.gold + ' left)</div>' : '') +
           (data.isNew ? '<div style="color:var(--gold);font-family:Titan One,sans-serif;font-size:1.15rem;margin-bottom:8px">✨ NEW UNLOCK! ✨</div>' : '') +
           '<div style="display:flex;justify-content:center;margin:12px 0">' + avatarMarkup(m) + '</div>' +
           '<span class="rarity-tag" style="background:' + CONFIG.rarities[m.rarity].color + '">' + m.rarity + '</span>' +
           '<h2 style="font-family:Titan One,sans-serif;margin:12px 0 6px;font-size:1.6rem">' + m.name + '</h2>' +
           '<p class="muted" style="font-size:0.95rem;margin-bottom:18px">' + m.lore + '</p>' +
-          '<button class="btn btn-gold" style="padding:10px 26px" onclick="closeModal(\\'packModal\\')">Collect</button></div>';
-      } catch (e) { closeModal('packModal'); toast(e.message); }
+          '<div style="display:flex;gap:8px;justify-content:center">' +
+          (autoOpenActive ? '<button id="resStopAutoBtn" class="btn btn-red" onclick="stopAutoOpen()">⏹ Stop Auto-Open</button>' : '') +
+          '<button class="btn btn-gold" style="padding:10px 26px" onclick="closeModal(\\'packModal\\')">Collect</button></div></div>';
+
+        if (autoOpenActive) {
+          clearTimeout(autoOpenTimer);
+          autoOpenTimer = setTimeout(function() {
+            if (autoOpenActive) openPack(packId);
+          }, 680);
+        }
+      } catch (e) { stopAutoOpen(); closeModal('packModal'); toast(e.message); }
     }
 
     function renderVault() {
@@ -916,7 +1096,7 @@ const HTML = `<!DOCTYPE html>
         var m = l.medival, isMine = USER && l.seller.toLowerCase() === USER.username.toLowerCase();
         return '<div class="card">' + avatarMarkup(m) +
           '<span class="rarity-tag" style="background:' + CONFIG.rarities[m.rarity].color + '">' + m.rarity + '</span>' +
-          '<h3>' + m.name + '</h3><p class="muted" style="font-size:0.85rem">Seller: <strong>' + l.seller + '</strong></p>' +
+          '<h3>' + m.name + '</h3><p class="muted" style="font-size:0.85rem">Seller: <strong>' + esc(l.seller) + '</strong>' + badgesMarkup(l.sellerBadges) + '</p>' +
           (isMine ? '<button class="btn btn-red" style="width:100%;margin-top:auto" onclick="cancelListing(' + l.id + ')">Cancel Listing</button>'
                   : '<button class="btn btn-gold" style="width:100%;margin-top:auto" onclick="buyListing(' + l.id + ')">Buy — 👑 ' + l.price + '</button>') +
           '</div>';
@@ -1001,12 +1181,12 @@ const HTML = `<!DOCTYPE html>
       var data = await api('/api/leaderboard');
       document.getElementById('onlineCountLabel').textContent = '● ' + data.onlinePlayers.length + ' Online Now';
       document.getElementById('onlineUsersList').innerHTML = data.onlinePlayers.length
-        ? data.onlinePlayers.map(function(p) { return '<span class="online-chip">' + p.avatar.emoji + ' ' + p.username + '</span>'; }).join('')
+        ? data.onlinePlayers.map(function(p) { return '<span class="online-chip">' + p.avatar.emoji + ' ' + esc(p.username) + badgesMarkup(p.badges) + '</span>'; }).join('')
         : 'Sign in so your friends see you online!';
       document.getElementById('ranksBody').innerHTML = data.leaderboard.length
         ? data.leaderboard.map(function(p, i) {
             return '<tr><td><strong>#' + (i+1) + '</strong></td><td>' + (p.online ? '<span style="color:#69f0ae">● Online</span>' : '<span class="muted">○ Offline</span>') + '</td>' +
-              '<td><span style="font-size:1.3rem;margin-right:8px">' + p.avatar.emoji + '</span>' + p.username + '</td>' +
+              '<td><span style="font-size:1.3rem;margin-right:8px">' + p.avatar.emoji + '</span>' + esc(p.username) + badgesMarkup(p.badges) + '</td>' +
               '<td>' + p.uniqueCount + '</td><td>👑 ' + p.gold.toLocaleString() + '</td><td>🏆 ' + p.kingWins + '</td><td><strong>' + p.netWorth.toLocaleString() + '</strong></td></tr>';
           }).join('')
         : '<tr><td colspan="7" class="muted">No players registered yet. Be the first!</td></tr>';
@@ -1018,7 +1198,7 @@ const HTML = `<!DOCTYPE html>
 </html>`;
 
 app.get('/', (req, res) => res.type('html').send(HTML));
-app.get('/api/config', (req, res) => res.json({ rarities: RARITIES, medivals: MEDIVALS, packs: PACKS, twilightTrades: TWILIGHT_TRADES, hourlyCooldownMs: 3600 * 1000 }));
+app.get('/api/config', (req, res) => res.json({ rarities: RARITIES, badges: BADGES, medivals: MEDIVALS, packs: PACKS, twilightTrades: TWILIGHT_TRADES, hourlyCooldownMs: 3600 * 1000 }));
 
 app.get('/api/chat/stream', (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
@@ -1040,7 +1220,7 @@ app.post('/api/chat', requireAuth, (req, res) => {
   const now = Date.now();
   if (now - (chatCooldowns.get(req.userKey) || 0) < 1200) return res.status(429).json({ error: 'Slow down a moment!' });
   chatCooldowns.set(req.userKey, now);
-  pushChatMessage({ id: crypto.randomBytes(8).toString('hex'), type: 'user', username: req.user.username, avatarEmoji: MEDIVALS[req.user.avatar]?.emoji || '👨‍🌾', text, ts: now });
+  pushChatMessage({ id: crypto.randomBytes(8).toString('hex'), type: 'user', username: req.user.username, avatarEmoji: MEDIVALS[req.user.avatar]?.emoji || '👨‍🌾', badges: req.user.badges || [], text, ts: now });
   res.json({ ok: true });
 });
 
@@ -1050,7 +1230,11 @@ app.post('/api/register', (req, res) => {
   if (password.length < 4) return res.status(400).json({ error: 'Password must be at least 4 characters.' });
   const key = username.toLowerCase();
   if (db.users[key]) return res.status(409).json({ error: 'Username already taken.' });
-  db.users[key] = { username, passwordHash: hashPassword(password), gold: 120, avatar: 'peasant', inventory: { peasant: 1 }, lastHourlyClaim: 0, hourlyStreak: 0, kingWins: 0, lastSeen: Date.now() };
+  db.users[key] = {
+    username, passwordHash: hashPassword(password), gold: 120, avatar: 'peasant',
+    inventory: { peasant: 1 }, lastHourlyClaim: 0, hourlyStreak: 0, kingWins: 0,
+    badges: key === OWNER_KEY ? ['owner'] : [], lastSeen: Date.now()
+  };
   saveDB(); broadcastSystemChat(`🎺 ${username} has joined Medivalet!`);
   res.json({ token: createToken(key), user: sanitizeUser(db.users[key]) });
 });
@@ -1058,11 +1242,39 @@ app.post('/api/register', (req, res) => {
 app.post('/api/login', (req, res) => {
   const key = String(req.body.username || '').trim().toLowerCase(), user = db.users[key];
   if (!user || !verifyPassword(String(req.body.password || ''), user.passwordHash)) return res.status(401).json({ error: 'Invalid username or password.' });
+  ensureOwnerBadge(key, user);
   user.lastSeen = Date.now(); saveDB(); res.json({ token: createToken(key), user: sanitizeUser(user) });
 });
 
 app.get('/api/me', requireAuth, (req, res) => res.json({ user: sanitizeUser(req.user) }));
 app.post('/api/heartbeat', requireAuth, (req, res) => res.json({ ok: true }));
+
+// Owner Badge Endpoints (Parota12 only)
+app.post('/api/badges/give', requireAuth, (req, res) => {
+  if (req.userKey !== OWNER_KEY) return res.status(403).json({ error: 'Only Owner Parota12 can give badges!' });
+  const targetKey = String(req.body.username || '').trim().toLowerCase();
+  const badgeId = String(req.body.badgeId || '');
+  const target = db.users[targetKey];
+  if (!target) return res.status(404).json({ error: 'Player not found. They must register first.' });
+  if (!BADGES[badgeId]) return res.status(400).json({ error: 'Invalid badge.' });
+  if (!Array.isArray(target.badges)) target.badges = [];
+  if (!target.badges.includes(badgeId)) target.badges.push(badgeId);
+  saveDB();
+  broadcastSystemChat(`👑 Owner ${req.user.username} gave ${BADGES[badgeId].icon} ${BADGES[badgeId].name} badge to ${target.username}!`);
+  res.json({ target: sanitizeUser(target) });
+});
+
+app.post('/api/badges/remove', requireAuth, (req, res) => {
+  if (req.userKey !== OWNER_KEY) return res.status(403).json({ error: 'Only Owner Parota12 can remove badges!' });
+  const targetKey = String(req.body.username || '').trim().toLowerCase();
+  const badgeId = String(req.body.badgeId || '');
+  const target = db.users[targetKey];
+  if (!target) return res.status(404).json({ error: 'Player not found.' });
+  if (targetKey === OWNER_KEY && badgeId === 'owner') return res.status(400).json({ error: 'Cannot remove Owner badge from Parota12.' });
+  target.badges = (target.badges || []).filter(b => b !== badgeId);
+  saveDB();
+  res.json({ target: sanitizeUser(target) });
+});
 
 app.post('/api/hourly', requireAuth, (req, res) => {
   const now = Date.now(), COOLDOWN = 3600 * 1000, elapsed = now - (req.user.lastHourlyClaim || 0);
@@ -1100,7 +1312,14 @@ app.post('/api/vault/sell', requireAuth, (req, res) => {
   req.user.gold += item.sellValue; saveDB(); res.json({ gained: item.sellValue, user: sanitizeUser(req.user) });
 });
 
-app.get('/api/bazaar', (req, res) => res.json({ listings: db.bazaar.map(l => ({ ...l, medival: MEDIVALS[l.medivalId] })).sort((a, b) => b.createdAt - a.createdAt) }));
+app.get('/api/bazaar', (req, res) => {
+  const listings = db.bazaar.map(l => ({
+    ...l,
+    medival: MEDIVALS[l.medivalId],
+    sellerBadges: db.users[l.seller.toLowerCase()]?.badges || []
+  })).sort((a, b) => b.createdAt - a.createdAt);
+  res.json({ listings });
+});
 
 app.post('/api/bazaar/list', requireAuth, (req, res) => {
   const medivalId = req.body.medivalId, price = parseInt(req.body.price, 10);
@@ -1203,9 +1422,10 @@ app.get('/api/leaderboard', (req, res) => {
   const players = Object.values(db.users).map(u => {
     const uniqueCount = Object.keys(u.inventory || {}).length;
     const totalValue = Object.entries(u.inventory || {}).reduce((acc, [id, qty]) => acc + (MEDIVALS[id]?.sellValue || 0) * qty, 0);
-    return { username: u.username, online: now - (u.lastSeen || 0) < 30000, gold: u.gold, avatar: MEDIVALS[u.avatar] || MEDIVALS.peasant, uniqueCount, kingWins: u.kingWins || 0, netWorth: u.gold + totalValue };
+    return { username: u.username, online: now - (u.lastSeen || 0) < 30000, gold: u.gold, avatar: MEDIVALS[u.avatar] || MEDIVALS.peasant, badges: u.badges || [], uniqueCount, kingWins: u.kingWins || 0, netWorth: u.gold + totalValue };
   }).sort((a, b) => b.netWorth - a.netWorth);
   res.json({ leaderboard: players.slice(0, 30), onlinePlayers: players.filter(p => p.online) });
 });
 
 app.listen(PORT, () => console.log(`🏰 Medivalet running on port ${PORT}`));
+```
