@@ -1,16 +1,3 @@
-const express = require('express');
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'db.json');
-
-app.use(express.json());
-
-// ================= GAME DATA =================
-
 const RARITIES = {
   Common:    { color: '#78909c', order: 1 },
   Uncommon:  { color: '#2e7d32', order: 2 },
