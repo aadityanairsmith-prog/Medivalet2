@@ -1,3 +1,17 @@
+```javascript
+const express = require('express');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'db.json');
+
+app.use(express.json());
+
+// ================= GAME DATA =================
+
 const RARITIES = {
   Common:    { color: '#78909c', order: 1 },
   Uncommon:  { color: '#2e7d32', order: 2 },
@@ -22,7 +36,6 @@ const BADGES = {
 const OWNER_KEY = 'parota12';
 
 const MEDIVALS = {
-  // Starter & Legacy Medivals (kept so existing saves never break)
   peasant:      { id: 'peasant', name: 'Village Farmer', emoji: '👨‍🌾', rarity: 'Common', sellValue: 5, lore: 'Works the royal fields from dawn till dusk.' },
   baker:        { id: 'baker', name: 'Royal Baker', emoji: '🥖', rarity: 'Common', sellValue: 5, lore: 'Bakes loaves tough enough to double as shields.' },
   blacksmith:   { id: 'blacksmith', name: 'Iron Blacksmith', emoji: '⚒️', rarity: 'Uncommon', sellValue: 12, lore: 'Forges blades for the castle garrison.' },
@@ -104,23 +117,8 @@ const MEDIVALS = {
 };
 
 const PACKS = [
-  {
-    id: 'india_pack', name: 'Ancient India Pack', cost: 25, icon: '🪷',
-    c1: '#ff9800', c2: '#bf360c', trim: '#7f1d00',
-    pool: [
-      { id: 'chariot_scout', weight: 38 }, { id: 'spice_merchant', weight: 30 },
-      { id: 'yoga_sage', weight: 18 }, { id: 'war_elephant', weight: 9 },
-      { id: 'chakra_warrior', weight: 3.8 }, { id: 'chandragupta', weight: 1 }, { id: 'lotus_crown', weight: 0.2 }
-    ]
-  },
-  {
-    id: 'defense_pack', name: 'Defense Pack', cost: 50, icon: '🛡️',
-    c1: '#607d8b', c2: '#263238', trim: '#171f24',
-    pool: [
-      { id: 'hammer', weight: 24 }, { id: 'spear', weight: 20 }, { id: 'bow_arrow', weight: 20 },
-      { id: 'knife', weight: 18 }, { id: 'sword', weight: 12 }, { id: 'catana', weight: 5 }, { id: 'cannon', weight: 1 }
-    ]
-  },
+  { id: 'india_pack', name: 'Ancient India Pack', cost: 25, icon: '🪷', c1: '#ff9800', c2: '#bf360c', trim: '#7f1d00', pool: [{ id: 'chariot_scout', weight: 38 }, { id: 'spice_merchant', weight: 30 }, { id: 'yoga_sage', weight: 18 }, { id: 'war_elephant', weight: 9 }, { id: 'chakra_warrior', weight: 3.8 }, { id: 'chandragupta', weight: 1 }, { id: 'lotus_crown', weight: 0.2 }] },
+  { id: 'defense_pack', name: 'Defense Pack', cost: 50, icon: '🛡️', c1: '#607d8b', c2: '#263238', trim: '#171f24', pool: [{ id: 'hammer', weight: 24 }, { id: 'spear', weight: 20 }, { id: 'bow_arrow', weight: 20 }, { id: 'knife', weight: 18 }, { id: 'sword', weight: 12 }, { id: 'catana', weight: 5 }, { id: 'cannon', weight: 1 }] },
   { id: 'roman_pack', name: 'Roman Legion Pack', cost: 35, icon: '🏛️', c1: '#ef5350', c2: '#8e1b1b', trim: '#631111', pool: [{ id: 'legionary', weight: 38 }, { id: 'gladiator', weight: 30 }, { id: 'charioteer', weight: 19 }, { id: 'senator', weight: 9 }, { id: 'centurion', weight: 3 }, { id: 'caesar', weight: 0.85 }, { id: 'aquila', weight: 0.15 }] },
   { id: 'egypt_pack', name: 'Ancient Egypt Pack', cost: 40, icon: '🐪', c1: '#ffca28', c2: '#b26a00', trim: '#7a4600', pool: [{ id: 'scribe', weight: 38 }, { id: 'mummy', weight: 30 }, { id: 'sphinx', weight: 18 }, { id: 'anubis', weight: 10 }, { id: 'pharaoh', weight: 3.2 }, { id: 'cleopatra', weight: 0.65 }, { id: 'scarab', weight: 0.15 }] },
   { id: 'greek_pack', name: 'Greek Odyssey Pack', cost: 45, icon: '🏺', c1: '#29b6f6', c2: '#01579b', trim: '#013a6b', pool: [{ id: 'hoplite', weight: 38 }, { id: 'minotaur', weight: 28 }, { id: 'pegasus', weight: 20 }, { id: 'medusa', weight: 9 }, { id: 'athena', weight: 4.2 }, { id: 'zeus', weight: 0.65 }, { id: 'golden_fleece', weight: 0.15 }] },
@@ -626,10 +624,8 @@ const HTML = `<!DOCTYPE html>
       setInterval(function() { loadLeaderboard(); }, 8000);
     }
 
-    // Owner Badge Manager
     function populateBadgeSelect() {
-      var sel = document.getElementById('badgeSelect');
-      sel.innerHTML = Object.values(CONFIG.badges).map(function(b) {
+      document.getElementById('badgeSelect').innerHTML = Object.values(CONFIG.badges).map(function(b) {
         return '<option value="' + b.id + '">' + b.icon + ' ' + b.name + '</option>';
       }).join('');
     }
@@ -652,7 +648,6 @@ const HTML = `<!DOCTYPE html>
       } catch (e) { toast(e.message); }
     }
 
-    // Castle Run
     var TILE = 40;
     var CASTLE_LEVELS = [
       { name:'Outer Gate', reward:35, map:['###############','#S..C.#...C...#','###.#.#.#####.#','#...#.......#.#','#.#####.###.#.#','#..C..#.#...#.#','#####.#.#.###.#','#....C..#....E#','###############'], enemies:[{x:5,y:3,minX:5,maxX:11,minY:3,maxY:3,vx:1.9,vy:0,emoji:'👺'},{x:2,y:7,minX:1,maxX:7,minY:7,maxY:7,vx:2.0,vy:0,emoji:'👺'}] },
@@ -827,7 +822,6 @@ const HTML = `<!DOCTYPE html>
       }
     }
 
-    // Live Chat
     function connectLiveChat() {
       var stream = new EventSource('/api/chat/stream');
       stream.addEventListener('init', function(e) {
@@ -937,7 +931,6 @@ const HTML = `<!DOCTYPE html>
     }
     function logout() { TOKEN = null; USER = null; localStorage.removeItem('medivalet_token'); renderHUD(); renderVault(); toast('Signed out.'); }
 
-    // Market & Auto-Open Packs
     function toggleAutoOpen() {
       autoOpenEnabled = !autoOpenEnabled;
       var btn = document.getElementById('autoOpenBtn');
@@ -968,9 +961,9 @@ const HTML = `<!DOCTYPE html>
     function renderMarket() {
       document.getElementById('packsGrid').innerHTML = CONFIG.packs.map(function(p) {
         return '<div class="blooket-pack-wrap">' +
-          '<button class="pack-info-btn" title="View Pack Contents" onclick="event.stopPropagation(); showPackOdds(\\'' + p.id + '\\')">?</button>' +
-          '<div onclick="startPackOpen(\\'' + p.id + '\\')">' + buildPackMarkup(p) + '</div>' +
-          '<button class="pack-buy-pill" onclick="startPackOpen(\\'' + p.id + '\\')"><span>👑</span> ' + p.cost + '</button></div>';
+          '<button class="pack-info-btn" title="View Pack Contents" data-id="' + p.id + '" onclick="event.stopPropagation(); showPackOdds(this.dataset.id)">?</button>' +
+          '<div data-id="' + p.id + '" onclick="startPackOpen(this.dataset.id)">' + buildPackMarkup(p) + '</div>' +
+          '<button class="pack-buy-pill" data-id="' + p.id + '" onclick="startPackOpen(this.dataset.id)"><span>👑</span> ' + p.cost + '</button></div>';
       }).join('');
     }
     function showPackOdds(packId) {
@@ -1029,13 +1022,11 @@ const HTML = `<!DOCTYPE html>
           '<p class="muted" style="font-size:0.95rem;margin-bottom:18px">' + m.lore + '</p>' +
           '<div style="display:flex;gap:8px;justify-content:center">' +
           (autoOpenActive ? '<button id="resStopAutoBtn" class="btn btn-red" onclick="stopAutoOpen()">⏹ Stop Auto-Open</button>' : '') +
-          '<button class="btn btn-gold" style="padding:10px 26px" onclick="closeModal(\\'packModal\\')">Collect</button></div></div>';
+          '<button class="btn btn-gold" style="padding:10px 26px" data-m="packModal" onclick="closeModal(this.dataset.m)">Collect</button></div></div>';
 
         if (autoOpenActive) {
           clearTimeout(autoOpenTimer);
-          autoOpenTimer = setTimeout(function() {
-            if (autoOpenActive) openPack(packId);
-          }, 680);
+          autoOpenTimer = setTimeout(function() { if (autoOpenActive) openPack(packId); }, 680);
         }
       } catch (e) { stopAutoOpen(); closeModal('packModal'); toast(e.message); }
     }
@@ -1054,8 +1045,8 @@ const HTML = `<!DOCTYPE html>
           '<span class="rarity-tag" style="background:' + CONFIG.rarities[m.rarity].color + '">' + m.rarity + '</span>' +
           '<h3>' + m.name + '</h3><p class="muted" style="font-size:0.84rem">' + m.lore + '</p>' +
           '<div style="display:flex;gap:8px;width:100%;margin-top:auto">' +
-          '<button class="btn ' + (eq ? 'btn-green' : 'btn-blue') + '" style="flex:1;padding:8px" onclick="equipMedival(\\'' + id + '\\')">' + (eq ? 'Equipped' : 'Equip') + '</button>' +
-          '<button class="btn btn-red" style="flex:1;padding:8px" onclick="sellMedival(\\'' + id + '\\')">Sell +' + m.sellValue + '</button></div></div>';
+          '<button class="btn ' + (eq ? 'btn-green' : 'btn-blue') + '" style="flex:1;padding:8px" data-id="' + id + '" onclick="equipMedival(this.dataset.id)">' + (eq ? 'Equipped' : 'Equip') + '</button>' +
+          '<button class="btn btn-red" style="flex:1;padding:8px" data-id="' + id + '" onclick="sellMedival(this.dataset.id)">Sell +' + m.sellValue + '</button></div></div>';
       }).join('');
     }
     async function equipMedival(id) { USER = (await api('/api/vault/equip', 'POST', { medivalId: id })).user; renderHUD(); renderVault(); toast('Avatar updated!'); }
@@ -1120,7 +1111,7 @@ const HTML = `<!DOCTYPE html>
           '<span class="rarity-tag" style="background:' + CONFIG.rarities.Mystical.color + '">Mystical</span><h3>' + reward.name + '</h3>' +
           '<div style="text-align:left;width:100%;background:#18122b;padding:10px;border-radius:12px">' + reqs +
           '<div style="font-size:0.86rem;color:var(--gold);margin-top:4px">👑 ' + t.goldCost + ' Gold Crowns</div></div>' +
-          '<button class="btn btn-purple" style="width:100%;margin-top:auto" onclick="craftTwilight(\\'' + t.id + '\\')">Exchange</button></div>';
+          '<button class="btn btn-purple" style="width:100%;margin-top:auto" data-id="' + t.id + '" onclick="craftTwilight(this.dataset.id)">Exchange</button></div>';
       }).join('');
     }
     async function craftTwilight(tradeId) {
@@ -1159,7 +1150,7 @@ const HTML = `<!DOCTYPE html>
     }
     function renderQuestSummary() {
       launchConfetti(false);
-      document.getElementById('questArea').innerHTML = '<div style="text-align:center;padding:20px"><h2 style="color:var(--gold);font-size:1.8rem">🏆 Quest Complete!</h2><p style="font-size:1.2rem;margin:14px 0">Earned <strong>👑 ' + questSession.earned + ' Gold</strong>!</p><button class="btn btn-gold" onclick="startQuest()">Play Again</button> <button class="btn btn-blue" onclick="switchTab(\\'market\\')">Visit Market</button></div>';
+      document.getElementById('questArea').innerHTML = '<div style="text-align:center;padding:20px"><h2 style="color:var(--gold);font-size:1.8rem">🏆 Quest Complete!</h2><p style="font-size:1.2rem;margin:14px 0">Earned <strong>👑 ' + questSession.earned + ' Gold</strong>!</p><button class="btn btn-gold" onclick="startQuest()">Play Again</button> <button class="btn btn-blue" data-t="market" onclick="switchTab(this.dataset.t)">Visit Market</button></div>';
     }
 
     async function loadLeaderboard() {
@@ -1234,7 +1225,6 @@ app.post('/api/login', (req, res) => {
 app.get('/api/me', requireAuth, (req, res) => res.json({ user: sanitizeUser(req.user) }));
 app.post('/api/heartbeat', requireAuth, (req, res) => res.json({ ok: true }));
 
-// Owner Badge Endpoints (Parota12 only)
 app.post('/api/badges/give', requireAuth, (req, res) => {
   if (req.userKey !== OWNER_KEY) return res.status(403).json({ error: 'Only Owner Parota12 can give badges!' });
   const targetKey = String(req.body.username || '').trim().toLowerCase();
