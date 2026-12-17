@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Medivalet — Ancient Kingdom Collectibles & Castle Run</title>
+  <title>Medivalet — Kingdom Collectibles, Profiles &amp; Castle Run</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
     .navbar { background:rgba(18,14,31,0.92); border-bottom:3px solid #3c3061; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:sticky; top:0; z-index:50; backdrop-filter:blur(8px); }
     .brand { display:flex; align-items:center; gap:10px; font-size:1.55rem; font-weight:800; color:var(--gold); text-shadow:0 3px 0 #000; cursor:pointer; }
     .nav-tabs,.hud { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-    .btn { font-family:'Fredoka',system-ui,sans-serif; font-weight:600; border:none; border-radius:12px; padding:10px 16px; cursor:pointer; color:#fff; background:#463a6e; box-shadow:0 4px 0 #2b2247; transition:transform 0.08s,filter 0.15s; font-size:0.95rem; }
+    .btn { font-family:'Fredoka',system-ui,sans-serif; font-weight:600; border:none; border-radius:12px; padding:10px 15px; cursor:pointer; color:#fff; background:#463a6e; box-shadow:0 4px 0 #2b2247; transition:transform 0.08s,filter 0.15s; font-size:0.93rem; }
     .btn:hover:not(:disabled) { filter:brightness(1.12); }
     .btn:active:not(:disabled) { transform:translateY(3px); box-shadow:0 1px 0 #2b2247; }
     .btn-gold { background:var(--gold); color:#2b1d04; box-shadow:0 4px 0 var(--gold-dark); }
@@ -30,26 +30,47 @@
     @keyframes pulseGlow { 0%,100% { box-shadow:0 4px 0 var(--gold-dark),0 0 8px rgba(245,185,53,0.4); } 50% { box-shadow:0 4px 0 var(--gold-dark),0 0 22px rgba(245,185,53,0.95); } }
     .container { max-width:1180px; margin:24px auto; padding:0 18px 90px; }
     .online-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; padding:10px 14px; background:#18132b; border:2px solid #3c3061; border-radius:14px; font-size:0.9rem; }
-    .online-chip { background:#2b224a; border:1px solid #4e3f82; padding:4px 10px; border-radius:99px; display:inline-flex; align-items:center; gap:5px; }
+    .online-chip { background:#2b224a; border:1px solid #4e3f82; padding:4px 10px; border-radius:99px; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+    .online-chip:hover { border-color:var(--gold); }
     .badge-chip { display:inline-flex; align-items:center; gap:3px; padding:2px 8px; border-radius:99px; font-size:0.74rem; font-weight:700; margin-left:4px; vertical-align:middle; box-shadow:0 2px 4px rgba(0,0,0,0.35); }
     .panel { background:var(--bg-panel); border:2px solid #3c3061; border-radius:20px; padding:24px; box-shadow:0 12px 30px rgba(0,0,0,0.4); }
     .hero { text-align:center; padding:30px 24px; margin-bottom:24px; background:linear-gradient(135deg,#2d2152 0%,#1c1633 100%); border:2px solid var(--gold-dark); border-radius:22px; }
     .hero h1 { font-size:2.1rem; color:var(--gold); margin-bottom:10px; }
-    .hero p { color:var(--muted); max-width:680px; margin:0 auto 18px; font-size:1.05rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; margin-top:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-top:18px; }
+    .clickable-name { cursor:pointer; text-decoration:underline dotted rgba(245,185,53,0.45); }
+    .clickable-name:hover { color:var(--gold); }
+
+    /* Picklet-inspired Profile Layout (Dark Royal Colors) */
+    .profile-banner { background:linear-gradient(135deg,#3b2667 0%,#231842 55%,#1b1333 100%); border:2px solid #523e8a; border-radius:20px; padding:20px 24px; position:relative; overflow:hidden; margin-bottom:20px; }
+    .profile-search-wrap { display:flex; justify-content:flex-end; position:relative; margin-bottom:22px; }
+    .search-results { position:absolute; top:46px; right:0; width:260px; background:#19132c; border:2px solid var(--gold); border-radius:12px; z-index:40; max-height:220px; overflow-y:auto; }
+    .search-row { padding:9px 12px; cursor:pointer; display:flex; align-items:center; gap:8px; border-bottom:1px solid #2e244c; }
+    .search-row:hover { background:#2a2045; }
+    .profile-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    .profile-id { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+    .profile-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:18px 0 24px; }
+    .stat-card { background:#1a142e; border:2px solid #3f3266; border-radius:16px; padding:16px 18px; display:flex; align-items:center; gap:14px; }
+    .stat-icon { font-size:2rem; width:48px; height:48px; border-radius:12px; background:#2b2149; display:flex; align-items:center; justify-content:center; }
+    .stat-label { font-size:0.84rem; color:var(--muted); }
+    .stat-val { font-size:1.4rem; font-weight:700; color:var(--gold); }
+
+    /* Castle Run */
     .castle-wrap { display:flex; flex-direction:column; align-items:center; gap:14px; }
     .castle-hud { width:100%; max-width:660px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#171228; border:2px solid #45386e; padding:10px 16px; border-radius:14px; font-weight:600; }
     #castleCanvas { width:100%; max-width:660px; aspect-ratio:15 / 9; background:#120e1f; border:3px solid var(--gold); border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,0.6); display:block; }
     .dpad { display:grid; grid-template-columns:repeat(3,56px); grid-template-rows:repeat(2,50px); gap:6px; margin-top:4px; user-select:none; }
     .dpad-btn { background:#3b2f60; border:2px solid #594a8a; border-radius:12px; color:#fff; font-size:1.25rem; font-weight:700; cursor:pointer; box-shadow:0 4px 0 #21193a; touch-action:none; }
     .dpad-btn:active { transform:translateY(2px); background:var(--gold); color:#221600; }
+
+    /* Blooket Foil Packs */
     .market-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
     .packs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:28px 22px; margin-top:24px; justify-items:center; }
     .blooket-pack-wrap { position:relative; width:205px; display:flex; flex-direction:column; align-items:center; gap:12px; transition:transform 0.18s cubic-bezier(0.22,1,0.36,1); }
     .blooket-pack-wrap:hover { transform:translateY(-8px) rotate(-1.5deg) scale(1.03); }
-    .pack-info-btn { position:absolute; top:10px; right:-6px; z-index:6; width:32px; height:32px; border-radius:50%; border:3px solid #161024; background:#0bc2cf; color:#fff; font-family:'Titan One',sans-serif; font-size:1rem; cursor:pointer; box-shadow:0 4px 0 #07838c,0 6px 12px rgba(0,0,0,0.45); }
+    .pack-info-btn { position:absolute; top:10px; right:-6px; z-index:6; width:32px; height:32px; border-radius:50%; border:3px solid #161024; background:#0bc2cf; color:#fff; font-family:'Titan One',sans-serif; font-size:1rem; cursor:pointer; box-shadow:0 4px 0 #07838c; }
     .blooket-pack { width:196px; cursor:pointer; user-select:none; display:flex; flex-direction:column; filter:drop-shadow(0 14px 18px rgba(0,0,0,0.55)); }
-    .pack-crimp { height:17px; width:100%; background-color:var(--pack-trim,#2c1a4d); background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.25) 0px,rgba(255,255,255,0.25) 3px,rgba(0,0,0,0.26) 3px,rgba(0,0,0,0.26) 6px),linear-gradient(180deg,rgba(255,255,255,0.25),rgba(0,0,0,0.28)); border:3px solid #140e21; position:relative; z-index:2; }
+    .pack-crimp { height:17px; width:100%; background-color:var(--pack-trim,#2c1a4d); background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.25) 0px,rgba(255,255,255,0.25) 3px,rgba(0,0,0,0.26) 3px,rgba(0,0,0,0.26) 6px); border:3px solid #140e21; position:relative; z-index:2; }
     .pack-crimp-top { border-radius:8px 8px 3px 3px; border-bottom:2px solid rgba(0,0,0,0.55); }
     .pack-crimp-bottom { border-radius:3px 3px 8px 8px; border-top:2px solid rgba(0,0,0,0.55); }
     .pack-body { position:relative; height:232px; width:96%; margin:-2px auto; background:linear-gradient(160deg,var(--pack-c1,#7b2cbf) 0%,var(--pack-c2,#3c096c) 100%); border-left:3px solid #140e21; border-right:3px solid #140e21; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:14px 10px 12px; box-shadow:inset 0 8px 12px rgba(0,0,0,0.38),inset 0 -8px 12px rgba(0,0,0,0.38); }
@@ -60,6 +81,7 @@
     .pack-emblem { position:relative; z-index:2; width:96px; height:96px; border-radius:24px; background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.35),rgba(0,0,0,0.25)); border:3px solid rgba(255,255,255,0.45); display:flex; align-items:center; justify-content:center; font-size:3.7rem; box-shadow:0 8px 0 rgba(0,0,0,0.28); transform:rotate(2deg); }
     .pack-preview-row { position:relative; z-index:2; display:flex; gap:6px; background:rgba(15,10,28,0.5); border:2px solid rgba(255,255,255,0.2); padding:3px 10px; border-radius:99px; font-size:1.05rem; }
     .pack-buy-pill { font-family:'Titan One','Fredoka',sans-serif; font-size:1.05rem; background:var(--gold); color:#2b1d04; border:3px solid #140e21; border-radius:14px; padding:7px 22px; cursor:pointer; display:flex; align-items:center; gap:7px; box-shadow:0 5px 0 var(--gold-dark); }
+
     .card { background:var(--bg-card); border:2px solid #45386e; border-radius:18px; padding:18px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; position:relative; transition:transform 0.15s; }
     .card:hover { transform:translateY(-4px); }
     .avatar-box { width:84px; height:84px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:2.8rem; box-shadow:inset 0 -5px 0 rgba(0,0,0,0.28),0 6px 14px rgba(0,0,0,0.35); border:3px solid rgba(255,255,255,0.25); }
@@ -67,7 +89,7 @@
     @keyframes rainbowShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
     .rarity-tag { font-size:0.78rem; font-weight:700; padding:3px 10px; border-radius:99px; text-transform:uppercase; color:#fff; }
     .qty-badge { position:absolute; top:10px; right:12px; background:#141022; border:2px solid var(--gold); color:var(--gold); font-weight:700; font-size:0.85rem; padding:2px 9px; border-radius:99px; }
-    .odds-list { max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin:14px 0; text-align:left; }
+    .odds-list,.trade-scroll { max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin:10px 0; text-align:left; }
     .odds-row { display:flex; align-items:center; justify-content:space-between; background:#18132b; padding:8px 12px; border-radius:10px; gap:8px; }
     .subtabs,.toolbar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
     input,select { background:#161126; border:2px solid #45386e; color:var(--text); padding:10px 14px; border-radius:12px; font-family:'Fredoka',sans-serif; font-size:0.95rem; outline:none; }
@@ -81,18 +103,18 @@
     th,td { padding:12px 14px; text-align:left; border-bottom:1px solid #382d5b; }
     th { color:var(--gold); font-family:'Cinzel',serif; }
     .chat-launcher { position:fixed; bottom:20px; right:20px; z-index:80; display:flex; align-items:center; gap:8px; padding:12px 18px; border-radius:99px; border:2px solid var(--gold); background:#231b3d; color:var(--text); font-weight:700; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.55); }
-    .unread-badge { background:var(--crimson); color:#fff; font-size:0.78rem; padding:2px 8px; border-radius:99px; }
+    .unread-badge { background:var(--crimson); color:#fff; font-size:0.75rem; padding:2px 7px; border-radius:99px; }
     .chat-drawer { position:fixed; bottom:20px; right:20px; width:350px; max-width:calc(100vw - 24px); height:450px; max-height:calc(100vh - 95px); background:#1c1630; border:2px solid var(--gold); border-radius:20px; box-shadow:0 18px 40px rgba(0,0,0,0.65); display:flex; flex-direction:column; z-index:90; overflow:hidden; }
     .chat-header { background:#292045; padding:12px 16px; border-bottom:2px solid #3c3061; display:flex; justify-content:space-between; align-items:center; }
     .chat-messages { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; font-size:0.92rem; }
     .chat-msg { background:#261e40; padding:8px 11px; border-radius:12px; word-break:break-word; line-height:1.35; }
     .chat-msg.sys { background:rgba(245,185,53,0.14); border:1px solid rgba(245,185,53,0.35); color:#ffe082; font-size:0.86rem; }
-    .chat-user { color:var(--gold); font-weight:700; margin-right:5px; }
+    .chat-user { color:var(--gold); font-weight:700; margin-right:5px; cursor:pointer; }
     .chat-form { display:flex; gap:8px; padding:10px; border-top:2px solid #3c3061; background:#171228; }
     .chat-form input { flex:1; padding:8px 12px; min-width:0; }
     .modal-backdrop { position:fixed; inset:0; background:rgba(8,6,16,0.85); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
     .modal-backdrop.open { display:flex; }
-    .modal { background:var(--bg-panel); border:3px solid var(--gold); border-radius:22px; padding:28px; max-width:460px; width:100%; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6); position:relative; overflow:hidden; }
+    .modal { background:var(--bg-panel); border:3px solid var(--gold); border-radius:22px; padding:26px; max-width:500px; width:100%; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6); position:relative; max-height:92vh; overflow-y:auto; }
     .pack-shaking { animation:packShake 0.45s infinite; }
     @keyframes packShake { 0%,100% { transform:rotate(0deg) scale(1.04); } 25% { transform:rotate(-9deg) scale(1.1); } 75% { transform:rotate(9deg) scale(1.1); } }
     .reveal-pop { animation:popIn 0.35s cubic-bezier(0.18,1.35,0.45,1); }
@@ -114,16 +136,17 @@
       <button class="btn" data-tab="bazaar" onclick="switchTab('bazaar')">Bazaar</button>
       <button class="btn" data-tab="vault" onclick="switchTab('vault')">Vault</button>
       <button class="btn" data-tab="ranks" onclick="switchTab('ranks')">Leaderboard</button>
-      <button id="ownerNavBtn" class="btn btn-gold hidden" onclick="openOwnerModal()">👑 Staff Panel</button>
+      <button class="btn" data-tab="profile" onclick="openMyProfile()">Profile</button>
+      <button id="ownerNavBtn" class="btn btn-gold hidden" onclick="openOwnerModal()">👑 Staff</button>
     </div>
     <div class="hud">
       <button id="hourlyBtn" class="btn btn-gold" onclick="claimHourly()">⏳ Tribute</button>
       <div id="goldPill" class="pill hidden">👑 <span id="goldAmount">0</span></div>
-      <div id="userPill" class="pill hidden">
+      <div id="userPill" class="pill hidden" style="cursor:pointer" onclick="openMyProfile()">
         <span id="navAvatar">👨‍🌾</span>
         <span id="navUsername">Guest</span>
         <span id="navBadges"></span>
-        <button class="btn btn-red" style="padding:4px 10px;font-size:0.8rem" onclick="logout()">Exit</button>
+        <button class="btn btn-red" style="padding:4px 10px;font-size:0.8rem" onclick="event.stopPropagation(); logout()">Exit</button>
       </div>
       <button id="loginOpenBtn" class="btn btn-blue" onclick="openAuthModal()">Sign In / Join</button>
     </div>
@@ -135,6 +158,18 @@
       <span id="onlineUsersList" class="muted">Connecting...</span>
     </div>
 
+    <!-- PROFILE TAB (PICKLET-INSPIRED IN ROYAL PURPLE/GOLD) -->
+    <section id="tab-profile" class="hidden">
+      <div class="panel">
+        <div class="profile-search-wrap">
+          <input id="playerSearchInput" type="text" placeholder="🔍 Search players..." oninput="searchPlayers(this.value)" onkeydown="if(event.key==='Enter' && this.value.trim()) viewProfile(this.value.trim())" />
+          <div id="playerSearchResults" class="search-results hidden"></div>
+        </div>
+        <div id="profileContent"><p class="muted">Sign in or search for a player above to view their profile.</p></div>
+      </div>
+    </section>
+
+    <!-- CASTLE RUN -->
     <section id="tab-castle">
       <div class="panel">
         <div class="castle-wrap">
@@ -161,15 +196,17 @@
       </div>
     </section>
 
+    <!-- TRIVIA -->
     <section id="tab-home" class="hidden">
       <div class="hero">
         <h1>📜 Royal Trivia Quest</h1>
-        <p>Answer ancient &amp; medieval trivia to earn Gold Crowns and open Royal Chests!</p>
+        <p class="muted" style="margin-bottom:16px">Answer ancient &amp; medieval trivia to earn Gold Crowns and open Royal Chests!</p>
         <button class="btn btn-gold" style="font-size:1.15rem;padding:14px 28px" onclick="startQuest()">Begin Trivia Quest</button>
       </div>
       <div id="questArea" class="panel hidden"></div>
     </section>
 
+    <!-- MARKET -->
     <section id="tab-market" class="hidden">
       <div class="panel">
         <div class="market-top">
@@ -180,38 +217,44 @@
       </div>
     </section>
 
+    <!-- BAZAAR -->
     <section id="tab-bazaar" class="hidden">
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
-          <div><h2>⚖️ The Grand Bazaar</h2><p class="muted">Buy &amp; sell Medivals online, or visit the Twilight Booth.</p></div>
+          <div><h2>⚖️ The Grand Bazaar</h2><p class="muted">Browse listings, manage your sales, or visit the high-stakes Twilight Booth.</p></div>
           <button class="btn btn-gold" onclick="openListModal()">+ List a Medival</button>
         </div>
         <div class="subtabs">
-          <button class="btn btn-blue" onclick="switchBazaarView('player')">Player Listings</button>
-          <button class="btn btn-purple" onclick="switchBazaarView('twilight')">🌑 Twilight Merchant Booth</button>
+          <button class="btn btn-blue" onclick="switchBazaarView('player')">All Listings</button>
+          <button class="btn btn-green" onclick="switchBazaarView('mine')">My Listings</button>
+          <button class="btn btn-purple" onclick="switchBazaarView('twilight')">🌑 Twilight Bazaar</button>
         </div>
         <div id="bazaarPlayerView">
           <div class="toolbar">
             <input id="bazaarSearch" type="text" placeholder="Search Medival or seller..." oninput="renderBazaar()" />
             <select id="bazaarRarity" onchange="renderBazaar()"><option value="ALL">All Rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Chroma</option><option>Mystical</option></select>
+            <select id="bazaarSort" onchange="renderBazaar()"><option value="newest">Newest</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option></select>
             <button class="btn" onclick="loadBazaar()">🔄 Refresh</button>
           </div>
           <div id="bazaarGrid" class="grid"></div>
         </div>
         <div id="bazaarTwilightView" class="hidden">
-          <p class="muted" style="margin-bottom:14px">Trade specific Medivals + Gold to forge <strong>Mystical</strong> collectibles!</p>
+          <p class="muted" style="margin-bottom:14px">High-stakes Mystical crafting! Only the richest champions can afford these.</p>
           <div id="twilightGrid" class="grid"></div>
         </div>
       </div>
     </section>
 
+    <!-- VAULT -->
     <section id="tab-vault" class="hidden">
       <div class="panel"><h2>🛡️ Royal Vault</h2><p id="vaultSummary" class="muted" style="margin-top:6px">Sign in to view your collection.</p><div id="vaultGrid" class="grid"></div></div>
     </section>
 
+    <!-- LEADERBOARD -->
     <section id="tab-ranks" class="hidden">
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center"><h2>🏆 Hall of Legends</h2><button class="btn" onclick="loadLeaderboard()">🔄 Refresh</button></div>
+        <p class="muted" style="margin-top:4px">Click any player's name to open their Profile, friend them, or ask to trade!</p>
         <table><thead><tr><th>#</th><th>Status</th><th>Champion</th><th>Medivals</th><th>Gold</th><th>King Wins</th><th>Net Worth</th></tr></thead><tbody id="ranksBody"></tbody></table>
       </div>
     </section>
@@ -233,6 +276,7 @@
     </form>
   </div>
 
+  <!-- MODALS -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal">
       <h2 id="authTitle" style="color:var(--gold);margin-bottom:14px">Enter the Kingdom</h2>
@@ -254,16 +298,41 @@
       <div style="display:flex;flex-direction:column;gap:10px">
         <input id="badgeTargetInput" type="text" placeholder="Player username (e.g. TimBuckOne)" />
         <select id="badgeSelect"></select>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-green" style="flex:1" onclick="ownerBadgeAction('give')">Give Badge</button>
-          <button class="btn btn-red" style="flex:1" onclick="ownerBadgeAction('remove')">Remove Badge</button>
-        </div>
-        <div style="border-top:2px solid #3c3061;padding-top:10px;display:flex;gap:8px">
-          <button class="btn btn-red" style="flex:1" onclick="staffMuteAction(true)">🔇 Mute Chat</button>
-          <button class="btn btn-blue" style="flex:1" onclick="staffMuteAction(false)">🔊 Unmute</button>
-        </div>
+        <div style="display:flex;gap:8px"><button class="btn btn-green" style="flex:1" onclick="ownerBadgeAction('give')">Give Badge</button><button class="btn btn-red" style="flex:1" onclick="ownerBadgeAction('remove')">Remove Badge</button></div>
+        <div style="border-top:2px solid #3c3061;padding-top:10px;display:flex;gap:8px"><button class="btn btn-red" style="flex:1" onclick="staffMuteAction(true)">🔇 Mute Chat</button><button class="btn btn-blue" style="flex:1" onclick="staffMuteAction(false)">🔊 Unmute</button></div>
         <button class="btn" onclick="closeModal('ownerModal')">Close</button>
       </div>
+    </div>
+  </div>
+
+  <div id="tradeModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="tradeModalTitle" style="color:var(--gold);margin-bottom:10px">🤝 Send Trade Offer</h2>
+      <div style="text-align:left">
+        <strong style="color:#69f0ae">You Offer:</strong>
+        <div id="tradeOfferList" class="trade-scroll"></div>
+        <input id="tradeOfferGold" type="number" min="0" value="0" style="width:100%;margin-bottom:12px" placeholder="Gold Crowns to offer" />
+        <strong style="color:var(--gold)">You Request:</strong>
+        <div id="tradeWantList" class="trade-scroll"></div>
+        <input id="tradeWantGold" type="number" min="0" value="0" style="width:100%;margin-bottom:14px" placeholder="Gold Crowns to request" />
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn btn-gold" style="flex:1" onclick="sendTradeOffer()">Send Offer</button><button class="btn btn-red" style="flex:1" onclick="closeModal('tradeModal')">Cancel</button></div>
+    </div>
+  </div>
+
+  <div id="inboxModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="color:var(--gold);margin-bottom:10px">🔔 Trade Inbox</h2>
+      <div id="inboxList" class="trade-scroll" style="max-height:360px"></div>
+      <button class="btn btn-gold" style="margin-top:10px" onclick="closeModal('inboxModal')">Close</button>
+    </div>
+  </div>
+
+  <div id="requestsModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="color:var(--gold);margin-bottom:10px">👥 Friends &amp; Requests</h2>
+      <div id="requestsList" class="trade-scroll" style="max-height:360px"></div>
+      <button class="btn btn-gold" style="margin-top:10px" onclick="closeModal('requestsModal')">Close</button>
     </div>
   </div>
 
@@ -271,7 +340,7 @@
     <div class="modal">
       <div id="packOpeningState" style="display:flex;flex-direction:column;align-items:center;gap:14px">
         <div id="packOpeningVisual" class="pack-shaking"></div>
-        <h2 style="font-family:'Titan One',sans-serif;letter-spacing:1px">OPENING PACK...</h2>
+        <h2 style="font-family:'Titan One',sans-serif">OPENING PACK...</h2>
         <button id="stopAutoOpeningBtn" class="btn btn-red hidden" onclick="stopAutoOpen()">⏹ Stop Auto-Open</button>
       </div>
       <div id="packResultState" class="hidden"></div>
@@ -296,32 +365,24 @@
 
   <script>
     let CONFIG = null, USER = null, TOKEN = localStorage.getItem('medivalet_token');
-    let BAZAAR_LISTINGS = [], isRegisterMode = false, questSession = null, chatOpen = false, unreadCount = 0;
+    let BAZAAR_LISTINGS = [], bazaarMode = 'player', isRegisterMode = false, questSession = null, chatOpen = false, unreadCount = 0;
     let confettiPieces = [], confettiRunning = false, autoOpenEnabled = false, autoOpenActive = false, autoOpenTimer = null, autoOpenCount = 0;
+    let VIEWED_PROFILE = null;
 
     function launchConfetti(big) {
-      const canvas = document.getElementById('confettiCanvas'); canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-      const colors = ['#f5b935','#ef5350','#29b6f6','#69f0ae','#ab47bc','#ff7043','#ffffff'];
-      for (let i = 0; i < (big ? 170 : 85); i++) {
-        confettiPieces.push({ x:canvas.width/2+(Math.random()-0.5)*180, y:canvas.height*0.45+(Math.random()-0.5)*80, vx:(Math.random()-0.5)*(big?16:11), vy:-Math.random()*(big?15:11)-3, w:Math.random()*9+5, h:Math.random()*6+4, color:colors[Math.floor(Math.random()*colors.length)], tilt:Math.random()*6.28, spin:(Math.random()-0.5)*0.25, life:1 });
-      }
+      const c = document.getElementById('confettiCanvas'); c.width = window.innerWidth; c.height = window.innerHeight;
+      const cols = ['#f5b935','#ef5350','#29b6f6','#69f0ae','#ab47bc','#ff7043','#fff'];
+      for (let i = 0; i < (big ? 170 : 85); i++) confettiPieces.push({ x:c.width/2+(Math.random()-0.5)*180, y:c.height*0.45+(Math.random()-0.5)*80, vx:(Math.random()-0.5)*(big?16:11), vy:-Math.random()*(big?15:11)-3, w:Math.random()*9+5, h:Math.random()*6+4, color:cols[Math.floor(Math.random()*cols.length)], tilt:Math.random()*6.28, spin:(Math.random()-0.5)*0.25, life:1 });
       if (!confettiRunning) { confettiRunning = true; requestAnimationFrame(stepConfetti); }
     }
     function stepConfetti() {
-      const canvas = document.getElementById('confettiCanvas'), ctx = canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height);
-      confettiPieces = confettiPieces.filter(p => p.y < canvas.height + 40 && p.life > 0.02);
-      for (const p of confettiPieces) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.vx *= 0.985; p.tilt += p.spin; if (p.y > canvas.height * 0.78) p.life -= 0.03;
-        ctx.save(); ctx.globalAlpha = Math.max(0,p.life); ctx.translate(p.x,p.y); ctx.rotate(p.tilt); ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
-      }
-      if (confettiPieces.length > 0) requestAnimationFrame(stepConfetti); else { confettiRunning = false; ctx.clearRect(0,0,canvas.width,canvas.height); }
+      const c = document.getElementById('confettiCanvas'), ctx = c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+      confettiPieces = confettiPieces.filter(p => p.y < c.height+40 && p.life > 0.02);
+      for (const p of confettiPieces) { p.x+=p.vx; p.y+=p.vy; p.vy+=0.34; p.vx*=0.985; p.tilt+=p.spin; if(p.y>c.height*0.78)p.life-=0.03; ctx.save(); ctx.globalAlpha=Math.max(0,p.life); ctx.translate(p.x,p.y); ctx.rotate(p.tilt); ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }
+      if (confettiPieces.length) requestAnimationFrame(stepConfetti); else { confettiRunning = false; ctx.clearRect(0,0,c.width,c.height); }
     }
-
     function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function badgesMarkup(list) {
-      if (!CONFIG || !list || !list.length) return '';
-      return list.map(id => { const b = CONFIG.badges[id]; return b ? `<span class="badge-chip" style="background:${b.color};color:${b.text}">${b.icon} ${esc(b.name)}</span>` : ''; }).join('');
-    }
+    function badgesMarkup(list) { return (!CONFIG || !list?.length) ? '' : list.map(id => { const b = CONFIG.badges[id]; return b ? `<span class="badge-chip" style="background:${b.color};color:${b.text}">${b.icon} ${esc(b.name)}</span>` : ''; }).join(''); }
     async function api(url, method = 'GET', body = null) {
       const headers = { 'Content-Type': 'application/json' }; if (TOKEN) headers['Authorization'] = `Bearer ${TOKEN}`;
       const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : null });
@@ -334,14 +395,142 @@
       if (TOKEN) { try { USER = (await api('/api/me')).user; } catch { TOKEN = null; localStorage.removeItem('medivalet_token'); } }
       renderHUD(); renderMarket(); initCastleGame(); await loadBazaar(); await loadLeaderboard(); connectLiveChat();
       setInterval(updateHourlyTimer, 1000);
-      setInterval(() => { if (TOKEN) api('/api/heartbeat', 'POST').catch(() => {}); }, 12000);
+      setInterval(() => { if (TOKEN) { api('/api/heartbeat', 'POST').catch(() => {}); api('/api/me').then(d => { USER = d.user; renderHUD(); }).catch(() => {}); } }, 12000);
       setInterval(() => { loadLeaderboard(); }, 8000);
     }
 
+    // PROFILES, FRIENDS & TRADES
+    function openMyProfile() { if (!USER) return openAuthModal(); viewProfile(USER.username); }
+    async function searchPlayers(q) {
+      const box = document.getElementById('playerSearchResults');
+      if (!q.trim()) { box.classList.add('hidden'); return; }
+      try {
+        const d = await api(`/api/players/search?q=${encodeURIComponent(q.trim())}`);
+        box.innerHTML = d.players.length ? d.players.map(p => `<div class="search-row" onclick="document.getElementById('playerSearchResults').classList.add('hidden'); viewProfile('${esc(p.username)}')"><span>${CONFIG.medivals[p.avatar]?.emoji || '👨‍🌾'}</span><strong>${esc(p.username)}</strong>${p.online ? '<span style="color:#69f0ae;margin-left:auto">●</span>' : ''}</div>`).join('') : '<div class="search-row muted">No players found</div>';
+        box.classList.remove('hidden');
+      } catch {}
+    }
+
+    async function viewProfile(username) {
+      switchTab('profile');
+      try {
+        const data = await api(`/api/profile/${encodeURIComponent(username)}`);
+        VIEWED_PROFILE = data.profile;
+        renderProfile();
+      } catch (e) { document.getElementById('profileContent').innerHTML = `<p style="color:#ff8a80">${esc(e.message)}</p>`; }
+    }
+
+    function renderProfile() {
+      const p = VIEWED_PROFILE; if (!p) return;
+      const isMe = USER && p.username.toLowerCase() === USER.username.toLowerCase();
+      const invEntries = Object.entries(p.inventory || {}).sort((a,b) => (CONFIG.rarities[CONFIG.medivals[b[0]]?.rarity]?.order||0) - (CONFIG.rarities[CONFIG.medivals[a[0]]?.rarity]?.order||0));
+      const joined = new Date(p.createdAt || Date.now()).toLocaleDateString(undefined, { month:'long', day:'numeric', year:'numeric' });
+      let actionHtml = '';
+      if (isMe) {
+        const tCount = USER.pendingTradeCount || 0, fCount = (USER.friendRequests || []).length;
+        actionHtml = `
+          <button class="btn btn-green" onclick="claimHourly()">🎁 Hourly Reward</button>
+          <button class="btn btn-blue" onclick="openInboxModal()">🔔 Inbox ${tCount ? `<span class="unread-badge">${tCount}</span>` : ''}</button>
+          <button class="btn" onclick="openRequestsModal()">👥 Requests ${fCount ? `<span class="unread-badge">${fCount}</span>` : ''}</button>`;
+      } else if (USER) {
+        let fBtn = `<button class="btn btn-green" onclick="friendRequest('${esc(p.username)}')">+ Add Friend</button>`;
+        if (p.friendStatus === 'friends') fBtn = `<button class="btn btn-red" onclick="removeFriend('${esc(p.username)}')">✓ Friends (Remove)</button>`;
+        else if (p.friendStatus === 'outgoing') fBtn = `<button class="btn" disabled>⏳ Request Sent</button>`;
+        else if (p.friendStatus === 'incoming') fBtn = `<button class="btn btn-green" onclick="respondFriend('${esc(p.username)}', true)">Accept Friend</button>`;
+        actionHtml = `${fBtn} <button class="btn btn-gold" onclick="openTradeModal()">🤝 Ask to Trade</button>`;
+      }
+
+      document.getElementById('profileContent').innerHTML = `
+        <div class="profile-banner">
+          <div class="profile-head">
+            <div class="profile-id">
+              ${avatarMarkup(CONFIG.medivals[p.avatar] || CONFIG.medivals.peasant)}
+              <div>
+                <h2 style="font-size:1.8rem;color:#fff">${esc(p.username)} ${badgesMarkup(p.badges)}</h2>
+                <p class="muted" style="margin-top:4px">${p.online ? '<span style="color:#69f0ae">● Online</span>' : '○ Offline'} • 👥 ${p.friendCount} Friends • 📅 Joined ${joined}</p>
+              </div>
+            </div>
+            <div class="profile-actions">${actionHtml}</div>
+          </div>
+        </div>
+        <h3 style="color:var(--gold)">Stats</h3>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">🛡️</div><div><div class="stat-label">Medivals Unlocked</div><div class="stat-val">${invEntries.length}</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🪙</div><div><div class="stat-label">Gold Crowns</div><div class="stat-val">${p.gold.toLocaleString()}</div></div></div>
+          <div class="stat-card"><div class="stat-icon">💰</div><div><div class="stat-label">Lifetime Gold</div><div class="stat-val">${(p.lifetimeGold || p.gold).toLocaleString()}</div></div></div>
+          <div class="stat-card"><div class="stat-icon">📦</div><div><div class="stat-label">Packs Opened</div><div class="stat-val">${p.packsOpened || 0}</div></div></div>
+        </div>
+        <h3 style="color:var(--gold)">${esc(p.username)}'s Medivals (${invEntries.length})</h3>
+        <div class="grid">${invEntries.length ? invEntries.map(([id, qty]) => {
+          const m = CONFIG.medivals[id]; if (!m) return '';
+          return `<div class="card"><span class="qty-badge">x${qty}</span>${avatarMarkup(m)}<span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h3>${m.name}</h3></div>`;
+        }).join('') : '<p class="muted">No Medivals yet.</p>'}</div>`;
+    }
+
+    async function friendRequest(u) { try { const d = await api('/api/friends/request','POST',{username:u}); USER=d.user; VIEWED_PROFILE.friendStatus=d.status; renderProfile(); toast('Friend request updated!'); } catch(e){toast(e.message);} }
+    async function respondFriend(u, accept) { try { USER = (await api('/api/friends/respond','POST',{username:u,accept})).user; if(VIEWED_PROFILE) viewProfile(VIEWED_PROFILE.username); openRequestsModal(); toast(accept?'Friend added!':'Declined.'); } catch(e){toast(e.message);} }
+    async function removeFriend(u) { try { USER = (await api('/api/friends/remove','POST',{username:u})).user; if(VIEWED_PROFILE) viewProfile(VIEWED_PROFILE.username); toast('Removed friend.'); } catch(e){toast(e.message);} }
+
+    function openRequestsModal() {
+      if (!USER) return openAuthModal();
+      const reqs = USER.friendRequests || [], friends = USER.friends || [];
+      let html = `<strong style="color:var(--gold)">Incoming Requests (${reqs.length})</strong>`;
+      html += reqs.length ? reqs.map(r => `<div class="odds-row"><span>${CONFIG.medivals[r.avatar]?.emoji||'👨‍🌾'} <strong>${esc(r.username)}</strong></span><div><button class="btn btn-green" style="padding:5px 10px" onclick="respondFriend('${esc(r.username)}',true)">Accept</button> <button class="btn btn-red" style="padding:5px 10px" onclick="respondFriend('${esc(r.username)}',false)">✕</button></div></div>`).join('') : '<p class="muted">None right now.</p>';
+      html += `<strong style="color:#69f0ae;margin-top:10px">Friends (${friends.length})</strong>`;
+      html += friends.length ? friends.map(f => `<div class="odds-row"><span class="clickable-name" onclick="closeModal('requestsModal'); viewProfile('${esc(f.username)}')">${CONFIG.medivals[f.avatar]?.emoji||'👨‍🌾'} <strong>${esc(f.username)}</strong></span><button class="btn btn-red" style="padding:4px 10px" onclick="removeFriend('${esc(f.username)}')">Remove</button></div>`).join('') : '<p class="muted">No friends added yet.</p>';
+      document.getElementById('requestsList').innerHTML = html;
+      document.getElementById('requestsModal').classList.add('open');
+    }
+
+    function openTradeModal() {
+      if (!USER) return openAuthModal();
+      const p = VIEWED_PROFILE; if (!p) return;
+      document.getElementById('tradeModalTitle').textContent = `🤝 Trade with ${p.username}`;
+      document.getElementById('tradeOfferGold').value = 0; document.getElementById('tradeWantGold').value = 0;
+      document.getElementById('tradeOfferList').innerHTML = Object.entries(USER.inventory||{}).map(([id,q]) => `<div class="odds-row"><span>${CONFIG.medivals[id].emoji} ${CONFIG.medivals[id].name} (x${q})</span><input type="number" class="trade-offer-qty" data-id="${id}" min="0" max="${q}" value="0" style="width:70px;padding:4px 8px" /></div>`).join('') || '<p class="muted">No Medivals</p>';
+      document.getElementById('tradeWantList').innerHTML = Object.entries(p.inventory||{}).map(([id,q]) => `<div class="odds-row"><span>${CONFIG.medivals[id].emoji} ${CONFIG.medivals[id].name} (x${q})</span><input type="number" class="trade-want-qty" data-id="${id}" min="0" max="${q}" value="0" style="width:70px;padding:4px 8px" /></div>`).join('') || '<p class="muted">No Medivals</p>';
+      document.getElementById('tradeModal').classList.add('open');
+    }
+    async function sendTradeOffer() {
+      const offerItems = {}, wantItems = {};
+      document.querySelectorAll('.trade-offer-qty').forEach(el => { const v = parseInt(el.value,10); if(v>0) offerItems[el.dataset.id]=v; });
+      document.querySelectorAll('.trade-want-qty').forEach(el => { const v = parseInt(el.value,10); if(v>0) wantItems[el.dataset.id]=v; });
+      try {
+        await api('/api/trade/send','POST',{ toUsername:VIEWED_PROFILE.username, offerItems, offerGold:parseInt(document.getElementById('tradeOfferGold').value,10)||0, wantItems, wantGold:parseInt(document.getElementById('tradeWantGold').value,10)||0 });
+        closeModal('tradeModal'); toast(`Trade offer sent to ${VIEWED_PROFILE.username}!`);
+      } catch(e){toast(e.message);}
+    }
+
+    function fmtTradeItems(items, gold) {
+      const parts = Object.entries(items||{}).map(([id,q]) => `${CONFIG.medivals[id]?.emoji||''} ${CONFIG.medivals[id]?.name||id} x${q}`);
+      if (gold > 0) parts.push(`👑 ${gold}`);
+      return parts.join(', ') || 'Nothing';
+    }
+    async function openInboxModal() {
+      if (!USER) return openAuthModal();
+      const d = await api('/api/trades');
+      document.getElementById('inboxList').innerHTML = d.trades.length ? d.trades.map(t => {
+        const incoming = t.toName.toLowerCase() === USER.username.toLowerCase();
+        const btns = t.status === 'pending'
+          ? (incoming ? `<button class="btn btn-green" style="padding:5px 10px" onclick="respondTrade('${t.id}','accept')">Accept</button> <button class="btn btn-red" style="padding:5px 10px" onclick="respondTrade('${t.id}','decline')">Decline</button>`
+                      : `<button class="btn btn-red" style="padding:5px 10px" onclick="respondTrade('${t.id}','cancel')">Cancel</button>`)
+          : `<span class="muted">${t.status.toUpperCase()}</span>`;
+        return `<div class="odds-row" style="flex-direction:column;align-items:stretch">
+          <div style="display:flex;justify-content:space-between"><strong>${incoming ? `From ${esc(t.fromName)}` : `To ${esc(t.toName)}`}</strong><div>${btns}</div></div>
+          <div style="font-size:0.84rem;color:#69f0ae">Offers: ${fmtTradeItems(t.offerItems, t.offerGold)}</div>
+          <div style="font-size:0.84rem;color:var(--gold)">Wants: ${fmtTradeItems(t.wantItems, t.wantGold)}</div>
+        </div>`;
+      }).join('') : '<p class="muted">Your Trade Inbox is empty.</p>';
+      document.getElementById('inboxModal').classList.add('open');
+    }
+    async function respondTrade(tradeId, action) {
+      try { const d = await api('/api/trade/respond','POST',{tradeId,action}); USER = d.user; renderHUD(); openInboxModal(); if(action==='accept'){launchConfetti(true); toast('🤝 Trade completed!');} } catch(e){toast(e.message);}
+    }
+
+    // STAFF PANEL
     function populateBadgeSelect() {
       const allowAll = USER && USER.isOwner;
-      const list = Object.values(CONFIG.badges).filter(b => allowAll || (b.id !== 'owner' && b.id !== 'co_owner'));
-      document.getElementById('badgeSelect').innerHTML = list.map(b => `<option value="${b.id}">${b.icon} ${b.name}</option>`).join('');
+      document.getElementById('badgeSelect').innerHTML = Object.values(CONFIG.badges).filter(b => allowAll || (b.id !== 'owner' && b.id !== 'co_owner')).map(b => `<option value="${b.id}">${b.icon} ${b.name}</option>`).join('');
     }
     function openOwnerModal() {
       if (!USER || (!USER.isOwner && !USER.isCoOwner)) return;
@@ -353,19 +542,14 @@
     async function ownerBadgeAction(action) {
       const username = document.getElementById('badgeTargetInput').value.trim(), badgeId = document.getElementById('badgeSelect').value;
       if (!username) return toast('Enter a player username!');
-      try {
-        const res = await api(`/api/badges/${action}`, 'POST', { username, badgeId });
-        if (USER && res.target?.username.toLowerCase() === USER.username.toLowerCase()) { USER.badges = res.target.badges; USER.isCoOwner = res.target.isCoOwner; renderHUD(); }
-        await loadLeaderboard(); toast(action === 'give' ? 'Badge granted!' : 'Badge removed!');
-      } catch (e) { toast(e.message); }
+      try { const res = await api(`/api/badges/${action}`,'POST',{username,badgeId}); if(USER && res.target?.username.toLowerCase()===USER.username.toLowerCase()){USER.badges=res.target.badges;USER.isCoOwner=res.target.isCoOwner;renderHUD();} await loadLeaderboard(); toast(action==='give'?'Badge granted!':'Badge removed!'); } catch(e){toast(e.message);}
     }
     async function staffMuteAction(muted) {
-      const username = document.getElementById('badgeTargetInput').value.trim();
-      if (!username) return toast('Enter a player username!');
-      try { await api('/api/chat/mute', 'POST', { username, muted }); toast(muted ? `${username} muted!` : `${username} unmuted!`); }
-      catch (e) { toast(e.message); }
+      const username = document.getElementById('badgeTargetInput').value.trim(); if (!username) return toast('Enter a username!');
+      try { await api('/api/chat/mute','POST',{username,muted}); toast(muted?`${username} muted!`:`${username} unmuted!`); } catch(e){toast(e.message);}
     }
 
+    // CASTLE RUN (15 LEVELS)
     const TILE = 40;
     const CASTLE_LEVELS = [
       { name:'Outer Gate', reward:35, map:['###############','#S..C.#...C...#','###.#.#.#####.#','#...#.......#.#','#.#####.###.#.#','#..C..#.#...#.#','#####.#.#.###.#','#....C..#....E#','###############'], enemies:[{x:5,y:3,minX:5,maxX:11,minY:3,maxY:3,vx:1.8,vy:0,emoji:'👺'},{x:2,y:7,minX:1,maxX:7,minY:7,maxY:7,vx:1.9,vy:0,emoji:'👺'}] },
@@ -389,268 +573,193 @@
 
     function initCastleGame() {
       renderCastleSelect(); loadCastleLevel(0, true);
-      window.addEventListener('keydown', e => { if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key) && !document.getElementById('tab-castle').classList.contains('hidden')) e.preventDefault(); castle.keysDown[e.key.toLowerCase()] = true; });
-      window.addEventListener('keyup', e => { castle.keysDown[e.key.toLowerCase()] = false; });
+      window.addEventListener('keydown', e => { if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key) && !document.getElementById('tab-castle').classList.contains('hidden')) e.preventDefault(); castle.keysDown[e.key.toLowerCase()]=true; });
+      window.addEventListener('keyup', e => { castle.keysDown[e.key.toLowerCase()]=false; });
       requestAnimationFrame(castleLoop);
     }
     function setMove(dx, dy) { castle.padMove = { x: dx, y: dy }; }
     function stopMove() { castle.padMove = { x: 0, y: 0 }; }
     function renderCastleSelect() {
-      const maxUnlocked = USER ? (USER.castleUnlocked || 0) : 0, sel = document.getElementById('castleLevelSelect');
-      sel.innerHTML = CASTLE_LEVELS.map((l, i) => `<option value="${i}" ${i > maxUnlocked ? 'disabled' : ''}>${i > maxUnlocked ? '🔒 ' : ''}Lvl ${i+1}: ${l.name}</option>`).join('');
-      sel.value = String(Math.min(castle.levelIdx, maxUnlocked));
+      const max = USER ? (USER.castleUnlocked || 0) : 0, sel = document.getElementById('castleLevelSelect');
+      sel.innerHTML = CASTLE_LEVELS.map((l, i) => `<option value="${i}" ${i > max ? 'disabled' : ''}>${i > max ? '🔒 ' : ''}Lvl ${i+1}: ${l.name}</option>`).join('');
+      sel.value = String(Math.min(castle.levelIdx, max));
     }
     function jumpCastleLevel(val) { loadCastleLevel(parseInt(val, 10) || 0, true); }
-
     async function loadCastleLevel(idx, freshRun) {
       if (freshRun && USER) { try { castle.runId = (await api('/api/castle/start', 'POST', { startLevel: idx })).runId; } catch {} }
-      castle.levelIdx = idx; castle.justWon = false;
-      const lvl = CASTLE_LEVELS[idx];
+      castle.levelIdx = idx; castle.justWon = false; const lvl = CASTLE_LEVELS[idx];
       castle.grid = lvl.map.map(r => r.split(''));
       castle.enemies = lvl.enemies.map(e => ({ x:(e.x+0.5)*TILE, y:(e.y+0.5)*TILE, minX:(e.minX+0.5)*TILE, maxX:(e.maxX+0.5)*TILE, minY:(e.minY+0.5)*TILE, maxY:(e.maxY+0.5)*TILE, vx:e.vx, vy:e.vy, emoji:e.emoji }));
-      for (let r = 0; r < castle.grid.length; r++) for (let c = 0; c < castle.grid[r].length; c++) if (castle.grid[r][c] === 'S') { castle.player.x = (c+0.5)*TILE; castle.player.y = (r+0.5)*TILE; castle.grid[r][c] = '.'; }
-      castle.player.hearts = 3; castle.player.invuln = 0; castle.player.hasKey = false; castle.paused = false;
-      document.getElementById('castleBanner').classList.add('hidden');
-      renderCastleSelect(); updateCastleHUD();
+      for (let r=0; r<castle.grid.length; r++) for (let c=0; c<castle.grid[r].length; c++) if (castle.grid[r][c]==='S') { castle.player.x=(c+0.5)*TILE; castle.player.y=(r+0.5)*TILE; castle.grid[r][c]='.'; }
+      castle.player.hearts=3; castle.player.invuln=0; castle.player.hasKey=false; castle.paused=false;
+      document.getElementById('castleBanner').classList.add('hidden'); renderCastleSelect(); updateCastleHUD();
     }
     function restartCurrentLevel() { loadCastleLevel(castle.justWon ? 0 : castle.levelIdx, true); }
     function updateCastleHUD() {
       const lvl = CASTLE_LEVELS[castle.levelIdx], hasDoor = lvl.map.some(r => r.includes('D'));
-      document.getElementById('castleLevelLabel').textContent = `Level ${castle.levelIdx + 1} / 15: ${lvl.name}`;
-      document.getElementById('castleHearts').textContent = '❤️'.repeat(castle.player.hearts) + '🖤'.repeat(3 - castle.player.hearts);
-      document.getElementById('castleKeyStatus').textContent = hasDoor ? (castle.player.hasKey ? '🔑 Gate Unlocked!' : '🔒 Find Key 🔑') : (castle.levelIdx === 14 ? '👑 Reach the King!' : '🚪 Gate Open');
+      document.getElementById('castleLevelLabel').textContent = `Level ${castle.levelIdx+1} / 15: ${lvl.name}`;
+      document.getElementById('castleHearts').textContent = '❤️'.repeat(castle.player.hearts) + '🖤'.repeat(3-castle.player.hearts);
+      document.getElementById('castleKeyStatus').textContent = hasDoor ? (castle.player.hasKey ? '🔑 Gate Unlocked!' : '🔒 Find Key 🔑') : (castle.levelIdx===14 ? '👑 Reach the King!' : '🚪 Gate Open');
     }
-    function isSolidTile(r, c) { return r < 0 || c < 0 || r >= castle.grid.length || c >= castle.grid[0].length || castle.grid[r][c] === '#' || (castle.grid[r][c] === 'D' && !castle.player.hasKey); }
-    function hitsWall(nx, ny, r) { return [[nx-r,ny-r],[nx+r,ny-r],[nx-r,ny+r],[nx+r,ny+r]].some(([px, py]) => isSolidTile(Math.floor(py/TILE), Math.floor(px/TILE))); }
+    function isSolidTile(r,c) { return r<0||c<0||r>=castle.grid.length||c>=castle.grid[0].length||castle.grid[r][c]==='#'||(castle.grid[r][c]==='D'&&!castle.player.hasKey); }
+    function hitsWall(nx,ny,r) { return [[nx-r,ny-r],[nx+r,ny-r],[nx-r,ny+r],[nx+r,ny+r]].some(([px,py]) => isSolidTile(Math.floor(py/TILE),Math.floor(px/TILE))); }
     function damagePlayer() {
-      if (castle.player.invuln > 0 || castle.paused) return;
-      castle.player.hearts -= 1; castle.player.invuln = 1.2; updateCastleHUD();
-      if (castle.player.hearts <= 0) {
-        castle.paused = true; const b = document.getElementById('castleBanner'); b.classList.remove('hidden');
-        b.innerHTML = `<h3 style="color:#ff6b6b">💀 Defeated by the Castle Guard!</h3><button class="btn btn-gold" style="margin-top:8px" onclick="restartCurrentLevel()">Retry Level</button>`;
-      }
+      if (castle.player.invuln>0 || castle.paused) return;
+      castle.player.hearts--; castle.player.invuln=1.2; updateCastleHUD();
+      if (castle.player.hearts<=0) { castle.paused=true; const b=document.getElementById('castleBanner'); b.classList.remove('hidden'); b.innerHTML=`<h3 style="color:#ff6b6b">💀 Defeated!</h3><button class="btn btn-gold" style="margin-top:8px" onclick="restartCurrentLevel()">Retry</button>`; }
     }
     function castleLoop(ts) {
-      if (!castle.lastTime) castle.lastTime = ts;
-      const dt = Math.min((ts - castle.lastTime) / 1000, 0.05); castle.lastTime = ts;
-      const vis = !document.getElementById('tab-castle').classList.contains('hidden');
-      if (vis && !castle.paused) updateCastle(dt);
-      if (vis) drawCastle();
-      requestAnimationFrame(castleLoop);
+      if(!castle.lastTime) castle.lastTime=ts;
+      const dt=Math.min((ts-castle.lastTime)/1000,0.05); castle.lastTime=ts;
+      const vis=!document.getElementById('tab-castle').classList.contains('hidden');
+      if(vis && !castle.paused) updateCastle(dt); if(vis) drawCastle(); requestAnimationFrame(castleLoop);
     }
     function updateCastle(dt) {
-      castle.spikeTimer += dt; if (castle.spikeTimer > 1.4) { castle.spikeTimer = 0; castle.spikesActive = !castle.spikesActive; }
-      if (castle.player.invuln > 0) castle.player.invuln -= dt;
-      let mx = castle.padMove.x, my = castle.padMove.y;
-      if (castle.keysDown['arrowleft'] || castle.keysDown['a']) mx -= 1; if (castle.keysDown['arrowright'] || castle.keysDown['d']) mx += 1;
-      if (castle.keysDown['arrowup'] || castle.keysDown['w']) my -= 1; if (castle.keysDown['arrowdown'] || castle.keysDown['s']) my += 1;
-      if (mx && my) { mx *= 0.7071; my *= 0.7071; }
-      const speed = 175 * dt, nx = castle.player.x + mx * speed; if (!hitsWall(nx, castle.player.y, castle.player.r)) castle.player.x = nx;
-      const ny = castle.player.y + my * speed; if (!hitsWall(castle.player.x, ny, castle.player.r)) castle.player.y = ny;
-      for (const e of castle.enemies) {
-        e.x += e.vx * 60 * dt; e.y += e.vy * 60 * dt;
-        if (e.x < e.minX) { e.x = e.minX; e.vx = Math.abs(e.vx); } if (e.x > e.maxX) { e.x = e.maxX; e.vx = -Math.abs(e.vx); }
-        if (e.y < e.minY) { e.y = e.minY; e.vy = Math.abs(e.vy); } if (e.y > e.maxY) { e.y = e.maxY; e.vy = -Math.abs(e.vy); }
-        if (Math.hypot(e.x - castle.player.x, e.y - castle.player.y) < 23) damagePlayer();
-      }
-      const col = Math.floor(castle.player.x / TILE), row = Math.floor(castle.player.y / TILE), tile = castle.grid[row]?.[col];
-      if (tile === 'C') { castle.grid[row][col] = '.'; if (USER && castle.runId) { api('/api/castle/coin','POST',{runId:castle.runId}).then(d=>{USER=d.user;renderHUD();}); toast('🪙 +8 Gold!'); } }
-      else if (tile === 'K') { castle.grid[row][col] = '.'; castle.player.hasKey = true; updateCastleHUD(); toast('🔑 Gate Key collected!'); }
-      else if (tile === '*' && castle.spikesActive) damagePlayer();
-      else if (tile === 'E' || (tile === 'D' && castle.player.hasKey)) completeCastleLevel(castle.levelIdx, false);
-      else if (tile === 'G') completeCastleLevel(castle.levelIdx, true);
+      castle.spikeTimer+=dt; if(castle.spikeTimer>1.4){castle.spikeTimer=0;castle.spikesActive=!castle.spikesActive;}
+      if(castle.player.invuln>0) castle.player.invuln-=dt;
+      let mx=castle.padMove.x, my=castle.padMove.y;
+      if(castle.keysDown['arrowleft']||castle.keysDown['a'])mx-=1; if(castle.keysDown['arrowright']||castle.keysDown['d'])mx+=1;
+      if(castle.keysDown['arrowup']||castle.keysDown['w'])my-=1; if(castle.keysDown['arrowdown']||castle.keysDown['s'])my+=1;
+      if(mx&&my){mx*=0.7071;my*=0.7071;}
+      const speed=175*dt, nx=castle.player.x+mx*speed; if(!hitsWall(nx,castle.player.y,castle.player.r)) castle.player.x=nx;
+      const ny=castle.player.y+my*speed; if(!hitsWall(castle.player.x,ny,castle.player.r)) castle.player.y=ny;
+      for(const e of castle.enemies){ e.x+=e.vx*60*dt; e.y+=e.vy*60*dt; if(e.x<e.minX){e.x=e.minX;e.vx=Math.abs(e.vx);} if(e.x>e.maxX){e.x=e.maxX;e.vx=-Math.abs(e.vx);} if(e.y<e.minY){e.y=e.minY;e.vy=Math.abs(e.vy);} if(e.y>e.maxY){e.y=e.maxY;e.vy=-Math.abs(e.vy);} if(Math.hypot(e.x-castle.player.x,e.y-castle.player.y)<23) damagePlayer(); }
+      const col=Math.floor(castle.player.x/TILE), row=Math.floor(castle.player.y/TILE), tile=castle.grid[row]?.[col];
+      if(tile==='C'){castle.grid[row][col]='.';if(USER&&castle.runId){api('/api/castle/coin','POST',{runId:castle.runId}).then(d=>{USER=d.user;renderHUD();});toast('🪙 +8 Gold!');}}
+      else if(tile==='K'){castle.grid[row][col]='.';castle.player.hasKey=true;updateCastleHUD();toast('🔑 Key collected!');}
+      else if(tile==='*'&&castle.spikesActive) damagePlayer();
+      else if(tile==='E'||(tile==='D'&&castle.player.hasKey)) completeCastleLevel(castle.levelIdx,false);
+      else if(tile==='G') completeCastleLevel(castle.levelIdx,true);
     }
     async function completeCastleLevel(lvlIdx, reachedKing) {
-      castle.paused = true; let rewardText = CASTLE_REWARDS_LOCAL[lvlIdx];
-      if (USER && castle.runId) {
-        try { const data = await api('/api/castle/clear', 'POST', { runId: castle.runId, levelIndex: lvlIdx }); USER = data.user; rewardText = data.reward; renderHUD(); renderCastleSelect(); loadLeaderboard(); } catch {}
-      } else if (!USER) toast('Sign in to save Castle Run Gold & wins!');
-      const b = document.getElementById('castleBanner'); b.classList.remove('hidden');
-      if (reachedKing) {
-        castle.justWon = true; launchConfetti(true);
-        b.innerHTML = `<h3 style="color:var(--gold)">👑 ALL HAIL THE CHAMPION! You Reached the King!</h3><p style="margin:6px 0">Reward: <strong>+👑 ${rewardText} Gold</strong> (Campaign reset to Level 1!)</p><button class="btn btn-gold" style="margin-top:6px" onclick="loadCastleLevel(0,true)">Start New Run at Level 1</button>`;
-      } else {
-        const nextIdx = lvlIdx + 1;
-        b.innerHTML = `<h3 style="color:var(--gold)">🎉 Level ${lvlIdx + 1} Cleared! +👑 ${rewardText} Gold!</h3><button class="btn btn-gold" style="margin-top:8px" onclick="loadCastleLevel(${nextIdx},false)">Enter Level ${nextIdx + 1} →</button>`;
-      }
+      castle.paused=true; let rewardText=CASTLE_REWARDS_LOCAL[lvlIdx];
+      if(USER&&castle.runId){ try{const d=await api('/api/castle/clear','POST',{runId:castle.runId,levelIndex:lvlIdx});USER=d.user;rewardText=d.reward;renderHUD();renderCastleSelect();loadLeaderboard();}catch{} }
+      const b=document.getElementById('castleBanner'); b.classList.remove('hidden');
+      if(reachedKing){ castle.justWon=true; launchConfetti(true); b.innerHTML=`<h3 style="color:var(--gold)">👑 ALL HAIL THE CHAMPION! You Reached the King!</h3><p style="margin:6px 0">Reward: <strong>+👑 ${rewardText} Gold</strong> (Reset to Level 1!)</p><button class="btn btn-gold" onclick="loadCastleLevel(0,true)">Start New Run at Level 1</button>`; }
+      else { const nextIdx=lvlIdx+1; b.innerHTML=`<h3 style="color:var(--gold)">🎉 Level ${lvlIdx+1} Cleared! +👑 ${rewardText} Gold!</h3><button class="btn btn-gold" style="margin-top:8px" onclick="loadCastleLevel(${nextIdx},false)">Enter Level ${nextIdx+1} →</button>`; }
     }
     function drawCastle() {
-      const canvas = document.getElementById('castleCanvas'), ctx = canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height);
-      for (let r = 0; r < castle.grid.length; r++) for (let c = 0; c < castle.grid[r].length; c++) {
-        const ch = castle.grid[r][c], x = c * TILE, y = r * TILE;
-        ctx.fillStyle = (castle.levelIdx === 14 && c >= 6 && c <= 8 && r >= 1 && r <= 7) ? ((r+c)%2===0?'#6a1b2d':'#581625') : ((r+c)%2===0?'#231c3a':'#1e1833');
+      const c=document.getElementById('castleCanvas'), ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height);
+      for(let r=0;r<castle.grid.length;r++) for(let col=0;col<castle.grid[r].length;col++){
+        const ch=castle.grid[r][col], x=col*TILE, y=r*TILE;
+        ctx.fillStyle=(castle.levelIdx===14&&col>=6&&col<=8&&r>=1&&r<=7)?((r+col)%2===0?'#6a1b2d':'#581625'):((r+col)%2===0?'#231c3a':'#1e1833');
         ctx.fillRect(x,y,TILE,TILE);
-        if (ch === '#') { ctx.fillStyle='#473c6b'; ctx.fillRect(x,y,TILE,TILE); ctx.strokeStyle='#2d2447'; ctx.lineWidth=2; ctx.strokeRect(x+1,y+1,TILE-2,TILE-2); }
-        else if (ch === '*') { ctx.fillStyle=castle.spikesActive?'#d32f2f':'#3d2a3a'; ctx.fillRect(x+4,y+4,TILE-8,TILE-8); ctx.font='20px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(castle.spikesActive?'🔥':'▫️',x+TILE/2,y+TILE/2); }
-        else if ('CKEDG'.includes(ch)) {
-          ctx.font = ch==='G'?'28px sans-serif':'22px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-          if (ch==='G') { ctx.fillStyle='rgba(245,185,53,0.28)'; ctx.beginPath(); ctx.arc(x+TILE/2,y+TILE/2,18,0,Math.PI*2); ctx.fill(); }
-          ctx.fillText(ch==='C'?'🪙':ch==='K'?'🔑':ch==='E'?'🚪':ch==='G'?'👑':(castle.player.hasKey?'🚪':'🔒'),x+TILE/2,y+TILE/2);
-        }
+        if(ch==='#'){ctx.fillStyle='#473c6b';ctx.fillRect(x,y,TILE,TILE);ctx.strokeStyle='#2d2447';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,TILE-2,TILE-2);}
+        else if(ch==='*'){ctx.fillStyle=castle.spikesActive?'#d32f2f':'#3d2a3a';ctx.fillRect(x+4,y+4,TILE-8,TILE-8);ctx.font='20px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(castle.spikesActive?'🔥':'▫️',x+TILE/2,y+TILE/2);}
+        else if('CKEDG'.includes(ch)){ctx.font=ch==='G'?'28px sans-serif':'22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';if(ch==='G'){ctx.fillStyle='rgba(245,185,53,0.28)';ctx.beginPath();ctx.arc(x+TILE/2,y+TILE/2,18,0,Math.PI*2);ctx.fill();}ctx.fillText(ch==='C'?'🪙':ch==='K'?'🔑':ch==='E'?'🚪':ch==='G'?'👑':(castle.player.hasKey?'🚪':'🔒'),x+TILE/2,y+TILE/2);}
       }
-      ctx.font='24px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      for (const e of castle.enemies) ctx.fillText(e.emoji,e.x,e.y);
-      if (castle.player.invuln <= 0 || Math.floor(castle.player.invuln*12)%2===0) {
-        ctx.fillStyle='rgba(30,136,229,0.35)'; ctx.beginPath(); ctx.arc(castle.player.x,castle.player.y,15,0,Math.PI*2); ctx.fill();
-        ctx.font='24px sans-serif'; ctx.fillText(USER && CONFIG?.medivals[USER.avatar] ? CONFIG.medivals[USER.avatar].emoji : '👨‍🌾', castle.player.x, castle.player.y+1);
-      }
+      ctx.font='24px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const e of castle.enemies) ctx.fillText(e.emoji,e.x,e.y);
+      if(castle.player.invuln<=0||Math.floor(castle.player.invuln*12)%2===0){ctx.fillStyle='rgba(30,136,229,0.35)';ctx.beginPath();ctx.arc(castle.player.x,castle.player.y,15,0,Math.PI*2);ctx.fill();ctx.font='24px sans-serif';ctx.fillText(USER&&CONFIG?.medivals[USER.avatar]?CONFIG.medivals[USER.avatar].emoji:'👨‍🌾',castle.player.x,castle.player.y+1);}
     }
 
     function connectLiveChat() {
-      const stream = new EventSource('/api/chat/stream');
-      stream.addEventListener('init', e => { const d = JSON.parse(e.data); document.getElementById('chatMessages').innerHTML = ''; d.messages.forEach(appendChatMessage); updateOnlineCount(d.online); });
-      stream.addEventListener('message', e => { appendChatMessage(JSON.parse(e.data)); if (!chatOpen) { unreadCount++; const b = document.getElementById('unreadBadge'); b.textContent = unreadCount>99?'99+':unreadCount; b.classList.remove('hidden'); } });
-      stream.addEventListener('online', e => updateOnlineCount(JSON.parse(e.data).online));
+      const s = new EventSource('/api/chat/stream');
+      s.addEventListener('init', e => { const d = JSON.parse(e.data); document.getElementById('chatMessages').innerHTML=''; d.messages.forEach(appendChatMessage); updateOnlineCount(d.online); });
+      s.addEventListener('message', e => { appendChatMessage(JSON.parse(e.data)); if(!chatOpen){unreadCount++;const b=document.getElementById('unreadBadge');b.textContent=unreadCount>99?'99+':unreadCount;b.classList.remove('hidden');} });
+      s.addEventListener('online', e => updateOnlineCount(JSON.parse(e.data).online));
     }
-    function updateOnlineCount(n) { document.getElementById('onlineStatus').textContent = `● ${n} Online`; document.getElementById('onlineLauncherCount').textContent = `● ${n}`; }
+    function updateOnlineCount(n) { document.getElementById('onlineStatus').textContent=`● ${n} Online`; document.getElementById('onlineLauncherCount').textContent=`● ${n}`; }
     function appendChatMessage(msg) {
-      const box = document.getElementById('chatMessages'), div = document.createElement('div');
-      div.className = 'chat-msg' + (msg.type === 'system' ? ' sys' : '');
-      if (msg.type === 'system') div.textContent = msg.text;
-      else { const ns = document.createElement('span'); ns.className = 'chat-user'; ns.innerHTML = esc(`${msg.avatarEmoji || '👨‍🌾'} ${msg.username}`) + badgesMarkup(msg.badges) + ':'; const ts = document.createElement('span'); ts.textContent = ' ' + msg.text; div.appendChild(ns); div.appendChild(ts); }
-      box.appendChild(div); box.scrollTop = box.scrollHeight;
+      const box=document.getElementById('chatMessages'), div=document.createElement('div');
+      div.className='chat-msg'+(msg.type==='system'?' sys':'');
+      if(msg.type==='system') div.textContent=msg.text;
+      else { const ns=document.createElement('span'); ns.className='chat-user'; ns.onclick=()=>viewProfile(msg.username); ns.innerHTML=esc(`${msg.avatarEmoji||'👨‍🌾'} ${msg.username}`)+badgesMarkup(msg.badges)+':'; const ts=document.createElement('span'); ts.textContent=' '+msg.text; div.appendChild(ns); div.appendChild(ts); }
+      box.appendChild(div); box.scrollTop=box.scrollHeight;
     }
-    function toggleChat(open) { chatOpen = open; document.getElementById('chatDrawer').classList.toggle('hidden', !open); document.getElementById('chatLauncher').classList.toggle('hidden', open); if (open) { unreadCount = 0; document.getElementById('unreadBadge').classList.add('hidden'); const b = document.getElementById('chatMessages'); b.scrollTop = b.scrollHeight; } }
-    async function sendChat(e) {
-      e.preventDefault(); if (!USER) return openAuthModal();
-      const input = document.getElementById('chatInput'), text = input.value.trim(); if (!text) return;
-      try { await api('/api/chat', 'POST', { text }); input.value = ''; } catch (err) { toast(err.message); }
-    }
+    function toggleChat(o) { chatOpen=o; document.getElementById('chatDrawer').classList.toggle('hidden',!o); document.getElementById('chatLauncher').classList.toggle('hidden',o); if(o){unreadCount=0;document.getElementById('unreadBadge').classList.add('hidden');const b=document.getElementById('chatMessages');b.scrollTop=b.scrollHeight;} }
+    async function sendChat(e) { e.preventDefault(); if(!USER) return openAuthModal(); const i=document.getElementById('chatInput'), t=i.value.trim(); if(!t)return; try{await api('/api/chat','POST',{text:t});i.value='';}catch(err){toast(err.message);} }
 
     function switchTab(tab) {
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
       document.querySelectorAll('.nav-tabs .btn').forEach(b => b.classList.toggle('active-tab', b.dataset.tab === tab));
-      if (tab === 'vault') renderVault(); if (tab === 'bazaar') { loadBazaar(); renderTwilight(); } if (tab === 'ranks') loadLeaderboard();
+      if(tab==='vault')renderVault(); if(tab==='bazaar'){loadBazaar();renderTwilight();} if(tab==='ranks')loadLeaderboard();
     }
     function renderHUD() {
-      const ok = !!USER;
-      document.getElementById('goldPill').classList.toggle('hidden', !ok);
-      document.getElementById('userPill').classList.toggle('hidden', !ok);
-      document.getElementById('loginOpenBtn').classList.toggle('hidden', ok);
-      const staffBtn = document.getElementById('ownerNavBtn');
-      staffBtn.classList.toggle('hidden', !(ok && (USER.isOwner || USER.isCoOwner)));
-      if (ok) {
-        staffBtn.textContent = USER.isOwner ? '👑 Owner Panel' : '⚜️ Co-Owner Panel';
-        document.getElementById('goldAmount').textContent = USER.gold.toLocaleString();
-        document.getElementById('navUsername').textContent = USER.username;
-        document.getElementById('navAvatar').textContent = CONFIG.medivals[USER.avatar]?.emoji || '👨‍🌾';
-        document.getElementById('navBadges').innerHTML = badgesMarkup(USER.badges);
+      const ok=!!USER;
+      document.getElementById('goldPill').classList.toggle('hidden',!ok); document.getElementById('userPill').classList.toggle('hidden',!ok); document.getElementById('loginOpenBtn').classList.toggle('hidden',ok);
+      const staffBtn=document.getElementById('ownerNavBtn'); staffBtn.classList.toggle('hidden',!(ok&&(USER.isOwner||USER.isCoOwner)));
+      if(ok){
+        staffBtn.textContent=USER.isOwner?'👑 Owner Panel':'⚜️ Co-Owner Panel';
+        document.getElementById('goldAmount').textContent=USER.gold.toLocaleString(); document.getElementById('navUsername').textContent=USER.username;
+        document.getElementById('navAvatar').textContent=CONFIG.medivals[USER.avatar]?.emoji||'👨‍🌾'; document.getElementById('navBadges').innerHTML=badgesMarkup(USER.badges);
       }
       renderCastleSelect(); updateHourlyTimer();
     }
     function updateHourlyTimer() {
-      const btn = document.getElementById('hourlyBtn');
-      if (!USER || !CONFIG) { btn.textContent = '🎁 Hourly Tribute'; btn.classList.remove('hourly-ready'); return; }
-      const rem = CONFIG.hourlyCooldownMs - (Date.now() - (USER.lastHourlyClaim || 0));
-      if (rem <= 0) { btn.textContent = '🎁 Claim Tribute!'; btn.classList.add('hourly-ready'); }
-      else { btn.textContent = `⏳ ${String(Math.floor(rem/60000)).padStart(2,'0')}:${String(Math.floor((rem%60000)/1000)).padStart(2,'0')}`; btn.classList.remove('hourly-ready'); }
+      const btn=document.getElementById('hourlyBtn'); if(!USER||!CONFIG){btn.textContent='🎁 Hourly Tribute';btn.classList.remove('hourly-ready');return;}
+      const rem=CONFIG.hourlyCooldownMs-(Date.now()-(USER.lastHourlyClaim||0));
+      if(rem<=0){btn.textContent='🎁 Claim Tribute!';btn.classList.add('hourly-ready');} else {btn.textContent=`⏳ ${String(Math.floor(rem/60000)).padStart(2,'0')}:${String(Math.floor((rem%60000)/1000)).padStart(2,'0')}`;btn.classList.remove('hourly-ready');}
     }
-    async function claimHourly() {
-      if (!USER) return openAuthModal();
-      try { const d = await api('/api/hourly', 'POST'); USER = d.user; renderHUD(); launchConfetti(false); toast(`👑 Claimed ${d.reward} Gold! (Streak: ${d.streak}x)`); } catch (e) { toast(e.message); }
+    async function claimHourly() { if(!USER)return openAuthModal(); try{const d=await api('/api/hourly','POST');USER=d.user;renderHUD();if(VIEWED_PROFILE?.username===USER.username)viewProfile(USER.username);launchConfetti(false);toast(`👑 Claimed ${d.reward} Gold!`);}catch(e){toast(e.message);} }
+
+    function openAuthModal(){document.getElementById('authError').textContent='';document.getElementById('authModal').classList.add('open');}
+    function closeModal(id){if(id==='packModal')stopAutoOpen();document.getElementById(id).classList.remove('open');}
+    function toggleAuthMode(){isRegisterMode=!isRegisterMode;document.getElementById('authTitle').textContent=isRegisterMode?'Forge New Account':'Enter the Kingdom';document.getElementById('authToggleBtn').textContent=isRegisterMode?'Already have an account? Sign In':'Need an account? Register';}
+    async function submitAuth(){try{const d=await api(isRegisterMode?'/api/register':'/api/login','POST',{username:document.getElementById('authUser').value,password:document.getElementById('authPass').value});TOKEN=d.token;USER=d.user;localStorage.setItem('medivalet_token',TOKEN);closeModal('authModal');renderHUD();renderVault();renderTwilight();loadLeaderboard();loadCastleLevel(Math.min(castle.levelIdx,USER.castleUnlocked||0),true);toast(`Welcome, ${USER.username}!`);}catch(e){document.getElementById('authError').textContent=e.message;}}
+    function logout(){TOKEN=null;USER=null;localStorage.removeItem('medivalet_token');renderHUD();renderVault();toast('Signed out.');}
+
+    function toggleAutoOpen(){autoOpenEnabled=!autoOpenEnabled;const b=document.getElementById('autoOpenBtn');b.textContent=autoOpenEnabled?'🔁 Auto-Open: ON':'🔁 Auto-Open: OFF';b.classList.toggle('btn-green',autoOpenEnabled);if(!autoOpenEnabled)stopAutoOpen();}
+    function stopAutoOpen(){autoOpenActive=false;clearTimeout(autoOpenTimer);autoOpenTimer=null;document.getElementById('stopAutoOpeningBtn')?.classList.add('hidden');document.getElementById('resStopAutoBtn')?.classList.add('hidden');}
+    function buildPackMarkup(p){const prev=p.pool.filter((_,i)=>i===0||i===Math.floor(p.pool.length/2)||i===p.pool.length-1).map(i=>CONFIG.medivals[i.id]?.emoji||'').join(' ');return `<div class="blooket-pack" style="--pack-c1:${p.c1};--pack-c2:${p.c2};--pack-trim:${p.trim}"><div class="pack-crimp pack-crimp-top"></div><div class="pack-body"><div class="pack-sunburst"></div><div class="pack-gloss"></div><div class="pack-title-ribbon">${p.name}</div><div class="pack-emblem">${p.icon}</div><div class="pack-preview-row">${prev}</div></div><div class="pack-crimp pack-crimp-bottom"></div></div>`;}
+    function renderMarket(){document.getElementById('packsGrid').innerHTML=CONFIG.packs.map(p=>`<div class="blooket-pack-wrap"><button class="pack-info-btn" onclick="event.stopPropagation(); showPackOdds('${p.id}')">?</button><div onclick="startPackOpen('${p.id}')">${buildPackMarkup(p)}</div><button class="pack-buy-pill" onclick="startPackOpen('${p.id}')"><span>👑</span> ${p.cost}</button></div>`).join('');}
+    function showPackOdds(id){const p=CONFIG.packs.find(x=>x.id===id),tot=p.pool.reduce((s,i)=>s+i.weight,0);document.getElementById('oddsTitle').textContent=`${p.icon} ${p.name}`;document.getElementById('oddsList').innerHTML=p.pool.map(i=>{const m=CONFIG.medivals[i.id];return `<div class="odds-row"><div><span style="font-size:1.3rem;margin-right:6px">${m.emoji}</span><strong>${m.name}</strong><span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color};margin-left:6px">${m.rarity}</span></div><strong style="color:var(--gold)">${((i.weight/tot)*100).toFixed(2).replace(/\.00$/,'')}%</strong></div>`;}).join('');document.getElementById('oddsModal').classList.add('open');}
+    function avatarMarkup(m){return `<div class="avatar-box ${m.rarity==='Chroma'?'chroma-bg':''}" style="background:${CONFIG.rarities[m.rarity]?.color||'#78909c'}">${m.emoji}</div>`;}
+    function startPackOpen(id){if(!USER)return openAuthModal();autoOpenCount=0;autoOpenActive=autoOpenEnabled;openPack(id);}
+    async function openPack(id){
+      const p=CONFIG.packs.find(x=>x.id===id); if(USER.gold<p.cost){if(autoOpenActive){stopAutoOpen();toast('Out of Gold!');}else toast(`Need ${p.cost} Gold!`);return;}
+      document.getElementById('packOpeningVisual').innerHTML=buildPackMarkup(p);document.getElementById('packOpeningState').classList.remove('hidden');document.getElementById('packResultState').classList.add('hidden');
+      document.getElementById('stopAutoOpeningBtn').classList.toggle('hidden',!autoOpenActive);document.getElementById('packModal').classList.add('open');
+      try{
+        const [d]=await Promise.all([api('/api/packs/open','POST',{packId:id}),new Promise(r=>setTimeout(r,autoOpenActive?380:900))]);
+        USER=d.user;autoOpenCount++;renderHUD();const m=d.won;launchConfetti(['Epic','Legendary','Chroma','Mystical'].includes(m.rarity));
+        document.getElementById('packOpeningState').classList.add('hidden');const el=document.getElementById('packResultState');el.classList.remove('hidden');
+        el.innerHTML=`<div class="reveal-pop">${autoOpenActive?`<div style="color:#69f0ae;font-weight:700;margin-bottom:6px">🔁 Auto #${autoOpenCount} (👑 ${USER.gold} left)</div>`:''}${d.isNew?'<div style="color:var(--gold);font-family:Titan One,sans-serif;font-size:1.15rem;margin-bottom:8px">✨ NEW UNLOCK! ✨</div>':''}<div style="display:flex;justify-content:center;margin:12px 0">${avatarMarkup(m)}</div><span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h2 style="font-family:Titan One,sans-serif;margin:12px 0 6px;font-size:1.6rem">${m.name}</h2><p class="muted" style="font-size:0.95rem;margin-bottom:18px">${m.lore}</p><div style="display:flex;gap:8px;justify-content:center">${autoOpenActive?'<button id="resStopAutoBtn" class="btn btn-red" onclick="stopAutoOpen()">⏹ Stop</button>':''}<button class="btn btn-gold" style="padding:10px 26px" onclick="closeModal('packModal')">Collect</button></div></div>`;
+        if(autoOpenActive){clearTimeout(autoOpenTimer);autoOpenTimer=setTimeout(()=>{if(autoOpenActive)openPack(id);},680);}
+      }catch(e){stopAutoOpen();closeModal('packModal');toast(e.message);}
     }
 
-    function openAuthModal() { document.getElementById('authError').textContent = ''; document.getElementById('authModal').classList.add('open'); }
-    function closeModal(id) { if (id === 'packModal') stopAutoOpen(); document.getElementById(id).classList.remove('open'); }
-    function toggleAuthMode() { isRegisterMode = !isRegisterMode; document.getElementById('authTitle').textContent = isRegisterMode ? 'Forge New Account' : 'Enter the Kingdom'; document.getElementById('authToggleBtn').textContent = isRegisterMode ? 'Already have an account? Sign In' : 'Need an account? Register'; }
-    async function submitAuth() {
-      try {
-        const d = await api(isRegisterMode ? '/api/register' : '/api/login', 'POST', { username: document.getElementById('authUser').value, password: document.getElementById('authPass').value });
-        TOKEN = d.token; USER = d.user; localStorage.setItem('medivalet_token', TOKEN);
-        closeModal('authModal'); renderHUD(); renderVault(); renderTwilight(); loadLeaderboard(); loadCastleLevel(Math.min(castle.levelIdx, USER.castleUnlocked || 0), true);
-        toast(`Welcome, ${USER.username}!`);
-      } catch (e) { document.getElementById('authError').textContent = e.message; }
+    function renderVault(){
+      const grid=document.getElementById('vaultGrid'),sum=document.getElementById('vaultSummary');
+      if(!USER){sum.textContent='Sign in to inspect your collected Medivals.';grid.innerHTML='';return;}
+      const entries=Object.entries(USER.inventory||{}),tot=entries.reduce((a,[,q])=>a+q,0);
+      sum.textContent=`Unique Medivals: ${entries.length} / ${Object.keys(CONFIG.medivals).length} • Total Cards: ${tot}`;
+      entries.sort((a,b)=>CONFIG.rarities[CONFIG.medivals[b[0]].rarity].order-CONFIG.rarities[CONFIG.medivals[a[0]].rarity].order);
+      grid.innerHTML=entries.map(([id,q])=>{const m=CONFIG.medivals[id];if(!m)return'';const eq=USER.avatar===id;return `<div class="card"><span class="qty-badge">x${q}</span>${avatarMarkup(m)}<span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h3>${m.name}</h3><p class="muted" style="font-size:0.84rem">${m.lore}</p><div style="display:flex;gap:8px;width:100%;margin-top:auto"><button class="btn ${eq?'btn-green':'btn-blue'}" style="flex:1;padding:8px" onclick="equipMedival('${id}')">${eq?'Equipped':'Equip'}</button><button class="btn btn-red" style="flex:1;padding:8px" onclick="sellMedival('${id}')">Sell +${m.sellValue}</button></div></div>`;}).join('');
     }
-    function logout() { TOKEN = null; USER = null; localStorage.removeItem('medivalet_token'); renderHUD(); renderVault(); toast('Signed out.'); }
+    async function equipMedival(id){USER=(await api('/api/vault/equip','POST',{medivalId:id})).user;renderHUD();renderVault();toast('Avatar updated!');}
+    async function sellMedival(id){try{const d=await api('/api/vault/sell','POST',{medivalId:id});USER=d.user;renderHUD();renderVault();toast(`Sold +${d.gained} Gold!`);}catch(e){toast(e.message);}}
 
-    function toggleAutoOpen() {
-      autoOpenEnabled = !autoOpenEnabled;
-      const btn = document.getElementById('autoOpenBtn'); btn.textContent = autoOpenEnabled ? '🔁 Auto-Open: ON' : '🔁 Auto-Open: OFF';
-      btn.classList.toggle('btn-green', autoOpenEnabled); if (!autoOpenEnabled) stopAutoOpen();
+    function switchBazaarView(v){bazaarMode=v;document.getElementById('bazaarPlayerView').classList.toggle('hidden',v==='twilight');document.getElementById('bazaarTwilightView').classList.toggle('hidden',v!=='twilight');if(v==='twilight')renderTwilight();else renderBazaar();}
+    async function loadBazaar(){BAZAAR_LISTINGS=(await api('/api/bazaar')).listings;renderBazaar();}
+    function renderBazaar(){
+      const s=document.getElementById('bazaarSearch').value.toLowerCase(),r=document.getElementById('bazaarRarity').value,sort=document.getElementById('bazaarSort').value;
+      let f=BAZAAR_LISTINGS.filter(l=>l.medival&&(r==='ALL'||l.medival.rarity===r)&&(!s||l.medival.name.toLowerCase().includes(s)||l.seller.toLowerCase().includes(s))&&(bazaarMode!=='mine'||(USER&&l.seller.toLowerCase()===USER.username.toLowerCase())));
+      if(sort==='low') f=[...f].sort((a,b)=>a.price-b.price); else if(sort==='high') f=[...f].sort((a,b)=>b.price-a.price);
+      const grid=document.getElementById('bazaarGrid');
+      if(!f.length){grid.innerHTML='<p class="muted">No listings found.</p>';return;}
+      grid.innerHTML=f.map(l=>{const m=l.medival,mine=USER&&l.seller.toLowerCase()===USER.username.toLowerCase();return `<div class="card">${avatarMarkup(m)}<span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h3>${m.name}</h3><p class="muted" style="font-size:0.85rem">Seller: <strong class="clickable-name" onclick="viewProfile('${esc(l.seller)}')">${esc(l.seller)}</strong>${badgesMarkup(l.sellerBadges)}</p>${mine?`<button class="btn btn-red" style="width:100%;margin-top:auto" onclick="cancelListing(${l.id})">Cancel</button>`:`<button class="btn btn-gold" style="width:100%;margin-top:auto" onclick="buyListing(${l.id})">Buy — 👑 ${l.price}</button>`}</div>`;}).join('');
     }
-    function stopAutoOpen() { autoOpenActive = false; clearTimeout(autoOpenTimer); autoOpenTimer = null; document.getElementById('stopAutoOpeningBtn')?.classList.add('hidden'); document.getElementById('resStopAutoBtn')?.classList.add('hidden'); }
-    function buildPackMarkup(p) {
-      const previews = p.pool.filter((_, i) => i === 0 || i === Math.floor(p.pool.length/2) || i === p.pool.length - 1).map(i => CONFIG.medivals[i.id]?.emoji || '').join(' ');
-      return `<div class="blooket-pack" style="--pack-c1:${p.c1};--pack-c2:${p.c2};--pack-trim:${p.trim}"><div class="pack-crimp pack-crimp-top"></div><div class="pack-body"><div class="pack-sunburst"></div><div class="pack-gloss"></div><div class="pack-title-ribbon">${p.name}</div><div class="pack-emblem">${p.icon}</div><div class="pack-preview-row">${previews}</div></div><div class="pack-crimp pack-crimp-bottom"></div></div>`;
-    }
-    function renderMarket() {
-      document.getElementById('packsGrid').innerHTML = CONFIG.packs.map(p => `<div class="blooket-pack-wrap"><button class="pack-info-btn" onclick="event.stopPropagation(); showPackOdds('${p.id}')">?</button><div onclick="startPackOpen('${p.id}')">${buildPackMarkup(p)}</div><button class="pack-buy-pill" onclick="startPackOpen('${p.id}')"><span>👑</span> ${p.cost}</button></div>`).join('');
-    }
-    function showPackOdds(packId) {
-      const pack = CONFIG.packs.find(p => p.id === packId), total = pack.pool.reduce((s, i) => s + i.weight, 0);
-      document.getElementById('oddsTitle').textContent = `${pack.icon} ${pack.name}`;
-      document.getElementById('oddsList').innerHTML = pack.pool.map(item => { const m = CONFIG.medivals[item.id]; return `<div class="odds-row"><div><span style="font-size:1.3rem;margin-right:6px">${m.emoji}</span><strong>${m.name}</strong><span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color};margin-left:6px">${m.rarity}</span></div><strong style="color:var(--gold)">${((item.weight/total)*100).toFixed(2).replace(/\.00$/,'')}%</strong></div>`; }).join('');
-      document.getElementById('oddsModal').classList.add('open');
-    }
-    function avatarMarkup(m) { return `<div class="avatar-box ${m.rarity === 'Chroma' ? 'chroma-bg' : ''}" style="background:${CONFIG.rarities[m.rarity]?.color || '#78909c'}">${m.emoji}</div>`; }
-    function startPackOpen(packId) { if (!USER) return openAuthModal(); autoOpenCount = 0; autoOpenActive = autoOpenEnabled; openPack(packId); }
-    async function openPack(packId) {
-      const pack = CONFIG.packs.find(p => p.id === packId);
-      if (USER.gold < pack.cost) { if (autoOpenActive) { stopAutoOpen(); toast('Out of Gold! Auto-Open stopped.'); } else toast(`Need ${pack.cost} Gold Crowns!`); return; }
-      document.getElementById('packOpeningVisual').innerHTML = buildPackMarkup(pack);
-      document.getElementById('packOpeningState').classList.remove('hidden'); document.getElementById('packResultState').classList.add('hidden');
-      document.getElementById('stopAutoOpeningBtn').classList.toggle('hidden', !autoOpenActive); document.getElementById('packModal').classList.add('open');
-      try {
-        const [data] = await Promise.all([api('/api/packs/open', 'POST', { packId }), new Promise(r => setTimeout(r, autoOpenActive ? 380 : 900))]);
-        USER = data.user; autoOpenCount++; renderHUD(); const m = data.won; launchConfetti(['Epic','Legendary','Chroma','Mystical'].includes(m.rarity));
-        document.getElementById('packOpeningState').classList.add('hidden'); const el = document.getElementById('packResultState'); el.classList.remove('hidden');
-        el.innerHTML = `<div class="reveal-pop">${autoOpenActive ? `<div style="color:#69f0ae;font-weight:700;margin-bottom:6px">🔁 Auto-Opening #${autoOpenCount} (👑 ${USER.gold} left)</div>` : ''}${data.isNew ? '<div style="color:var(--gold);font-family:Titan One,sans-serif;font-size:1.15rem;margin-bottom:8px">✨ NEW UNLOCK! ✨</div>' : ''}<div style="display:flex;justify-content:center;margin:12px 0">${avatarMarkup(m)}</div><span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h2 style="font-family:Titan One,sans-serif;margin:12px 0 6px;font-size:1.6rem">${m.name}</h2><p class="muted" style="font-size:0.95rem;margin-bottom:18px">${m.lore}</p><div style="display:flex;gap:8px;justify-content:center">${autoOpenActive ? '<button id="resStopAutoBtn" class="btn btn-red" onclick="stopAutoOpen()">⏹ Stop Auto-Open</button>' : ''}<button class="btn btn-gold" style="padding:10px 26px" onclick="closeModal('packModal')">Collect</button></div></div>`;
-        if (autoOpenActive) { clearTimeout(autoOpenTimer); autoOpenTimer = setTimeout(() => { if (autoOpenActive) openPack(packId); }, 680); }
-      } catch (e) { stopAutoOpen(); closeModal('packModal'); toast(e.message); }
-    }
+    function openListModal(){if(!USER)return openAuthModal();const e=Object.entries(USER.inventory||{});if(!e.length)return toast('Vault is empty!');document.getElementById('listSelect').innerHTML=e.map(([id,q])=>`<option value="${id}">${CONFIG.medivals[id].emoji} ${CONFIG.medivals[id].name} (${CONFIG.medivals[id].rarity}) — x${q}</option>`).join('');document.getElementById('listModal').classList.add('open');}
+    async function submitListing(){try{USER=(await api('/api/bazaar/list','POST',{medivalId:document.getElementById('listSelect').value,price:parseInt(document.getElementById('listPrice').value,10)})).user;closeModal('listModal');renderHUD();renderVault();await loadBazaar();toast('Listed!');}catch(e){toast(e.message);}}
+    async function buyListing(id){if(!USER)return openAuthModal();try{const d=await api('/api/bazaar/buy','POST',{listingId:id});USER=d.user;renderHUD();await loadBazaar();toast(`Bought ${d.bought.name}!`);}catch(e){toast(e.message);}}
+    async function cancelListing(id){try{USER=(await api('/api/bazaar/cancel','POST',{listingId:id})).user;renderHUD();await loadBazaar();toast('Cancelled.');}catch(e){toast(e.message);}}
+    function renderTwilight(){document.getElementById('twilightGrid').innerHTML=CONFIG.twilightTrades.map(t=>{const rw=CONFIG.medivals[t.rewardId],reqs=t.ingredients.map(i=>{const m=CONFIG.medivals[i.id],h=USER?(USER.inventory[i.id]||0):0;return `<div style="font-size:0.86rem;color:${h>=i.qty?'#69f0ae':'#ff8a80'}">${m.emoji} ${m.name}: ${h}/${i.qty}</div>`;}).join('');return `<div class="card" style="border-color:#7b1fa2">${avatarMarkup(rw)}<span class="rarity-tag" style="background:${CONFIG.rarities.Mystical.color}">Mystical</span><h3>${rw.name}</h3><div style="text-align:left;width:100%;background:#18122b;padding:10px;border-radius:12px">${reqs}<div style="font-size:0.86rem;color:var(--gold);margin-top:4px">👑 ${t.goldCost.toLocaleString()} Gold</div></div><button class="btn btn-purple" style="width:100%;margin-top:auto" onclick="craftTwilight('${t.id}')">Exchange</button></div>`;}).join('');}
+    async function craftTwilight(id){if(!USER)return openAuthModal();try{const d=await api('/api/bazaar/twilight','POST',{tradeId:id});USER=d.user;renderHUD();renderTwilight();launchConfetti(true);toast(`🌑 Forged ${d.crafted.name}!`);}catch(e){toast(e.message);}}
 
-    function renderVault() {
-      const grid = document.getElementById('vaultGrid'), summary = document.getElementById('vaultSummary');
-      if (!USER) { summary.textContent = 'Sign in to inspect your collected Medivals.'; grid.innerHTML = ''; return; }
-      const entries = Object.entries(USER.inventory || {}), totalOwned = entries.reduce((a, [, q]) => a + q, 0);
-      summary.textContent = `Unique Medivals: ${entries.length} / ${Object.keys(CONFIG.medivals).length} • Total Cards: ${totalOwned}`;
-      entries.sort((a, b) => CONFIG.rarities[CONFIG.medivals[b[0]].rarity].order - CONFIG.rarities[CONFIG.medivals[a[0]].rarity].order);
-      grid.innerHTML = entries.map(([id, qty]) => { const m = CONFIG.medivals[id]; if (!m) return ''; const eq = USER.avatar === id; return `<div class="card"><span class="qty-badge">x${qty}</span>${avatarMarkup(m)}<span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h3>${m.name}</h3><p class="muted" style="font-size:0.84rem">${m.lore}</p><div style="display:flex;gap:8px;width:100%;margin-top:auto"><button class="btn ${eq ? 'btn-green' : 'btn-blue'}" style="flex:1;padding:8px" onclick="equipMedival('${id}')">${eq ? 'Equipped' : 'Equip'}</button><button class="btn btn-red" style="flex:1;padding:8px" onclick="sellMedival('${id}')">Sell +${m.sellValue}</button></div></div>`; }).join('');
-    }
-    async function equipMedival(id) { USER = (await api('/api/vault/equip', 'POST', { medivalId: id })).user; renderHUD(); renderVault(); toast('Avatar updated!'); }
-    async function sellMedival(id) { try { const d = await api('/api/vault/sell', 'POST', { medivalId: id }); USER = d.user; renderHUD(); renderVault(); toast(`Sold +${d.gained} Gold!`); } catch (e) { toast(e.message); } }
+    async function startQuest(){if(!USER)return openAuthModal();const d=await api('/api/quest/start','POST');questSession={id:d.sessionId,total:d.total,earned:0,streak:0};document.getElementById('questArea').classList.remove('hidden');renderQuestion(d.index,d.question);}
+    function renderQuestion(idx,q){document.getElementById('questArea').innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:14px;font-weight:600"><span>Question ${idx+1} / ${questSession.total}</span><span>🔥 Streak: ${questSession.streak} | 👑 Earned: ${questSession.earned}</span></div><h2 style="font-size:1.45rem;margin-bottom:10px">${q.q}</h2><div class="quest-options">${q.opts.map((o,i)=>`<button class="btn opt-btn opt-${i}" onclick="answerQuest(${i})">${o}</button>`).join('')}</div>`;}
+    async function answerQuest(c){const d=await api('/api/quest/answer','POST',{sessionId:questSession.id,choice:c});USER=d.user;questSession.earned=d.totalEarned;questSession.streak=d.streak;renderHUD();toast(d.correct?`✅ +${d.goldGain} Gold`:'❌ Wrong!');if(d.chestPending)renderChestRound();else if(d.finished)renderQuestSummary();else renderQuestion(d.next.index,d.next);}
+    function renderChestRound(){document.getElementById('questArea').innerHTML=`<div style="text-align:center;padding:18px"><h2 style="color:var(--gold)">🎁 3-Streak Bonus! Pick a Chest!</h2><div class="chest-row"><button class="chest" onclick="openChest()">🧰</button><button class="chest" onclick="openChest()">🧰</button><button class="chest" onclick="openChest()">🧰</button></div></div>`;}
+    async function openChest(){const d=await api('/api/quest/chest','POST',{sessionId:questSession.id});USER=d.user;questSession.earned=d.totalEarned;renderHUD();toast(`🧰 +${d.bonus} Gold!`);if(d.finished)renderQuestSummary();else renderQuestion(d.next.index,d.next);}
+    function renderQuestSummary(){launchConfetti(false);document.getElementById('questArea').innerHTML=`<div style="text-align:center;padding:20px"><h2 style="color:var(--gold)">🏆 Quest Complete!</h2><p style="margin:14px 0">Earned <strong>👑 ${questSession.earned} Gold</strong>!</p><button class="btn btn-gold" onclick="startQuest()">Play Again</button> <button class="btn btn-blue" onclick="switchTab('market')">Visit Market</button></div>`;}
 
-    function switchBazaarView(v) { document.getElementById('bazaarPlayerView').classList.toggle('hidden', v !== 'player'); document.getElementById('bazaarTwilightView').classList.toggle('hidden', v !== 'twilight'); if (v === 'twilight') renderTwilight(); }
-    async function loadBazaar() { BAZAAR_LISTINGS = (await api('/api/bazaar')).listings; renderBazaar(); }
-    function renderBazaar() {
-      const search = document.getElementById('bazaarSearch').value.toLowerCase(), rarity = document.getElementById('bazaarRarity').value;
-      const filtered = BAZAAR_LISTINGS.filter(l => l.medival && (rarity === 'ALL' || l.medival.rarity === rarity) && (!search || l.medival.name.toLowerCase().includes(search) || l.seller.toLowerCase().includes(search)));
-      const grid = document.getElementById('bazaarGrid');
-      if (!filtered.length) { grid.innerHTML = '<p class="muted">No player listings right now. Click "+ List a Medival" or visit the Twilight Booth!</p>'; return; }
-      grid.innerHTML = filtered.map(l => { const m = l.medival, isMine = USER && l.seller.toLowerCase() === USER.username.toLowerCase(); return `<div class="card">${avatarMarkup(m)}<span class="rarity-tag" style="background:${CONFIG.rarities[m.rarity].color}">${m.rarity}</span><h3>${m.name}</h3><p class="muted" style="font-size:0.85rem">Seller: <strong>${esc(l.seller)}</strong>${badgesMarkup(l.sellerBadges)}</p>${isMine ? `<button class="btn btn-red" style="width:100%;margin-top:auto" onclick="cancelListing(${l.id})">Cancel Listing</button>` : `<button class="btn btn-gold" style="width:100%;margin-top:auto" onclick="buyListing(${l.id})">Buy — 👑 ${l.price}</button>`}</div>`; }).join('');
-    }
-    function openListModal() {
-      if (!USER) return openAuthModal();
-      const entries = Object.entries(USER.inventory || {}); if (!entries.length) return toast('Your Vault is empty!');
-      document.getElementById('listSelect').innerHTML = entries.map(([id, qty]) => `<option value="${id}">${CONFIG.medivals[id].emoji} ${CONFIG.medivals[id].name} (${CONFIG.medivals[id].rarity}) — Owned: ${qty}</option>`).join('');
-      document.getElementById('listModal').classList.add('open');
-    }
-    async function submitListing() { try { USER = (await api('/api/bazaar/list', 'POST', { medivalId: document.getElementById('listSelect').value, price: parseInt(document.getElementById('listPrice').value, 10) })).user; closeModal('listModal'); renderHUD(); renderVault(); await loadBazaar(); toast('Listed!'); } catch (e) { toast(e.message); } }
-    async function buyListing(id) { if (!USER) return openAuthModal(); try { const d = await api('/api/bazaar/buy', 'POST', { listingId: id }); USER = d.user; renderHUD(); await loadBazaar(); toast(`Bought ${d.bought.name}!`); } catch (e) { toast(e.message); } }
-    async function cancelListing(id) { try { USER = (await api('/api/bazaar/cancel', 'POST', { listingId: id })).user; renderHUD(); await loadBazaar(); toast('Cancelled.'); } catch (e) { toast(e.message); } }
-    function renderTwilight() {
-      document.getElementById('twilightGrid').innerHTML = CONFIG.twilightTrades.map(t => {
-        const reward = CONFIG.medivals[t.rewardId], reqs = t.ingredients.map(ing => { const m = CONFIG.medivals[ing.id], have = USER ? (USER.inventory[ing.id] || 0) : 0; return `<div style="font-size:0.86rem;color:${have >= ing.qty ? '#69f0ae' : '#ff8a80'}">${m.emoji} ${m.name}: ${have}/${ing.qty}</div>`; }).join('');
-        return `<div class="card" style="border-color:#7b1fa2">${avatarMarkup(reward)}<span class="rarity-tag" style="background:${CONFIG.rarities.Mystical.color}">Mystical</span><h3>${reward.name}</h3><div style="text-align:left;width:100%;background:#18122b;padding:10px;border-radius:12px">${reqs}<div style="font-size:0.86rem;color:var(--gold);margin-top:4px">👑 ${t.goldCost} Gold Crowns</div></div><button class="btn btn-purple" style="width:100%;margin-top:auto" onclick="craftTwilight('${t.id}')">Exchange</button></div>`;
-      }).join('');
-    }
-    async function craftTwilight(tradeId) { if (!USER) return openAuthModal(); try { const d = await api('/api/bazaar/twilight', 'POST', { tradeId }); USER = d.user; renderHUD(); renderTwilight(); launchConfetti(true); toast(`🌑 Forged ${d.crafted.name}!`); } catch (e) { toast(e.message); } }
-
-    async function startQuest() { if (!USER) return openAuthModal(); const d = await api('/api/quest/start', 'POST'); questSession = { id: d.sessionId, total: d.total, earned: 0, streak: 0 }; document.getElementById('questArea').classList.remove('hidden'); renderQuestion(d.index, d.question); }
-    function renderQuestion(index, qObj) { document.getElementById('questArea').innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:14px;font-weight:600"><span>Question ${index+1} / ${questSession.total}</span><span>🔥 Streak: ${questSession.streak} | 👑 Earned: ${questSession.earned}</span></div><h2 style="font-size:1.45rem;margin-bottom:10px">${qObj.q}</h2><div class="quest-options">${qObj.opts.map((o, i) => `<button class="btn opt-btn opt-${i}" onclick="answerQuest(${i})">${o}</button>`).join('')}</div>`; }
-    async function answerQuest(choice) { const d = await api('/api/quest/answer', 'POST', { sessionId: questSession.id, choice }); USER = d.user; questSession.earned = d.totalEarned; questSession.streak = d.streak; renderHUD(); toast(d.correct ? `✅ +${d.goldGain} Gold` : '❌ Incorrect!'); if (d.chestPending) renderChestRound(); else if (d.finished) renderQuestSummary(); else renderQuestion(d.next.index, d.next); }
-    function renderChestRound() { document.getElementById('questArea').innerHTML = `<div style="text-align:center;padding:18px"><h2 style="color:var(--gold)">🎁 3-Streak Bonus! Pick a Chest!</h2><div class="chest-row"><button class="chest" onclick="openChest()">🧰</button><button class="chest" onclick="openChest()">🧰</button><button class="chest" onclick="openChest()">🧰</button></div></div>`; }
-    async function openChest() { const d = await api('/api/quest/chest', 'POST', { sessionId: questSession.id }); USER = d.user; questSession.earned = d.totalEarned; renderHUD(); toast(`🧰 +${d.bonus} Bonus Gold!`); if (d.finished) renderQuestSummary(); else renderQuestion(d.next.index, d.next); }
-    function renderQuestSummary() { launchConfetti(false); document.getElementById('questArea').innerHTML = `<div style="text-align:center;padding:20px"><h2 style="color:var(--gold);font-size:1.8rem">🏆 Quest Complete!</h2><p style="font-size:1.2rem;margin:14px 0">Earned <strong>👑 ${questSession.earned} Gold</strong>!</p><button class="btn btn-gold" onclick="startQuest()">Play Again</button> <button class="btn btn-blue" onclick="switchTab('market')">Visit Market</button></div>`; }
-
-    async function loadLeaderboard() {
-      const data = await api('/api/leaderboard');
-      document.getElementById('onlineCountLabel').textContent = `● ${data.onlinePlayers.length} Online Now`;
-      document.getElementById('onlineUsersList').innerHTML = data.onlinePlayers.length ? data.onlinePlayers.map(p => `<span class="online-chip">${p.avatar.emoji} ${esc(p.username)}${badgesMarkup(p.badges)}</span>`).join('') : 'Sign in so your friends see you online!';
-      document.getElementById('ranksBody').innerHTML = data.leaderboard.length
-        ? data.leaderboard.map((p, i) => `<tr><td><strong>#${i+1}</strong></td><td>${p.online ? '<span style="color:#69f0ae">● Online</span>' : '<span class="muted">○ Offline</span>'}</td><td><span style="font-size:1.3rem;margin-right:8px">${p.avatar.emoji}</span>${esc(p.username)}${badgesMarkup(p.badges)}</td><td>${p.uniqueCount}</td><td>👑 ${p.gold.toLocaleString()}</td><td>🏆 ${p.kingWins}</td><td><strong>${p.netWorth.toLocaleString()}</strong></td></tr>`).join('')
-        : '<tr><td colspan="7" class="muted">No players registered yet.</td></tr>';
+    async function loadLeaderboard(){
+      const d=await api('/api/leaderboard');
+      document.getElementById('onlineCountLabel').textContent=`● ${d.onlinePlayers.length} Online Now`;
+      document.getElementById('onlineUsersList').innerHTML=d.onlinePlayers.length?d.onlinePlayers.map(p=>`<span class="online-chip" onclick="viewProfile('${esc(p.username)}')">${p.avatar.emoji} ${esc(p.username)}${badgesMarkup(p.badges)}</span>`).join(''):'Sign in so friends see you online!';
+      document.getElementById('ranksBody').innerHTML=d.leaderboard.length?d.leaderboard.map((p,i)=>`<tr><td><strong>#${i+1}</strong></td><td>${p.online?'<span style="color:#69f0ae">● Online</span>':'<span class="muted">○ Offline</span>'}</td><td><span style="font-size:1.3rem;margin-right:8px">${p.avatar.emoji}</span><strong class="clickable-name" onclick="viewProfile('${esc(p.username)}')">${esc(p.username)}</strong>${badgesMarkup(p.badges)}</td><td>${p.uniqueCount}</td><td>👑 ${p.gold.toLocaleString()}</td><td>🏆 ${p.kingWins}</td><td><strong>${p.netWorth.toLocaleString()}</strong></td></tr>`).join(''):'<tr><td colspan="7" class="muted">No players yet.</td></tr>';
     }
 
     init();
