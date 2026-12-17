@@ -2,10 +2,12 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { Pool } = require('pg');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'db.json');
+const DATABASE_URL = process.env.DATABASE_URL;
 
 app.use(express.json());
 
@@ -166,25 +168,60 @@ function createInitialDB() {
   };
 }
 
-let db;
-try {
-  if (fs.existsSync(DB_PATH)) {
-    db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
-    if (!Array.isArray(db.chat)) db.chat = [];
-    if (!Array.isArray(db.bazaar)) db.bazaar = [];
-    if (!db.users) db.users = {};
-    for (const [k, u] of Object.entries(db.users)) ensureOwnerBadge(k, u);
-  } else {
-    db = createInitialDB();
-    fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2));
-  }
-} catch { db = createInitialDB(); }
+let db = createInitialDB();
+let pool = null;
 
-function saveDB() {
-  const tmpPath = DB_PATH + '.tmp';
-  fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2));
-  fs.renameSync(tmpPath, DB_PATH);
+if (DATABASE_URL) {
+  pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
+  pool.on('error', err => console.error('PG pool error:', err.message));
 }
+
+async function initDB() {
+  if (pool) {
+    await pool.query('CREATE TABLE IF NOT EXISTS medivalet_state (id TEXT PRIMARY KEY, data JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT NOW())');
+    const res = await pool.query('SELECT data FROM medivalet_state WHERE id = $1', ['main']);
+    if (res.rows.length > 0) {
+      db = res.rows[0].data;
+    } else {
+      db = createInitialDB();
+      await pool.query('INSERT INTO medivalet_state (id, data) VALUES ($1, $2::jsonb)', ['main', JSON.stringify(db)]);
+    }
+    console.log('🐘 Connected to Neon PostgreSQL database');
+  } else if (fs.existsSync(DB_PATH)) {
+    try { db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8')); } catch { db = createInitialDB(); }
+  }
+  if (!Array.isArray(db.chat)) db.chat = [];
+  if (!Array.isArray(db.bazaar)) db.bazaar = [];
+  if (!db.users) db.users = {};
+  for (const [k, u] of Object.entries(db.users)) ensureOwnerBadge(k, u);
+}
+
+let savePending = false;
+let isSaving = false;
+async function flushDB() {
+  if (isSaving) { savePending = true; return; }
+  isSaving = true;
+  try {
+    do {
+      savePending = false;
+      if (pool) {
+        await pool.query(
+          'INSERT INTO medivalet_state (id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()',
+          ['main', JSON.stringify(db)]
+        );
+      } else {
+        const tmpPath = DB_PATH + '.tmp';
+        fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2));
+        fs.renameSync(tmpPath, DB_PATH);
+      }
+    } while (savePending);
+  } catch (err) {
+    console.error('Save error:', err.message);
+  } finally {
+    isSaving = false;
+  }
+}
+function saveDB() { flushDB(); }
 
 const questSessions = new Map();
 const castleRuns = new Map();
@@ -453,4 +490,9 @@ app.get('/api/leaderboard', (req, res) => {
   res.json({ leaderboard: players.slice(0, 30), onlinePlayers: players.filter(p => p.online) });
 });
 
-app.listen(PORT, () => console.log(`🏰 Medivalet running on port ${PORT}`));
+initDB().then(() => {
+  app.listen(PORT, () => console.log(`🏰 Medivalet running on port ${PORT}`));
+}).catch(err => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
