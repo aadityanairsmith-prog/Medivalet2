@@ -44,7 +44,6 @@ const MEDIVALS = {
   king:         { id: 'king', name: 'King Arthur', emoji: '👑', rarity: 'Legendary', sellValue: 200, lore: 'Wielder of the legendary sword of Camelot.' },
   golden_crown: { id: 'golden_crown', name: 'Gilded Crown', emoji: '✨', rarity: 'Chroma', sellValue: 800, lore: 'Shimmers with the light of a thousand suns.' },
 
-  // Ancient India Pack
   chariot_scout:  { id: 'chariot_scout', name: 'Chariot Scout', emoji: '🐎', rarity: 'Common', sellValue: 6, lore: 'Races across the Indus valley at sunrise.' },
   spice_merchant: { id: 'spice_merchant', name: 'Spice Merchant', emoji: '🌶️', rarity: 'Common', sellValue: 6, lore: 'Trades cardamom, saffron, and fine silk.' },
   yoga_sage:      { id: 'yoga_sage', name: 'Forest Sage', emoji: '🧘', rarity: 'Uncommon', sellValue: 14, lore: 'Meditates beside ancient sacred banyan trees.' },
@@ -53,7 +52,6 @@ const MEDIVALS = {
   chandragupta:   { id: 'chandragupta', name: 'Emperor Chandragupta', emoji: '👑', rarity: 'Legendary', sellValue: 280, lore: 'Unifier of the mighty Mauryan Empire.' },
   lotus_crown:    { id: 'lotus_crown', name: 'Sacred Lotus', emoji: '🪷', rarity: 'Chroma', sellValue: 1100, lore: 'Radiates golden wisdom across the Ganges.' },
 
-  // Defense Pack
   hammer:    { id: 'hammer', name: 'Hammer', emoji: '🔨', rarity: 'Uncommon', sellValue: 18, lore: 'Crushes heavy shields and castle doors.' },
   spear:     { id: 'spear', name: 'Spear', emoji: '🔱', rarity: 'Uncommon', sellValue: 18, lore: 'Long iron-tipped shaft used to hold castle walls.' },
   bow_arrow: { id: 'bow_arrow', name: 'Bow & Arrow', emoji: '🏹', rarity: 'Uncommon', sellValue: 18, lore: 'Strikes invaders from atop the highest watchtower.' },
@@ -62,7 +60,6 @@ const MEDIVALS = {
   catana:    { id: 'catana', name: 'Catana', emoji: '🗡️', rarity: 'Legendary', sellValue: 450, lore: 'Razor-sharp curved blade of master duelists.' },
   cannon:    { id: 'cannon', name: 'Cannon', emoji: '💣', rarity: 'Chroma', sellValue: 1600, lore: 'Thundering siege artillery that shakes fortress walls!' },
 
-  // Medieval Christmas Pack
   ginger_knight:  { id: 'ginger_knight', name: 'Gingerbread Knight', emoji: '🍪', rarity: 'Common', sellValue: 12, lore: 'Forged in the royal bakery for winter.' },
   carol_bard:     { id: 'carol_bard', name: 'Winter Caroler', emoji: '🔔', rarity: 'Common', sellValue: 12, lore: 'Sings medieval hymns through snowy streets.' },
   elf_smith:      { id: 'elf_smith', name: 'Toymaker Elf', emoji: '🧝', rarity: 'Uncommon', sellValue: 24, lore: 'Crafts wooden swords and sleigh bells.' },
@@ -71,7 +68,6 @@ const MEDIVALS = {
   yule_king:      { id: 'yule_king', name: 'Father Winter', emoji: '🎅', rarity: 'Legendary', sellValue: 450, lore: 'Brings chests of gold to every kingdom.' },
   frost_crown:    { id: 'frost_crown', name: 'Starlight Wreath', emoji: '❄️', rarity: 'Chroma', sellValue: 1750, lore: 'Frozen starlight from the longest winter night.' },
 
-  // Viking Raiders Pack
   nord_rower:     { id: 'nord_rower', name: 'Longship Rower', emoji: '🚣', rarity: 'Common', sellValue: 14, lore: 'Crosses icy northern seas without fear.' },
   shieldmaiden:   { id: 'shieldmaiden', name: 'Shieldmaiden', emoji: '🛡️', rarity: 'Uncommon', sellValue: 28, lore: 'Holds the northern shield wall unbroken.' },
   berserker:      { id: 'berserker', name: 'Axe Berserker', emoji: '🪓', rarity: 'Rare', sellValue: 65, lore: 'Charges into battle howling at the storm.' },
@@ -80,7 +76,6 @@ const MEDIVALS = {
   odin:           { id: 'odin', name: 'Allfather Odin', emoji: '🦅', rarity: 'Legendary', sellValue: 620, lore: 'Watches all nine realms with twin ravens.' },
   mjolnir_chroma: { id: 'mjolnir_chroma', name: 'Storm Hammer', emoji: '⚡', rarity: 'Chroma', sellValue: 1900, lore: 'Crackles with thunder across the northern sky.' },
 
-  // Roman, Egypt, Greek, King's, Myth & Dragon
   legionary:  { id: 'legionary', name: 'Roman Legionary', emoji: '⚔️', rarity: 'Common', sellValue: 8, lore: 'Marches twenty miles a day in full armor.' },
   gladiator:  { id: 'gladiator', name: 'Arena Gladiator', emoji: '🏛️', rarity: 'Uncommon', sellValue: 15, lore: 'Champion of the Colosseum sands.' },
   charioteer: { id: 'charioteer', name: 'Charioteer', emoji: '🐎', rarity: 'Rare', sellValue: 35, lore: 'Unmatched speed around the Circus Maximus.' },
@@ -123,10 +118,10 @@ const MEDIVALS = {
   phoenix:        { id: 'phoenix', name: 'Solar Phoenix', emoji: '🔥', rarity: 'Legendary', sellValue: 650, lore: 'Reborn from embers every century.' },
   celestial_wyrm: { id: 'celestial_wyrm', name: 'Celestial Wyrm', emoji: '🌌', rarity: 'Chroma', sellValue: 2000, lore: 'Woven from constellations above medieval skies.' },
 
-  twilight_templar: { id: 'twilight_templar', name: 'Twilight Templar', emoji: '🌑', rarity: 'Mystical', sellValue: 2200, lore: 'Crafted only inside the Twilight Bazaar.' },
-  obsidian_pharaoh: { id: 'obsidian_pharaoh', name: 'Obsidian Pharaoh', emoji: '💠', rarity: 'Mystical', sellValue: 2600, lore: 'Ruler of the midnight sands.' },
-  chrono_owl:       { id: 'chrono_owl', name: 'Oracle of Delphi', emoji: '🦉', rarity: 'Mystical', sellValue: 3000, lore: 'Sees every era from bronze to iron.' },
-  astral_maharaja:  { id: 'astral_maharaja', name: 'Astral Maharaja', emoji: '🪷', rarity: 'Mystical', sellValue: 3800, lore: 'Ascended monarch of the celestial court.' }
+  twilight_templar: { id: 'twilight_templar', name: 'Twilight Templar', emoji: '🌑', rarity: 'Mystical', sellValue: 4500, lore: 'Crafted only inside the Twilight Bazaar.' },
+  obsidian_pharaoh: { id: 'obsidian_pharaoh', name: 'Obsidian Pharaoh', emoji: '💠', rarity: 'Mystical', sellValue: 5500, lore: 'Ruler of the midnight sands.' },
+  chrono_owl:       { id: 'chrono_owl', name: 'Oracle of Delphi', emoji: '🦉', rarity: 'Mystical', sellValue: 6500, lore: 'Sees every era from bronze to iron.' },
+  astral_maharaja:  { id: 'astral_maharaja', name: 'Astral Maharaja', emoji: '🪷', rarity: 'Mystical', sellValue: 8000, lore: 'Ascended monarch of the celestial court.' }
 };
 
 const PACKS = [
@@ -142,10 +137,10 @@ const PACKS = [
 ];
 
 const TWILIGHT_TRADES = [
-  { id: 'craft_templar', rewardId: 'twilight_templar', goldCost: 250, ingredients: [{ id: 'knight', qty: 2 }, { id: 'paladin', qty: 1 }] },
-  { id: 'craft_obsidian', rewardId: 'obsidian_pharaoh', goldCost: 300, ingredients: [{ id: 'anubis', qty: 2 }, { id: 'pharaoh', qty: 1 }] },
-  { id: 'craft_oracle', rewardId: 'chrono_owl', goldCost: 500, ingredients: [{ id: 'wizard', qty: 1 }, { id: 'senator', qty: 1 }, { id: 'scribe', qty: 2 }] },
-  { id: 'craft_maharaja', rewardId: 'astral_maharaja', goldCost: 600, ingredients: [{ id: 'maharaja', qty: 2 }, { id: 'emperor', qty: 1 }] }
+  { id: 'craft_templar', rewardId: 'twilight_templar', goldCost: 2500, ingredients: [{ id: 'paladin', qty: 3 }, { id: 'sword', qty: 2 }, { id: 'dragon', qty: 1 }] },
+  { id: 'craft_obsidian', rewardId: 'obsidian_pharaoh', goldCost: 3500, ingredients: [{ id: 'anubis', qty: 4 }, { id: 'pharaoh', qty: 2 }, { id: 'cleopatra', qty: 1 }] },
+  { id: 'craft_oracle', rewardId: 'chrono_owl', goldCost: 4500, ingredients: [{ id: 'wizard', qty: 3 }, { id: 'senator', qty: 3 }, { id: 'athena', qty: 1 }, { id: 'zeus', qty: 1 }] },
+  { id: 'craft_maharaja', rewardId: 'astral_maharaja', goldCost: 6000, ingredients: [{ id: 'maharaja', qty: 4 }, { id: 'emperor', qty: 2 }, { id: 'chandragupta', qty: 1 }] }
 ];
 
 const CASTLE_REWARDS = [35, 45, 55, 65, 75, 85, 95, 110, 125, 140, 155, 170, 185, 200, 500];
@@ -177,14 +172,17 @@ const QUESTIONS = [
   { q: 'What mythical creature has the body of a lion and the head of a human?', opts: ['Griffin', 'Minotaur', 'Sphinx', 'Chimera'], a: 2 }
 ];
 
-function ensureOwnerBadge(userKey, user) {
+function ensureUserFields(userKey, user) {
   if (!Array.isArray(user.badges)) user.badges = [];
   if (userKey === OWNER_KEY && !user.badges.includes('owner')) user.badges.unshift('owner');
+  if (typeof user.lifetimeGold !== 'number') user.lifetimeGold = user.gold || 0;
+  if (typeof user.packsOpened !== 'number') user.packsOpened = 0;
+  if (typeof user.createdAt !== 'number') user.createdAt = Date.now();
+  if (!Array.isArray(user.friends)) user.friends = [];
+  if (!Array.isArray(user.friendRequests)) user.friendRequests = [];
 }
 
-function isStaff(userKey, user) {
-  return userKey === OWNER_KEY || (user.badges || []).includes('co_owner');
-}
+function isStaff(userKey, user) { return userKey === OWNER_KEY || (user.badges || []).includes('co_owner'); }
 
 function createInitialDB() {
   return {
@@ -192,6 +190,7 @@ function createInitialDB() {
     nextListingId: 1,
     users: {},
     bazaar: [],
+    trades: [],
     chat: [{ id: 'sys-init', type: 'system', text: '🏰 Welcome to Medivalet! Pass all 15 Castle Run levels to reach the King!', ts: Date.now() }]
   };
 }
@@ -209,18 +208,16 @@ async function initDB() {
     await pool.query('CREATE TABLE IF NOT EXISTS medivalet_state (id TEXT PRIMARY KEY, data JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT NOW())');
     const res = await pool.query('SELECT data FROM medivalet_state WHERE id = $1', ['main']);
     if (res.rows.length > 0) db = res.rows[0].data;
-    else {
-      db = createInitialDB();
-      await pool.query('INSERT INTO medivalet_state (id, data) VALUES ($1, $2::jsonb)', ['main', JSON.stringify(db)]);
-    }
+    else { db = createInitialDB(); await pool.query('INSERT INTO medivalet_state (id, data) VALUES ($1, $2::jsonb)', ['main', JSON.stringify(db)]); }
     console.log('🐘 Connected to Neon PostgreSQL database');
   } else if (fs.existsSync(DB_PATH)) {
     try { db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8')); } catch { db = createInitialDB(); }
   }
   if (!Array.isArray(db.chat)) db.chat = [];
   if (!Array.isArray(db.bazaar)) db.bazaar = [];
+  if (!Array.isArray(db.trades)) db.trades = [];
   if (!db.users) db.users = {};
-  for (const [k, u] of Object.entries(db.users)) ensureOwnerBadge(k, u);
+  for (const [k, u] of Object.entries(db.users)) ensureUserFields(k, u);
 }
 
 let savePending = false, isSaving = false;
@@ -230,31 +227,25 @@ async function flushDB() {
   try {
     do {
       savePending = false;
-      if (pool) {
-        await pool.query('INSERT INTO medivalet_state (id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()', ['main', JSON.stringify(db)]);
-      } else {
-        const tmpPath = DB_PATH + '.tmp';
-        fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2));
-        fs.renameSync(tmpPath, DB_PATH);
-      }
+      if (pool) await pool.query('INSERT INTO medivalet_state (id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()', ['main', JSON.stringify(db)]);
+      else { const tmp = DB_PATH + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(db, null, 2)); fs.renameSync(tmp, DB_PATH); }
     } while (savePending);
   } catch (err) { console.error('Save error:', err.message); } finally { isSaving = false; }
 }
 function saveDB() { flushDB(); }
 
 const questSessions = new Map(), castleRuns = new Map(), chatCooldowns = new Map(), chatClients = new Set();
-
 function sendSSE(res, event, data) { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); }
 function broadcastChatEvent(event, data) { for (const c of chatClients) { try { sendSSE(c.res, event, data); } catch { chatClients.delete(c); } } }
 function pushChatMessage(msg) { db.chat.push(msg); if (db.chat.length > 50) db.chat = db.chat.slice(-50); saveDB(); broadcastChatEvent('message', msg); }
 function broadcastSystemChat(text) { pushChatMessage({ id: crypto.randomBytes(8).toString('hex'), type: 'system', text, ts: Date.now() }); }
 setInterval(() => { for (const c of chatClients) { try { c.res.write(':ping\n\n'); } catch { chatClients.delete(c); } } }, 20000);
 
-function hashPassword(password) { const salt = crypto.randomBytes(16).toString('hex'); return `${salt}:${crypto.scryptSync(password, salt, 64).toString('hex')}`; }
-function verifyPassword(password, stored) {
+function hashPassword(p) { const s = crypto.randomBytes(16).toString('hex'); return `${s}:${crypto.scryptSync(p, s, 64).toString('hex')}`; }
+function verifyPassword(p, stored) {
   if (!stored || !stored.includes(':')) return false;
-  const [salt, key] = stored.split(':');
-  return crypto.timingSafeEqual(Buffer.from(key, 'hex'), Buffer.from(crypto.scryptSync(password, salt, 64).toString('hex'), 'hex'));
+  const [s, k] = stored.split(':');
+  return crypto.timingSafeEqual(Buffer.from(k, 'hex'), Buffer.from(crypto.scryptSync(p, s, 64).toString('hex'), 'hex'));
 }
 function createToken(userKey) {
   const payload = Buffer.from(JSON.stringify({ u: userKey, iat: Date.now() })).toString('base64url');
@@ -267,19 +258,29 @@ function verifyToken(token) {
   if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
   try { const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')); return db.users[data.u] ? data.u : null; } catch { return null; }
 }
-function requireAuth(req, res, next) {
+function getOptionalUserKey(req) {
   const auth = req.headers.authorization || '', token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
-  const userKey = verifyToken(token);
-  if (!userKey) return res.status(401).json({ error: 'Please sign in first!' });
-  req.userKey = userKey; req.user = db.users[userKey]; ensureOwnerBadge(userKey, req.user); req.user.lastSeen = Date.now(); next();
+  return verifyToken(token);
 }
+function requireAuth(req, res, next) {
+  const userKey = getOptionalUserKey(req);
+  if (!userKey) return res.status(401).json({ error: 'Please sign in first!' });
+  req.userKey = userKey; req.user = db.users[userKey]; ensureUserFields(userKey, req.user); req.user.lastSeen = Date.now(); next();
+}
+function addGold(user, amt) { user.gold += amt; user.lifetimeGold = (user.lifetimeGold || 0) + amt; }
 function sanitizeUser(u) {
   const k = u.username.toLowerCase();
+  const pendingTrades = (db.trades || []).filter(t => t.status === 'pending' && t.toKey === k).length;
   return {
-    username: u.username, gold: u.gold, avatar: u.avatar, inventory: u.inventory,
+    username: u.username, gold: u.gold, lifetimeGold: u.lifetimeGold || u.gold,
+    packsOpened: u.packsOpened || 0, createdAt: u.createdAt || Date.now(),
+    avatar: u.avatar, inventory: u.inventory,
     lastHourlyClaim: u.lastHourlyClaim, hourlyStreak: u.hourlyStreak,
     kingWins: u.kingWins || 0, castleUnlocked: u.castleUnlocked || 0,
     badges: u.badges || [], muted: !!u.muted,
+    friends: (u.friends || []).map(fk => db.users[fk] ? { username: db.users[fk].username, avatar: db.users[fk].avatar, badges: db.users[fk].badges || [] } : null).filter(Boolean),
+    friendRequests: (u.friendRequests || []).map(fk => db.users[fk] ? { username: db.users[fk].username, avatar: db.users[fk].avatar, badges: db.users[fk].badges || [] } : null).filter(Boolean),
+    pendingTradeCount: pendingTrades,
     isOwner: k === OWNER_KEY, isCoOwner: (u.badges || []).includes('co_owner')
   };
 }
@@ -288,13 +289,9 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.get('/api/config', (req, res) => res.json({ rarities: RARITIES, badges: BADGES, medivals: MEDIVALS, packs: PACKS, twilightTrades: TWILIGHT_TRADES, hourlyCooldownMs: 3600 * 1000 }));
 
 app.get('/api/chat/stream', (req, res) => {
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.setHeader('X-Accel-Buffering', 'no');
-  res.flushHeaders?.();
-  const client = { res };
-  chatClients.add(client);
+  res.setHeader('Content-Type', 'text/event-stream'); res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive'); res.setHeader('X-Accel-Buffering', 'no'); res.flushHeaders?.();
+  const client = { res }; chatClients.add(client);
   sendSSE(res, 'init', { messages: db.chat, online: chatClients.size });
   broadcastChatEvent('online', { online: chatClients.size });
   req.on('close', () => { chatClients.delete(client); broadcastChatEvent('online', { online: chatClients.size }); });
@@ -313,13 +310,12 @@ app.post('/api/chat', requireAuth, (req, res) => {
 });
 
 app.post('/api/chat/mute', requireAuth, (req, res) => {
-  if (!isStaff(req.userKey, req.user)) return res.status(403).json({ error: 'Only Owner or Co-Owner can mute players!' });
+  if (!isStaff(req.userKey, req.user)) return res.status(403).json({ error: 'Only Owner or Co-Owner can mute!' });
   const targetKey = String(req.body.username || '').trim().toLowerCase(), target = db.users[targetKey];
   if (!target) return res.status(404).json({ error: 'Player not found.' });
   if (targetKey === OWNER_KEY) return res.status(403).json({ error: 'Cannot mute the Owner!' });
-  if (req.userKey !== OWNER_KEY && (target.badges || []).includes('co_owner')) return res.status(403).json({ error: 'Co-Owners cannot mute other Co-Owners.' });
-  target.muted = !!req.body.muted;
-  saveDB();
+  if (req.userKey !== OWNER_KEY && (target.badges || []).includes('co_owner')) return res.status(403).json({ error: 'Co-Owners cannot mute Co-Owners.' });
+  target.muted = !!req.body.muted; saveDB();
   broadcastSystemChat(target.muted ? `🔇 ${req.user.username} muted ${target.username} in chat.` : `🔊 ${req.user.username} unmuted ${target.username} in chat.`);
   res.json({ target: sanitizeUser(target) });
 });
@@ -331,9 +327,10 @@ app.post('/api/register', (req, res) => {
   const key = username.toLowerCase();
   if (db.users[key]) return res.status(409).json({ error: 'Username already taken.' });
   db.users[key] = {
-    username, passwordHash: hashPassword(password), gold: 120, avatar: 'peasant',
-    inventory: { peasant: 1 }, lastHourlyClaim: 0, hourlyStreak: 0, kingWins: 0, castleUnlocked: 0,
-    badges: key === OWNER_KEY ? ['owner'] : [], muted: false, lastSeen: Date.now()
+    username, passwordHash: hashPassword(password), gold: 120, lifetimeGold: 120, packsOpened: 0,
+    createdAt: Date.now(), avatar: 'peasant', inventory: { peasant: 1 }, lastHourlyClaim: 0,
+    hourlyStreak: 0, kingWins: 0, castleUnlocked: 0, badges: key === OWNER_KEY ? ['owner'] : [],
+    muted: false, friends: [], friendRequests: [], lastSeen: Date.now()
   };
   saveDB(); broadcastSystemChat(`🎺 ${username} has joined Medivalet!`);
   res.json({ token: createToken(key), user: sanitizeUser(db.users[key]) });
@@ -342,8 +339,7 @@ app.post('/api/register', (req, res) => {
 app.post('/api/login', (req, res) => {
   const key = String(req.body.username || '').trim().toLowerCase(), user = db.users[key];
   if (!user || !verifyPassword(String(req.body.password || ''), user.passwordHash)) return res.status(401).json({ error: 'Invalid username or password.' });
-  ensureOwnerBadge(key, user);
-  user.lastSeen = Date.now(); saveDB(); res.json({ token: createToken(key), user: sanitizeUser(user) });
+  ensureUserFields(key, user); user.lastSeen = Date.now(); saveDB(); res.json({ token: createToken(key), user: sanitizeUser(user) });
 });
 
 app.get('/api/me', requireAuth, (req, res) => res.json({ user: sanitizeUser(req.user) }));
@@ -355,7 +351,7 @@ app.post('/api/badges/give', requireAuth, (req, res) => {
   if (!target) return res.status(404).json({ error: 'Player not found.' });
   if (!BADGES[badgeId]) return res.status(400).json({ error: 'Invalid badge.' });
   if (req.userKey !== OWNER_KEY && (badgeId === 'owner' || badgeId === 'co_owner')) return res.status(403).json({ error: 'Only Parota12 can grant Owner or Co-Owner!' });
-  if (!Array.isArray(target.badges)) target.badges = [];
+  ensureUserFields(targetKey, target);
   if (!target.badges.includes(badgeId)) target.badges.push(badgeId);
   saveDB(); broadcastSystemChat(`👑 ${req.user.username} gave ${BADGES[badgeId].icon} ${BADGES[badgeId].name} badge to ${target.username}!`);
   res.json({ target: sanitizeUser(target) });
@@ -366,9 +362,147 @@ app.post('/api/badges/remove', requireAuth, (req, res) => {
   const targetKey = String(req.body.username || '').trim().toLowerCase(), badgeId = String(req.body.badgeId || ''), target = db.users[targetKey];
   if (!target) return res.status(404).json({ error: 'Player not found.' });
   if (targetKey === OWNER_KEY && badgeId === 'owner') return res.status(400).json({ error: 'Cannot remove Owner badge from Parota12.' });
-  if (req.userKey !== OWNER_KEY && (badgeId === 'owner' || badgeId === 'co_owner' || targetKey === OWNER_KEY)) return res.status(403).json({ error: 'Co-Owners cannot remove Owner or Co-Owner badges!' });
+  if (req.userKey !== OWNER_KEY && (badgeId === 'owner' || badgeId === 'co_owner' || targetKey === OWNER_KEY)) return res.status(403).json({ error: 'Co-Owners cannot remove Owner or Co-Owner!' });
   target.badges = (target.badges || []).filter(b => b !== badgeId);
   saveDB(); res.json({ target: sanitizeUser(target) });
+});
+
+// Profiles, Friends & Direct Trades
+app.get('/api/players/search', (req, res) => {
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const list = Object.values(db.users)
+    .filter(u => !q || u.username.toLowerCase().includes(q))
+    .slice(0, 12)
+    .map(u => ({ username: u.username, avatar: u.avatar, badges: u.badges || [], online: Date.now() - (u.lastSeen || 0) < 30000 }));
+  res.json({ players: list });
+});
+
+app.get('/api/profile/:username', (req, res) => {
+  const targetKey = String(req.params.username || '').trim().toLowerCase(), target = db.users[targetKey];
+  if (!target) return res.status(404).json({ error: 'Player not found.' });
+  ensureUserFields(targetKey, target);
+  const viewerKey = getOptionalUserKey(req), viewer = viewerKey ? db.users[viewerKey] : null;
+  let friendStatus = 'none';
+  if (viewer) {
+    if (viewerKey === targetKey) friendStatus = 'self';
+    else if ((viewer.friends || []).includes(targetKey)) friendStatus = 'friends';
+    else if ((target.friendRequests || []).includes(viewerKey)) friendStatus = 'outgoing';
+    else if ((viewer.friendRequests || []).includes(targetKey)) friendStatus = 'incoming';
+  }
+  res.json({
+    profile: {
+      username: target.username, avatar: target.avatar, badges: target.badges || [],
+      gold: target.gold, lifetimeGold: target.lifetimeGold || target.gold,
+      packsOpened: target.packsOpened || 0, createdAt: target.createdAt || Date.now(),
+      kingWins: target.kingWins || 0, inventory: target.inventory || {},
+      online: Date.now() - (target.lastSeen || 0) < 30000,
+      friendCount: (target.friends || []).length, friendStatus
+    }
+  });
+});
+
+app.post('/api/friends/request', requireAuth, (req, res) => {
+  const targetKey = String(req.body.username || '').trim().toLowerCase(), target = db.users[targetKey];
+  if (!target) return res.status(404).json({ error: 'Player not found.' });
+  if (targetKey === req.userKey) return res.status(400).json({ error: 'Cannot friend yourself.' });
+  ensureUserFields(targetKey, target);
+  if (req.user.friends.includes(targetKey)) return res.status(400).json({ error: 'Already friends!' });
+  if (req.user.friendRequests.includes(targetKey)) {
+    req.user.friendRequests = req.user.friendRequests.filter(k => k !== targetKey);
+    req.user.friends.push(targetKey); target.friends.push(req.userKey); saveDB();
+    return res.json({ status: 'friends', user: sanitizeUser(req.user) });
+  }
+  if (!target.friendRequests.includes(req.userKey)) target.friendRequests.push(req.userKey);
+  saveDB(); res.json({ status: 'outgoing', user: sanitizeUser(req.user) });
+});
+
+app.post('/api/friends/respond', requireAuth, (req, res) => {
+  const fromKey = String(req.body.username || '').trim().toLowerCase(), accept = !!req.body.accept, fromUser = db.users[fromKey];
+  req.user.friendRequests = req.user.friendRequests.filter(k => k !== fromKey);
+  if (accept && fromUser) {
+    ensureUserFields(fromKey, fromUser);
+    if (!req.user.friends.includes(fromKey)) req.user.friends.push(fromKey);
+    if (!fromUser.friends.includes(req.userKey)) fromUser.friends.push(req.userKey);
+  }
+  saveDB(); res.json({ user: sanitizeUser(req.user) });
+});
+
+app.post('/api/friends/remove', requireAuth, (req, res) => {
+  const targetKey = String(req.body.username || '').trim().toLowerCase(), target = db.users[targetKey];
+  req.user.friends = req.user.friends.filter(k => k !== targetKey);
+  if (target) target.friends = (target.friends || []).filter(k => k !== req.userKey);
+  saveDB(); res.json({ user: sanitizeUser(req.user) });
+});
+
+app.get('/api/trades', requireAuth, (req, res) => {
+  const relevant = (db.trades || []).filter(t => t.fromKey === req.userKey || t.toKey === req.userKey).slice(-30).reverse();
+  res.json({ trades: relevant });
+});
+
+app.post('/api/trade/send', requireAuth, (req, res) => {
+  const toKey = String(req.body.toUsername || '').trim().toLowerCase(), toUser = db.users[toKey];
+  if (!toUser) return res.status(404).json({ error: 'Player not found.' });
+  if (toKey === req.userKey) return res.status(400).json({ error: 'Cannot trade with yourself.' });
+
+  const offerGold = Math.max(0, parseInt(req.body.offerGold, 10) || 0);
+  const wantGold = Math.max(0, parseInt(req.body.wantGold, 10) || 0);
+  const offerItems = {}, wantItems = {};
+  for (const [id, q] of Object.entries(req.body.offerItems || {})) {
+    const qty = parseInt(q, 10);
+    if (MEDIVALS[id] && qty > 0) offerItems[id] = qty;
+  }
+  for (const [id, q] of Object.entries(req.body.wantItems || {})) {
+    const qty = parseInt(q, 10);
+    if (MEDIVALS[id] && qty > 0) wantItems[id] = qty;
+  }
+
+  if (Object.keys(offerItems).length === 0 && offerGold === 0) return res.status(400).json({ error: 'Offer at least 1 Medival or Gold!' });
+  if (Object.keys(wantItems).length === 0 && wantGold === 0) return res.status(400).json({ error: 'Request at least 1 Medival or Gold!' });
+  if (req.user.gold < offerGold) return res.status(400).json({ error: 'Not enough Gold for your offer.' });
+  for (const [id, qty] of Object.entries(offerItems)) if ((req.user.inventory[id] || 0) < qty) return res.status(400).json({ error: `Not enough ${MEDIVALS[id].name}.` });
+  if (toUser.gold < wantGold) return res.status(400).json({ error: `${toUser.username} does not have enough Gold.` });
+  for (const [id, qty] of Object.entries(wantItems)) if ((toUser.inventory[id] || 0) < qty) return res.status(400).json({ error: `${toUser.username} does not have enough ${MEDIVALS[id].name}.` });
+
+  const trade = { id: 'T_' + crypto.randomBytes(6).toString('hex'), fromKey: req.userKey, fromName: req.user.username, toKey, toName: toUser.username, offerItems, offerGold, wantItems, wantGold, status: 'pending', createdAt: Date.now() };
+  db.trades.push(trade);
+  if (db.trades.length > 200) db.trades = db.trades.slice(-200);
+  saveDB();
+  res.json({ trade });
+});
+
+app.post('/api/trade/respond', requireAuth, (req, res) => {
+  const trade = (db.trades || []).find(t => t.id === req.body.tradeId);
+  if (!trade || trade.status !== 'pending') return res.status(404).json({ error: 'Trade no longer active.' });
+  const action = req.body.action;
+
+  if (action === 'cancel') {
+    if (trade.fromKey !== req.userKey) return res.status(403).json({ error: 'Not your offer.' });
+    trade.status = 'cancelled'; saveDB(); return res.json({ user: sanitizeUser(req.user) });
+  }
+  if (trade.toKey !== req.userKey) return res.status(403).json({ error: 'Not your incoming trade.' });
+  if (action === 'decline') { trade.status = 'declined'; saveDB(); return res.json({ user: sanitizeUser(req.user) }); }
+
+  const fromUser = db.users[trade.fromKey], toUser = req.user;
+  if (!fromUser) { trade.status = 'declined'; saveDB(); return res.status(400).json({ error: 'Sender no longer exists.' }); }
+  if (fromUser.gold < trade.offerGold || toUser.gold < trade.wantGold) return res.status(400).json({ error: 'Someone no longer has enough Gold for this trade.' });
+  for (const [id, q] of Object.entries(trade.offerItems)) if ((fromUser.inventory[id] || 0) < q) return res.status(400).json({ error: `${fromUser.username} no longer owns ${MEDIVALS[id].name}.` });
+  for (const [id, q] of Object.entries(trade.wantItems)) if ((toUser.inventory[id] || 0) < q) return res.status(400).json({ error: `You no longer own ${MEDIVALS[id].name}.` });
+
+  fromUser.gold -= trade.offerGold; toUser.gold += trade.offerGold;
+  toUser.gold -= trade.wantGold; fromUser.gold += trade.wantGold;
+  for (const [id, q] of Object.entries(trade.offerItems)) {
+    fromUser.inventory[id] -= q; if (fromUser.inventory[id] <= 0) delete fromUser.inventory[id];
+    toUser.inventory[id] = (toUser.inventory[id] || 0) + q;
+  }
+  for (const [id, q] of Object.entries(trade.wantItems)) {
+    toUser.inventory[id] -= q; if (toUser.inventory[id] <= 0) delete toUser.inventory[id];
+    fromUser.inventory[id] = (fromUser.inventory[id] || 0) + q;
+  }
+  if (!fromUser.inventory[fromUser.avatar]) fromUser.avatar = Object.keys(fromUser.inventory)[0] || 'peasant';
+  if (!toUser.inventory[toUser.avatar]) toUser.avatar = Object.keys(toUser.inventory)[0] || 'peasant';
+  trade.status = 'accepted'; saveDB();
+  broadcastSystemChat(`🤝 ${fromUser.username} and ${toUser.username} completed a trade!`);
+  res.json({ user: sanitizeUser(toUser) });
 });
 
 app.post('/api/hourly', requireAuth, (req, res) => {
@@ -376,7 +510,7 @@ app.post('/api/hourly', requireAuth, (req, res) => {
   if (elapsed < COOLDOWN) return res.status(400).json({ error: 'Royal Tribute is not ready yet!' });
   req.user.hourlyStreak = (req.user.lastHourlyClaim && elapsed <= COOLDOWN * 3) ? Math.min((req.user.hourlyStreak || 0) + 1, 6) : 1;
   const reward = 200 + (req.user.hourlyStreak - 1) * 25;
-  req.user.gold += reward; req.user.lastHourlyClaim = now; saveDB();
+  addGold(req.user, reward); req.user.lastHourlyClaim = now; saveDB();
   res.json({ reward, streak: req.user.hourlyStreak, user: sanitizeUser(req.user) });
 });
 
@@ -388,7 +522,8 @@ app.post('/api/packs/open', requireAuth, (req, res) => {
   let roll = Math.random() * totalWeight, wonId = pack.pool[0].id;
   for (const item of pack.pool) { roll -= item.weight; if (roll <= 0) { wonId = item.id; break; } }
   const won = MEDIVALS[wonId], isNew = !req.user.inventory[wonId];
-  req.user.gold -= pack.cost; req.user.inventory[wonId] = (req.user.inventory[wonId] || 0) + 1; saveDB();
+  req.user.gold -= pack.cost; req.user.packsOpened = (req.user.packsOpened || 0) + 1;
+  req.user.inventory[wonId] = (req.user.inventory[wonId] || 0) + 1; saveDB();
   if (won.rarity === 'Legendary' || won.rarity === 'Chroma') broadcastSystemChat(`✨ ${req.user.username} unboxed ${won.emoji} ${won.name} (${won.rarity}) from ${pack.name}!`);
   res.json({ won, isNew, user: sanitizeUser(req.user) });
 });
@@ -404,7 +539,7 @@ app.post('/api/vault/sell', requireAuth, (req, res) => {
   if (!item || !req.user.inventory[id]) return res.status(400).json({ error: 'Cannot sell.' });
   req.user.inventory[id] -= 1;
   if (req.user.inventory[id] <= 0) { delete req.user.inventory[id]; if (req.user.avatar === id) req.user.avatar = Object.keys(req.user.inventory)[0] || 'peasant'; }
-  req.user.gold += item.sellValue; saveDB(); res.json({ gained: item.sellValue, user: sanitizeUser(req.user) });
+  addGold(req.user, item.sellValue); saveDB(); res.json({ gained: item.sellValue, user: sanitizeUser(req.user) });
 });
 
 app.get('/api/bazaar', (req, res) => {
@@ -430,7 +565,7 @@ app.post('/api/bazaar/buy', requireAuth, (req, res) => {
   if (listing.seller.toLowerCase() === req.userKey) return res.status(400).json({ error: 'Cancel your own listing instead.' });
   if (req.user.gold < listing.price) return res.status(400).json({ error: 'Not enough Gold!' });
   req.user.gold -= listing.price; req.user.inventory[listing.medivalId] = (req.user.inventory[listing.medivalId] || 0) + 1;
-  if (db.users[listing.seller.toLowerCase()]) db.users[listing.seller.toLowerCase()].gold += listing.price;
+  if (db.users[listing.seller.toLowerCase()]) addGold(db.users[listing.seller.toLowerCase()], listing.price);
   db.bazaar.splice(idx, 1); saveDB(); res.json({ bought: MEDIVALS[listing.medivalId], user: sanitizeUser(req.user) });
 });
 
@@ -468,7 +603,7 @@ app.post('/api/quest/answer', requireAuth, (req, res) => {
   if (session.chestPending) return res.status(400).json({ error: 'Open your chest first!' });
   const current = session.questions[session.index], correct = parseInt(req.body.choice, 10) === current.a;
   let goldGain = 0;
-  if (correct) { session.streak += 1; goldGain = 10 + Math.min(session.streak * 4, 24); session.earnedGold += goldGain; req.user.gold += goldGain; if (session.streak % 3 === 0) session.chestPending = true; saveDB(); }
+  if (correct) { session.streak += 1; goldGain = 10 + Math.min(session.streak * 4, 24); session.earnedGold += goldGain; addGold(req.user, goldGain); if (session.streak % 3 === 0) session.chestPending = true; saveDB(); }
   else session.streak = 0;
   session.index += 1;
   const finished = session.index >= session.questions.length && !session.chestPending, nextQ = session.index < session.questions.length ? session.questions[session.index] : null;
@@ -480,7 +615,7 @@ app.post('/api/quest/chest', requireAuth, (req, res) => {
   const session = questSessions.get(req.body.sessionId);
   if (!session || session.userKey !== req.userKey || !session.chestPending) return res.status(400).json({ error: 'No chest.' });
   const bonus = [25, 40, 65][Math.floor(Math.random() * 3)];
-  session.earnedGold += bonus; session.chestPending = false; req.user.gold += bonus; saveDB();
+  session.earnedGold += bonus; session.chestPending = false; addGold(req.user, bonus); saveDB();
   const finished = session.index >= session.questions.length, nextQ = !finished ? session.questions[session.index] : null;
   if (finished) questSessions.delete(req.body.sessionId);
   res.json({ bonus, totalEarned: session.earnedGold, finished, next: nextQ ? { index: session.index, q: nextQ.q, opts: nextQ.opts } : null, user: sanitizeUser(req.user) });
@@ -496,17 +631,16 @@ app.post('/api/castle/start', requireAuth, (req, res) => {
 app.post('/api/castle/coin', requireAuth, (req, res) => {
   const run = castleRuns.get(req.body.runId);
   if (!run || run.userKey !== req.userKey || run.coinsInLevel >= 6) return res.json({ user: sanitizeUser(req.user) });
-  run.coinsInLevel += 1; req.user.gold += 8; saveDB(); res.json({ user: sanitizeUser(req.user) });
+  run.coinsInLevel += 1; addGold(req.user, 8); saveDB(); res.json({ user: sanitizeUser(req.user) });
 });
 
 app.post('/api/castle/clear', requireAuth, (req, res) => {
   const run = castleRuns.get(req.body.runId), lvl = parseInt(req.body.levelIndex, 10);
   if (!run || run.userKey !== req.userKey || lvl !== run.expectedLevel) return res.status(400).json({ error: 'Invalid run.' });
   const reward = CASTLE_REWARDS[lvl] || 35;
-  req.user.gold += reward; run.coinsInLevel = 0;
+  addGold(req.user, reward); run.coinsInLevel = 0;
   if (lvl === 14) {
-    req.user.kingWins = (req.user.kingWins || 0) + 1;
-    req.user.castleUnlocked = 0;
+    req.user.kingWins = (req.user.kingWins || 0) + 1; req.user.castleUnlocked = 0;
     castleRuns.delete(req.body.runId);
     broadcastSystemChat(`👑 ${req.user.username} conquered all 15 Castle Run levels and reached THE KING! (+${reward} Gold)`);
   } else {
@@ -526,9 +660,4 @@ app.get('/api/leaderboard', (req, res) => {
   res.json({ leaderboard: players.slice(0, 30), onlinePlayers: players.filter(p => p.online) });
 });
 
-initDB().then(() => {
-  app.listen(PORT, () => console.log(`🏰 Medivalet running on port ${PORT}`));
-}).catch(err => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+initDB().then(() => { app.listen(PORT, () => console.log(`🏰 Medivalet running on port ${PORT}`)); }).catch(err => { console.error('Failed to start server:', err); process.exit(1); });
