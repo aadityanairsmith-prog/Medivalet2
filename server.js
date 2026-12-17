@@ -23,6 +23,7 @@ const RARITIES = {
 
 const BADGES = {
   owner:     { id: 'owner', name: 'Owner', icon: '👑', color: '#f5b935', text: '#2b1d04' },
+  co_owner:  { id: 'co_owner', name: 'Co-Owner', icon: '⚜️', color: '#e91e63', text: '#fff' },
   mod:       { id: 'mod', name: 'Guardian', icon: '🛡️', color: '#d32f2f', text: '#fff' },
   vip:       { id: 'vip', name: 'Royal VIP', icon: '💎', color: '#00acc1', text: '#fff' },
   champion:  { id: 'champion', name: 'King Slayer', icon: '🏆', color: '#ef6c00', text: '#fff' },
@@ -43,6 +44,7 @@ const MEDIVALS = {
   king:         { id: 'king', name: 'King Arthur', emoji: '👑', rarity: 'Legendary', sellValue: 200, lore: 'Wielder of the legendary sword of Camelot.' },
   golden_crown: { id: 'golden_crown', name: 'Gilded Crown', emoji: '✨', rarity: 'Chroma', sellValue: 800, lore: 'Shimmers with the light of a thousand suns.' },
 
+  // Ancient India Pack
   chariot_scout:  { id: 'chariot_scout', name: 'Chariot Scout', emoji: '🐎', rarity: 'Common', sellValue: 6, lore: 'Races across the Indus valley at sunrise.' },
   spice_merchant: { id: 'spice_merchant', name: 'Spice Merchant', emoji: '🌶️', rarity: 'Common', sellValue: 6, lore: 'Trades cardamom, saffron, and fine silk.' },
   yoga_sage:      { id: 'yoga_sage', name: 'Forest Sage', emoji: '🧘', rarity: 'Uncommon', sellValue: 14, lore: 'Meditates beside ancient sacred banyan trees.' },
@@ -51,6 +53,7 @@ const MEDIVALS = {
   chandragupta:   { id: 'chandragupta', name: 'Emperor Chandragupta', emoji: '👑', rarity: 'Legendary', sellValue: 280, lore: 'Unifier of the mighty Mauryan Empire.' },
   lotus_crown:    { id: 'lotus_crown', name: 'Sacred Lotus', emoji: '🪷', rarity: 'Chroma', sellValue: 1100, lore: 'Radiates golden wisdom across the Ganges.' },
 
+  // Defense Pack
   hammer:    { id: 'hammer', name: 'Hammer', emoji: '🔨', rarity: 'Uncommon', sellValue: 18, lore: 'Crushes heavy shields and castle doors.' },
   spear:     { id: 'spear', name: 'Spear', emoji: '🔱', rarity: 'Uncommon', sellValue: 18, lore: 'Long iron-tipped shaft used to hold castle walls.' },
   bow_arrow: { id: 'bow_arrow', name: 'Bow & Arrow', emoji: '🏹', rarity: 'Uncommon', sellValue: 18, lore: 'Strikes invaders from atop the highest watchtower.' },
@@ -59,6 +62,25 @@ const MEDIVALS = {
   catana:    { id: 'catana', name: 'Catana', emoji: '🗡️', rarity: 'Legendary', sellValue: 450, lore: 'Razor-sharp curved blade of master duelists.' },
   cannon:    { id: 'cannon', name: 'Cannon', emoji: '💣', rarity: 'Chroma', sellValue: 1600, lore: 'Thundering siege artillery that shakes fortress walls!' },
 
+  // Medieval Christmas Pack
+  ginger_knight:  { id: 'ginger_knight', name: 'Gingerbread Knight', emoji: '🍪', rarity: 'Common', sellValue: 12, lore: 'Forged in the royal bakery for winter.' },
+  carol_bard:     { id: 'carol_bard', name: 'Winter Caroler', emoji: '🔔', rarity: 'Common', sellValue: 12, lore: 'Sings medieval hymns through snowy streets.' },
+  elf_smith:      { id: 'elf_smith', name: 'Toymaker Elf', emoji: '🧝', rarity: 'Uncommon', sellValue: 24, lore: 'Crafts wooden swords and sleigh bells.' },
+  reindeer_steed: { id: 'reindeer_steed', name: 'Royal Reindeer', emoji: '🦌', rarity: 'Rare', sellValue: 55, lore: 'Pulls the King’s golden winter carriage.' },
+  nutcracker:     { id: 'nutcracker', name: 'Iron Nutcracker', emoji: '💂', rarity: 'Epic', sellValue: 140, lore: 'Stands watch beside the Great Hall tree.' },
+  yule_king:      { id: 'yule_king', name: 'Father Winter', emoji: '🎅', rarity: 'Legendary', sellValue: 450, lore: 'Brings chests of gold to every kingdom.' },
+  frost_crown:    { id: 'frost_crown', name: 'Starlight Wreath', emoji: '❄️', rarity: 'Chroma', sellValue: 1750, lore: 'Frozen starlight from the longest winter night.' },
+
+  // Viking Raiders Pack
+  nord_rower:     { id: 'nord_rower', name: 'Longship Rower', emoji: '🚣', rarity: 'Common', sellValue: 14, lore: 'Crosses icy northern seas without fear.' },
+  shieldmaiden:   { id: 'shieldmaiden', name: 'Shieldmaiden', emoji: '🛡️', rarity: 'Uncommon', sellValue: 28, lore: 'Holds the northern shield wall unbroken.' },
+  berserker:      { id: 'berserker', name: 'Axe Berserker', emoji: '🪓', rarity: 'Rare', sellValue: 65, lore: 'Charges into battle howling at the storm.' },
+  frost_giant:    { id: 'frost_giant', name: 'Frost Jotun', emoji: '🧊', rarity: 'Epic', sellValue: 160, lore: 'Towers above the frozen mountain peaks.' },
+  valkyrie:       { id: 'valkyrie', name: 'Sky Valkyrie', emoji: '🪽', rarity: 'Legendary', sellValue: 480, lore: 'Rides through aurora skies on winged steeds.' },
+  odin:           { id: 'odin', name: 'Allfather Odin', emoji: '🦅', rarity: 'Legendary', sellValue: 620, lore: 'Watches all nine realms with twin ravens.' },
+  mjolnir_chroma: { id: 'mjolnir_chroma', name: 'Storm Hammer', emoji: '⚡', rarity: 'Chroma', sellValue: 1900, lore: 'Crackles with thunder across the northern sky.' },
+
+  // Roman, Egypt, Greek, King's, Myth & Dragon
   legionary:  { id: 'legionary', name: 'Roman Legionary', emoji: '⚔️', rarity: 'Common', sellValue: 8, lore: 'Marches twenty miles a day in full armor.' },
   gladiator:  { id: 'gladiator', name: 'Arena Gladiator', emoji: '🏛️', rarity: 'Uncommon', sellValue: 15, lore: 'Champion of the Colosseum sands.' },
   charioteer: { id: 'charioteer', name: 'Charioteer', emoji: '🐎', rarity: 'Rare', sellValue: 35, lore: 'Unmatched speed around the Circus Maximus.' },
@@ -110,6 +132,8 @@ const MEDIVALS = {
 const PACKS = [
   { id: 'india_pack', name: 'Ancient India Pack', cost: 25, icon: '🪷', c1: '#ff9800', c2: '#bf360c', trim: '#7f1d00', pool: [{ id: 'chariot_scout', weight: 38 }, { id: 'spice_merchant', weight: 30 }, { id: 'yoga_sage', weight: 18 }, { id: 'war_elephant', weight: 9 }, { id: 'chakra_warrior', weight: 3.8 }, { id: 'chandragupta', weight: 1 }, { id: 'lotus_crown', weight: 0.2 }] },
   { id: 'defense_pack', name: 'Defense Pack', cost: 50, icon: '🛡️', c1: '#607d8b', c2: '#263238', trim: '#171f24', pool: [{ id: 'hammer', weight: 24 }, { id: 'spear', weight: 20 }, { id: 'bow_arrow', weight: 20 }, { id: 'knife', weight: 18 }, { id: 'sword', weight: 12 }, { id: 'catana', weight: 5 }, { id: 'cannon', weight: 1 }] },
+  { id: 'xmas_pack', name: 'Medieval Christmas', cost: 55, icon: '🎄', c1: '#c62828', c2: '#1b5e20', trim: '#0d3b12', pool: [{ id: 'ginger_knight', weight: 34 }, { id: 'carol_bard', weight: 26 }, { id: 'elf_smith', weight: 20 }, { id: 'reindeer_steed', weight: 11 }, { id: 'nutcracker', weight: 6 }, { id: 'yule_king', weight: 2.6 }, { id: 'frost_crown', weight: 0.4 }] },
+  { id: 'viking_pack', name: 'Viking Raiders Pack', cost: 65, icon: '🪓', c1: '#0288d1', c2: '#1a237e', trim: '#0d134a', pool: [{ id: 'nord_rower', weight: 35 }, { id: 'shieldmaiden', weight: 27 }, { id: 'berserker', weight: 19 }, { id: 'frost_giant', weight: 11 }, { id: 'valkyrie', weight: 5.5 }, { id: 'odin', weight: 2.1 }, { id: 'mjolnir_chroma', weight: 0.4 }] },
   { id: 'roman_pack', name: 'Roman Legion Pack', cost: 35, icon: '🏛️', c1: '#ef5350', c2: '#8e1b1b', trim: '#631111', pool: [{ id: 'legionary', weight: 38 }, { id: 'gladiator', weight: 30 }, { id: 'charioteer', weight: 19 }, { id: 'senator', weight: 9 }, { id: 'centurion', weight: 3 }, { id: 'caesar', weight: 0.85 }, { id: 'aquila', weight: 0.15 }] },
   { id: 'egypt_pack', name: 'Ancient Egypt Pack', cost: 40, icon: '🐪', c1: '#ffca28', c2: '#b26a00', trim: '#7a4600', pool: [{ id: 'scribe', weight: 38 }, { id: 'mummy', weight: 30 }, { id: 'sphinx', weight: 18 }, { id: 'anubis', weight: 10 }, { id: 'pharaoh', weight: 3.2 }, { id: 'cleopatra', weight: 0.65 }, { id: 'scarab', weight: 0.15 }] },
   { id: 'greek_pack', name: 'Greek Odyssey Pack', cost: 45, icon: '🏺', c1: '#29b6f6', c2: '#01579b', trim: '#013a6b', pool: [{ id: 'hoplite', weight: 38 }, { id: 'minotaur', weight: 28 }, { id: 'pegasus', weight: 20 }, { id: 'medusa', weight: 9 }, { id: 'athena', weight: 4.2 }, { id: 'zeus', weight: 0.65 }, { id: 'golden_fleece', weight: 0.15 }] },
@@ -158,6 +182,10 @@ function ensureOwnerBadge(userKey, user) {
   if (userKey === OWNER_KEY && !user.badges.includes('owner')) user.badges.unshift('owner');
 }
 
+function isStaff(userKey, user) {
+  return userKey === OWNER_KEY || (user.badges || []).includes('co_owner');
+}
+
 function createInitialDB() {
   return {
     secret: crypto.randomBytes(32).toString('hex'),
@@ -180,9 +208,8 @@ async function initDB() {
   if (pool) {
     await pool.query('CREATE TABLE IF NOT EXISTS medivalet_state (id TEXT PRIMARY KEY, data JSONB NOT NULL, updated_at TIMESTAMPTZ DEFAULT NOW())');
     const res = await pool.query('SELECT data FROM medivalet_state WHERE id = $1', ['main']);
-    if (res.rows.length > 0) {
-      db = res.rows[0].data;
-    } else {
+    if (res.rows.length > 0) db = res.rows[0].data;
+    else {
       db = createInitialDB();
       await pool.query('INSERT INTO medivalet_state (id, data) VALUES ($1, $2::jsonb)', ['main', JSON.stringify(db)]);
     }
@@ -196,8 +223,7 @@ async function initDB() {
   for (const [k, u] of Object.entries(db.users)) ensureOwnerBadge(k, u);
 }
 
-let savePending = false;
-let isSaving = false;
+let savePending = false, isSaving = false;
 async function flushDB() {
   if (isSaving) { savePending = true; return; }
   isSaving = true;
@@ -205,28 +231,18 @@ async function flushDB() {
     do {
       savePending = false;
       if (pool) {
-        await pool.query(
-          'INSERT INTO medivalet_state (id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()',
-          ['main', JSON.stringify(db)]
-        );
+        await pool.query('INSERT INTO medivalet_state (id, data, updated_at) VALUES ($1, $2::jsonb, NOW()) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()', ['main', JSON.stringify(db)]);
       } else {
         const tmpPath = DB_PATH + '.tmp';
         fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2));
         fs.renameSync(tmpPath, DB_PATH);
       }
     } while (savePending);
-  } catch (err) {
-    console.error('Save error:', err.message);
-  } finally {
-    isSaving = false;
-  }
+  } catch (err) { console.error('Save error:', err.message); } finally { isSaving = false; }
 }
 function saveDB() { flushDB(); }
 
-const questSessions = new Map();
-const castleRuns = new Map();
-const chatCooldowns = new Map();
-const chatClients = new Set();
+const questSessions = new Map(), castleRuns = new Map(), chatCooldowns = new Map(), chatClients = new Set();
 
 function sendSSE(res, event, data) { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); }
 function broadcastChatEvent(event, data) { for (const c of chatClients) { try { sendSSE(c.res, event, data); } catch { chatClients.delete(c); } } }
@@ -258,11 +274,13 @@ function requireAuth(req, res, next) {
   req.userKey = userKey; req.user = db.users[userKey]; ensureOwnerBadge(userKey, req.user); req.user.lastSeen = Date.now(); next();
 }
 function sanitizeUser(u) {
+  const k = u.username.toLowerCase();
   return {
     username: u.username, gold: u.gold, avatar: u.avatar, inventory: u.inventory,
     lastHourlyClaim: u.lastHourlyClaim, hourlyStreak: u.hourlyStreak,
     kingWins: u.kingWins || 0, castleUnlocked: u.castleUnlocked || 0,
-    badges: u.badges || [], isOwner: u.username.toLowerCase() === OWNER_KEY
+    badges: u.badges || [], muted: !!u.muted,
+    isOwner: k === OWNER_KEY, isCoOwner: (u.badges || []).includes('co_owner')
   };
 }
 
@@ -283,6 +301,7 @@ app.get('/api/chat/stream', (req, res) => {
 });
 
 app.post('/api/chat', requireAuth, (req, res) => {
+  if (req.user.muted) return res.status(403).json({ error: 'You are muted in chat!' });
   const text = String(req.body.text || '').replace(/\s+/g, ' ').trim();
   if (!text) return res.status(400).json({ error: 'Message cannot be empty.' });
   if (text.length > 240) return res.status(400).json({ error: 'Max 240 characters.' });
@@ -291,6 +310,18 @@ app.post('/api/chat', requireAuth, (req, res) => {
   chatCooldowns.set(req.userKey, now);
   pushChatMessage({ id: crypto.randomBytes(8).toString('hex'), type: 'user', username: req.user.username, avatarEmoji: MEDIVALS[req.user.avatar]?.emoji || '👨‍🌾', badges: req.user.badges || [], text, ts: now });
   res.json({ ok: true });
+});
+
+app.post('/api/chat/mute', requireAuth, (req, res) => {
+  if (!isStaff(req.userKey, req.user)) return res.status(403).json({ error: 'Only Owner or Co-Owner can mute players!' });
+  const targetKey = String(req.body.username || '').trim().toLowerCase(), target = db.users[targetKey];
+  if (!target) return res.status(404).json({ error: 'Player not found.' });
+  if (targetKey === OWNER_KEY) return res.status(403).json({ error: 'Cannot mute the Owner!' });
+  if (req.userKey !== OWNER_KEY && (target.badges || []).includes('co_owner')) return res.status(403).json({ error: 'Co-Owners cannot mute other Co-Owners.' });
+  target.muted = !!req.body.muted;
+  saveDB();
+  broadcastSystemChat(target.muted ? `🔇 ${req.user.username} muted ${target.username} in chat.` : `🔊 ${req.user.username} unmuted ${target.username} in chat.`);
+  res.json({ target: sanitizeUser(target) });
 });
 
 app.post('/api/register', (req, res) => {
@@ -302,7 +333,7 @@ app.post('/api/register', (req, res) => {
   db.users[key] = {
     username, passwordHash: hashPassword(password), gold: 120, avatar: 'peasant',
     inventory: { peasant: 1 }, lastHourlyClaim: 0, hourlyStreak: 0, kingWins: 0, castleUnlocked: 0,
-    badges: key === OWNER_KEY ? ['owner'] : [], lastSeen: Date.now()
+    badges: key === OWNER_KEY ? ['owner'] : [], muted: false, lastSeen: Date.now()
   };
   saveDB(); broadcastSystemChat(`🎺 ${username} has joined Medivalet!`);
   res.json({ token: createToken(key), user: sanitizeUser(db.users[key]) });
@@ -319,21 +350,23 @@ app.get('/api/me', requireAuth, (req, res) => res.json({ user: sanitizeUser(req.
 app.post('/api/heartbeat', requireAuth, (req, res) => res.json({ ok: true }));
 
 app.post('/api/badges/give', requireAuth, (req, res) => {
-  if (req.userKey !== OWNER_KEY) return res.status(403).json({ error: 'Only Owner Parota12 can give badges!' });
+  if (!isStaff(req.userKey, req.user)) return res.status(403).json({ error: 'Only Owner or Co-Owner can give badges!' });
   const targetKey = String(req.body.username || '').trim().toLowerCase(), badgeId = String(req.body.badgeId || ''), target = db.users[targetKey];
-  if (!target) return res.status(404).json({ error: 'Player not found. They must register first.' });
+  if (!target) return res.status(404).json({ error: 'Player not found.' });
   if (!BADGES[badgeId]) return res.status(400).json({ error: 'Invalid badge.' });
+  if (req.userKey !== OWNER_KEY && (badgeId === 'owner' || badgeId === 'co_owner')) return res.status(403).json({ error: 'Only Parota12 can grant Owner or Co-Owner!' });
   if (!Array.isArray(target.badges)) target.badges = [];
   if (!target.badges.includes(badgeId)) target.badges.push(badgeId);
-  saveDB(); broadcastSystemChat(`👑 Owner ${req.user.username} gave ${BADGES[badgeId].icon} ${BADGES[badgeId].name} badge to ${target.username}!`);
+  saveDB(); broadcastSystemChat(`👑 ${req.user.username} gave ${BADGES[badgeId].icon} ${BADGES[badgeId].name} badge to ${target.username}!`);
   res.json({ target: sanitizeUser(target) });
 });
 
 app.post('/api/badges/remove', requireAuth, (req, res) => {
-  if (req.userKey !== OWNER_KEY) return res.status(403).json({ error: 'Only Owner Parota12 can remove badges!' });
+  if (!isStaff(req.userKey, req.user)) return res.status(403).json({ error: 'Only Owner or Co-Owner can remove badges!' });
   const targetKey = String(req.body.username || '').trim().toLowerCase(), badgeId = String(req.body.badgeId || ''), target = db.users[targetKey];
   if (!target) return res.status(404).json({ error: 'Player not found.' });
   if (targetKey === OWNER_KEY && badgeId === 'owner') return res.status(400).json({ error: 'Cannot remove Owner badge from Parota12.' });
+  if (req.userKey !== OWNER_KEY && (badgeId === 'owner' || badgeId === 'co_owner' || targetKey === OWNER_KEY)) return res.status(403).json({ error: 'Co-Owners cannot remove Owner or Co-Owner badges!' });
   target.badges = (target.badges || []).filter(b => b !== badgeId);
   saveDB(); res.json({ target: sanitizeUser(target) });
 });
@@ -471,12 +504,15 @@ app.post('/api/castle/clear', requireAuth, (req, res) => {
   if (!run || run.userKey !== req.userKey || lvl !== run.expectedLevel) return res.status(400).json({ error: 'Invalid run.' });
   const reward = CASTLE_REWARDS[lvl] || 35;
   req.user.gold += reward; run.coinsInLevel = 0;
-  if (lvl + 1 > (req.user.castleUnlocked || 0) && lvl < 14) req.user.castleUnlocked = lvl + 1;
   if (lvl === 14) {
     req.user.kingWins = (req.user.kingWins || 0) + 1;
+    req.user.castleUnlocked = 0;
     castleRuns.delete(req.body.runId);
     broadcastSystemChat(`👑 ${req.user.username} conquered all 15 Castle Run levels and reached THE KING! (+${reward} Gold)`);
-  } else run.expectedLevel += 1;
+  } else {
+    if (lvl + 1 > (req.user.castleUnlocked || 0)) req.user.castleUnlocked = lvl + 1;
+    run.expectedLevel += 1;
+  }
   saveDB(); res.json({ reward, user: sanitizeUser(req.user) });
 });
 
