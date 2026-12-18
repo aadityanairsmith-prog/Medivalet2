@@ -182,6 +182,8 @@ function ensureUserFields(userKey, user) {
   if (!Array.isArray(user.friendRequests)) user.friendRequests = [];
   if (typeof user.bestDragon !== 'number') user.bestDragon = 0;
   if (typeof user.bestElephant !== 'number') user.bestElephant = 0;
+  if (typeof user.bestSnowflake !== 'number') user.bestSnowflake = 0;
+  if (typeof user.archeryWins !== 'number') user.archeryWins = 0;
 }
 
 function isStaff(userKey, user) { return userKey === OWNER_KEY || (user.badges || []).includes('co_owner'); }
@@ -193,7 +195,7 @@ function createInitialDB() {
     users: {},
     bazaar: [],
     trades: [],
-    chat: [{ id: 'sys-init', type: 'system', text: '🏰 Welcome to Medivalet! Try Castle Run, Dragon Escape, and Elephant Rumble!', ts: Date.now() }]
+    chat: [{ id: 'sys-init', type: 'system', text: '🏰 Welcome to Medivalet! Try Arcade: Dragon Escape, Elephant Rumble, Snowflake Catch & Live Archer PvP!', ts: Date.now() }]
   };
 }
 
@@ -237,11 +239,56 @@ async function flushDB() {
 function saveDB() { flushDB(); }
 
 const questSessions = new Map(), castleRuns = new Map(), arcadeRuns = new Map(), chatCooldowns = new Map(), chatClients = new Set();
+const pvpMatches = new Map();
+const PVP_ROCKS = [{ x: 215, y: 95, r: 24 }, { x: 215, y: 225, r: 24 }, { x: 425, y: 95, r: 24 }, { x: 425, y: 225, r: 24 }];
+
 function sendSSE(res, event, data) { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); }
 function broadcastChatEvent(event, data) { for (const c of chatClients) { try { sendSSE(c.res, event, data); } catch { chatClients.delete(c); } } }
 function pushChatMessage(msg) { db.chat.push(msg); if (db.chat.length > 50) db.chat = db.chat.slice(-50); saveDB(); broadcastChatEvent('message', msg); }
 function broadcastSystemChat(text) { pushChatMessage({ id: crypto.randomBytes(8).toString('hex'), type: 'system', text, ts: Date.now() }); }
 setInterval(() => { for (const c of chatClients) { try { c.res.write(':ping\n\n'); } catch { chatClients.delete(c); } } }, 20000);
+
+// Live 1v1 PvP Physics Tick (20Hz when matches are active)
+function pvpSnapshot(m) {
+  return { id: m.id, status: m.status, winner: m.winner, p1: m.p1, p2: m.p2, arrows: m.arrows, rocks: PVP_ROCKS };
+}
+function broadcastPvp(m) {
+  const snap = pvpSnapshot(m);
+  for (const res of m.clients) { try { sendSSE(res, 'state', snap); } catch { m.clients.delete(res); } }
+}
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, m] of pvpMatches.entries()) {
+    if (m.status === 'waiting' && now - m.createdAt > 180000) { pvpMatches.delete(id); continue; }
+    if (m.status !== 'active') continue;
+
+    for (let i = m.arrows.length - 1; i >= 0; i--) {
+      const a = m.arrows[i];
+      a.x += a.vx * 0.05; a.y += a.vy * 0.05;
+      if (a.x < 0 || a.x > 640 || a.y < 0 || a.y > 320 || PVP_ROCKS.some(rk => Math.hypot(a.x - rk.x, a.y - rk.y) < rk.r)) {
+        m.arrows.splice(i, 1); continue;
+      }
+      const target = a.owner === m.p1.key ? m.p2 : m.p1;
+      if (target && Math.hypot(a.x - target.x, a.y - target.y) < 21) {
+        m.arrows.splice(i, 1);
+        target.hearts -= 1;
+        if (target.hearts <= 0) {
+          const winner = a.owner === m.p1.key ? m.p1 : m.p2;
+          const loser = target;
+          m.status = 'finished'; m.winner = winner.name;
+          const wUser = db.users[winner.key], lUser = db.users[loser.key];
+          if (wUser) { addGold(wUser, 75); wUser.archeryWins = (wUser.archeryWins || 0) + 1; }
+          if (lUser) addGold(lUser, 10);
+          saveDB();
+          broadcastSystemChat(`🏹 ${winner.name} defeated ${loser.name} in Live 1v1 Archer PvP! (+75 Gold)`);
+          setTimeout(() => pvpMatches.delete(id), 10000);
+          break;
+        }
+      }
+    }
+    broadcastPvp(m);
+  }
+}, 50);
 
 function hashPassword(p) { const s = crypto.randomBytes(16).toString('hex'); return `${s}:${crypto.scryptSync(p, s, 64).toString('hex')}`; }
 function verifyPassword(p, stored) {
@@ -279,7 +326,7 @@ function sanitizeUser(u) {
     avatar: u.avatar, inventory: u.inventory,
     lastHourlyClaim: u.lastHourlyClaim, hourlyStreak: u.hourlyStreak,
     kingWins: u.kingWins || 0, castleUnlocked: u.castleUnlocked || 0,
-    bestDragon: u.bestDragon || 0, bestElephant: u.bestElephant || 0,
+    bestDragon: u.bestDragon || 0, bestElephant: u.bestElephant || 0, bestSnowflake: u.bestSnowflake || 0, archeryWins: u.archeryWins || 0,
     badges: u.badges || [], muted: !!u.muted,
     friends: (u.friends || []).map(fk => db.users[fk] ? { username: db.users[fk].username, avatar: db.users[fk].avatar, badges: db.users[fk].badges || [] } : null).filter(Boolean),
     friendRequests: (u.friendRequests || []).map(fk => db.users[fk] ? { username: db.users[fk].username, avatar: db.users[fk].avatar, badges: db.users[fk].badges || [] } : null).filter(Boolean),
@@ -332,7 +379,7 @@ app.post('/api/register', (req, res) => {
   db.users[key] = {
     username, passwordHash: hashPassword(password), gold: 120, lifetimeGold: 120, packsOpened: 0,
     createdAt: Date.now(), avatar: 'peasant', inventory: { peasant: 1 }, lastHourlyClaim: 0,
-    hourlyStreak: 0, kingWins: 0, castleUnlocked: 0, bestDragon: 0, bestElephant: 0,
+    hourlyStreak: 0, kingWins: 0, castleUnlocked: 0, bestDragon: 0, bestElephant: 0, bestSnowflake: 0, archeryWins: 0,
     badges: key === OWNER_KEY ? ['owner'] : [], muted: false, friends: [], friendRequests: [], lastSeen: Date.now()
   };
   saveDB(); broadcastSystemChat(`🎺 ${username} has joined Medivalet!`);
@@ -394,8 +441,8 @@ app.get('/api/profile/:username', (req, res) => {
       username: target.username, avatar: target.avatar, badges: target.badges || [],
       gold: target.gold, lifetimeGold: target.lifetimeGold || target.gold,
       packsOpened: target.packsOpened || 0, createdAt: target.createdAt || Date.now(),
-      kingWins: target.kingWins || 0, bestDragon: target.bestDragon || 0, bestElephant: target.bestElephant || 0,
-      inventory: target.inventory || {}, online: Date.now() - (target.lastSeen || 0) < 30000,
+      kingWins: target.kingWins || 0, inventory: target.inventory || {},
+      online: Date.now() - (target.lastSeen || 0) < 30000,
       friendCount: (target.friends || []).length, friendStatus
     }
   });
@@ -435,8 +482,7 @@ app.post('/api/friends/remove', requireAuth, (req, res) => {
 });
 
 app.get('/api/trades', requireAuth, (req, res) => {
-  const relevant = (db.trades || []).filter(t => t.fromKey === req.userKey || t.toKey === req.userKey).slice(-30).reverse();
-  res.json({ trades: relevant });
+  res.json({ trades: (db.trades || []).filter(t => t.fromKey === req.userKey || t.toKey === req.userKey).slice(-30).reverse() });
 });
 
 app.post('/api/trade/send', requireAuth, (req, res) => {
@@ -449,7 +495,7 @@ app.post('/api/trade/send', requireAuth, (req, res) => {
   for (const [id, q] of Object.entries(req.body.wantItems || {})) { const qty = parseInt(q, 10); if (MEDIVALS[id] && qty > 0) wantItems[id] = qty; }
   if (!Object.keys(offerItems).length && !offerGold) return res.status(400).json({ error: 'Offer at least 1 Medival or Gold!' });
   if (!Object.keys(wantItems).length && !wantGold) return res.status(400).json({ error: 'Request at least 1 Medival or Gold!' });
-  if (req.user.gold < offerGold) return res.status(400).json({ error: 'Not enough Gold for your offer.' });
+  if (req.user.gold < offerGold) return res.status(400).json({ error: 'Not enough Gold.' });
   for (const [id, qty] of Object.entries(offerItems)) if ((req.user.inventory[id] || 0) < qty) return res.status(400).json({ error: `Not enough ${MEDIVALS[id].name}.` });
   if (toUser.gold < wantGold) return res.status(400).json({ error: `${toUser.username} does not have enough Gold.` });
   for (const [id, qty] of Object.entries(wantItems)) if ((toUser.inventory[id] || 0) < qty) return res.status(400).json({ error: `${toUser.username} does not have enough ${MEDIVALS[id].name}.` });
@@ -462,18 +508,15 @@ app.post('/api/trade/respond', requireAuth, (req, res) => {
   const trade = (db.trades || []).find(t => t.id === req.body.tradeId);
   if (!trade || trade.status !== 'pending') return res.status(404).json({ error: 'Trade no longer active.' });
   const action = req.body.action;
-  if (action === 'cancel') { if (trade.fromKey !== req.userKey) return res.status(403).json({ error: 'Not your offer.' }); trade.status = 'cancelled'; saveDB(); return res.json({ user: sanitizeUser(req.user) }); }
-  if (trade.toKey !== req.userKey) return res.status(403).json({ error: 'Not your incoming trade.' });
+  if (action === 'cancel') { if (trade.fromKey !== req.userKey) return res.status(403).json({ error: 'Not yours.' }); trade.status = 'cancelled'; saveDB(); return res.json({ user: sanitizeUser(req.user) }); }
+  if (trade.toKey !== req.userKey) return res.status(403).json({ error: 'Not yours.' });
   if (action === 'decline') { trade.status = 'declined'; saveDB(); return res.json({ user: sanitizeUser(req.user) }); }
-
   const fromUser = db.users[trade.fromKey], toUser = req.user;
-  if (!fromUser) { trade.status = 'declined'; saveDB(); return res.status(400).json({ error: 'Sender no longer exists.' }); }
-  if (fromUser.gold < trade.offerGold || toUser.gold < trade.wantGold) return res.status(400).json({ error: 'Someone no longer has enough Gold.' });
-  for (const [id, q] of Object.entries(trade.offerItems)) if ((fromUser.inventory[id] || 0) < q) return res.status(400).json({ error: `${fromUser.username} no longer owns ${MEDIVALS[id].name}.` });
-  for (const [id, q] of Object.entries(trade.wantItems)) if ((toUser.inventory[id] || 0) < q) return res.status(400).json({ error: `You no longer own ${MEDIVALS[id].name}.` });
-
-  fromUser.gold -= trade.offerGold; toUser.gold += trade.offerGold;
-  toUser.gold -= trade.wantGold; fromUser.gold += trade.wantGold;
+  if (!fromUser) { trade.status = 'declined'; saveDB(); return res.status(400).json({ error: 'Sender missing.' }); }
+  if (fromUser.gold < trade.offerGold || toUser.gold < trade.wantGold) return res.status(400).json({ error: 'Not enough Gold.' });
+  for (const [id, q] of Object.entries(trade.offerItems)) if ((fromUser.inventory[id] || 0) < q) return res.status(400).json({ error: `${fromUser.username} missing ${MEDIVALS[id].name}.` });
+  for (const [id, q] of Object.entries(trade.wantItems)) if ((toUser.inventory[id] || 0) < q) return res.status(400).json({ error: `Missing ${MEDIVALS[id].name}.` });
+  fromUser.gold -= trade.offerGold; toUser.gold += trade.offerGold; toUser.gold -= trade.wantGold; fromUser.gold += trade.wantGold;
   for (const [id, q] of Object.entries(trade.offerItems)) { fromUser.inventory[id] -= q; if (fromUser.inventory[id] <= 0) delete fromUser.inventory[id]; toUser.inventory[id] = (toUser.inventory[id] || 0) + q; }
   for (const [id, q] of Object.entries(trade.wantItems)) { toUser.inventory[id] -= q; if (toUser.inventory[id] <= 0) delete toUser.inventory[id]; fromUser.inventory[id] = (fromUser.inventory[id] || 0) + q; }
   if (!fromUser.inventory[fromUser.avatar]) fromUser.avatar = Object.keys(fromUser.inventory)[0] || 'peasant';
@@ -521,8 +564,7 @@ app.post('/api/vault/sell', requireAuth, (req, res) => {
 });
 
 app.get('/api/bazaar', (req, res) => {
-  const listings = db.bazaar.map(l => ({ ...l, medival: MEDIVALS[l.medivalId], sellerBadges: db.users[l.seller.toLowerCase()]?.badges || [] })).sort((a, b) => b.createdAt - a.createdAt);
-  res.json({ listings });
+  res.json({ listings: db.bazaar.map(l => ({ ...l, medival: MEDIVALS[l.medivalId], sellerBadges: db.users[l.seller.toLowerCase()]?.badges || [] })).sort((a, b) => b.createdAt - a.createdAt) });
 });
 
 app.post('/api/bazaar/list', requireAuth, (req, res) => {
@@ -628,9 +670,10 @@ app.post('/api/castle/clear', requireAuth, (req, res) => {
   saveDB(); res.json({ reward, user: sanitizeUser(req.user) });
 });
 
-// Chase Games (Dragon Escape & Elephant Rumble)
+// Arcade Solo & Bot Games
 app.post('/api/arcade/start', requireAuth, (req, res) => {
-  const game = req.body.game === 'elephant' ? 'elephant' : 'dragon';
+  const valid = ['dragon', 'elephant', 'snowflake', 'archery'];
+  const game = valid.includes(req.body.game) ? req.body.game : 'dragon';
   const runId = crypto.randomBytes(10).toString('hex');
   arcadeRuns.set(runId, { userKey: req.userKey, game, startedAt: Date.now() });
   res.json({ runId });
@@ -644,19 +687,107 @@ app.post('/api/arcade/finish', requireAuth, (req, res) => {
   const elapsedSec = Math.max(1, (Date.now() - run.startedAt) / 1000);
   const safeDist = Math.min(Math.max(0, parseInt(req.body.distance, 10) || 0), Math.floor(elapsedSec * 100) + 80);
   const safeCoins = Math.min(Math.max(0, parseInt(req.body.coins, 10) || 0), Math.floor(elapsedSec * 3) + 5);
-  const goldEarned = Math.min(500, Math.floor(safeDist / 40) + safeCoins * 5);
+  let goldEarned = 0;
+
+  if (run.game === 'snowflake') {
+    const safeBounces = Math.min(safeDist, Math.floor(elapsedSec * 10) + 15);
+    goldEarned = Math.min(500, Math.floor(safeBounces * 1.5) + safeCoins * 5);
+    if (safeBounces > (req.user.bestSnowflake || 0)) req.user.bestSnowflake = safeBounces;
+  } else if (run.game === 'archery') {
+    const won = !!req.body.won && elapsedSec >= 2.5;
+    const hitsLanded = Math.min(5, Math.max(0, parseInt(req.body.hits, 10) || 0));
+    goldEarned = won ? 50 + safeCoins * 5 : hitsLanded * 4;
+    if (won) req.user.archeryWins = (req.user.archeryWins || 0) + 1;
+  } else {
+    goldEarned = Math.min(500, Math.floor(safeDist / 40) + safeCoins * 5);
+    if (run.game === 'dragon' && safeDist > (req.user.bestDragon || 0)) req.user.bestDragon = safeDist;
+    if (run.game === 'elephant' && safeDist > (req.user.bestElephant || 0)) req.user.bestElephant = safeDist;
+  }
 
   if (goldEarned > 0) addGold(req.user, goldEarned);
-  if (run.game === 'dragon' && safeDist > (req.user.bestDragon || 0)) req.user.bestDragon = safeDist;
-  if (run.game === 'elephant' && safeDist > (req.user.bestElephant || 0)) req.user.bestElephant = safeDist;
   saveDB();
 
-  if (safeDist >= 1000) {
-    broadcastSystemChat(run.game === 'dragon'
-      ? `🐉 ${req.user.username} sprinted ${safeDist}m in Dragon Escape! (+${goldEarned} Gold)`
-      : `🐘 ${req.user.username} survived ${safeDist}m in Elephant Rumble! (+${goldEarned} Gold)`);
-  }
+  if (run.game === 'archery' && req.body.won) broadcastSystemChat(`🏹 ${req.user.username} defeated the Arena Knight in Archer PvP! (+${goldEarned} Gold)`);
+  else if (run.game === 'snowflake' && safeDist >= 50) broadcastSystemChat(`❄️ ${req.user.username} bounced ${safeDist} snowflakes in Snowflake Catch! (+${goldEarned} Gold)`);
+  else if (safeDist >= 1000) broadcastSystemChat(run.game === 'dragon' ? `🐉 ${req.user.username} sprinted ${safeDist}m in Dragon Escape! (+${goldEarned} Gold)` : `🐘 ${req.user.username} survived ${safeDist}m in Elephant Rumble! (+${goldEarned} Gold)`);
   res.json({ goldEarned, distance: safeDist, user: sanitizeUser(req.user) });
+});
+
+// Live 1v1 Real-Player Archer PvP Routes
+app.get('/api/pvp/lobby', (req, res) => {
+  const waiting = [];
+  for (const m of pvpMatches.values()) {
+    if (m.status === 'waiting') waiting.push({ id: m.id, hostName: m.p1.name, hostEmoji: m.p1.emoji });
+  }
+  res.json({ matches: waiting });
+});
+
+app.post('/api/pvp/create', requireAuth, (req, res) => {
+  for (const [id, m] of pvpMatches.entries()) { if (m.p1.key === req.userKey && m.status === 'waiting') pvpMatches.delete(id); }
+  const id = 'P_' + crypto.randomBytes(5).toString('hex');
+  const match = {
+    id, status: 'waiting', winner: null, createdAt: Date.now(), clients: new Set(), arrows: [],
+    p1: { key: req.userKey, name: req.user.username, emoji: MEDIVALS[req.user.avatar]?.emoji || '👨‍🌾', x: 75, y: 160, hearts: 5, lastShot: 0 },
+    p2: null
+  };
+  pvpMatches.set(id, match);
+  res.json({ matchId: id });
+});
+
+app.post('/api/pvp/join', requireAuth, (req, res) => {
+  const m = pvpMatches.get(req.body.matchId);
+  if (!m || m.status !== 'waiting') return res.status(404).json({ error: 'Match not available.' });
+  if (m.p1.key === req.userKey) return res.status(400).json({ error: 'Cannot join your own match!' });
+  m.p2 = { key: req.userKey, name: req.user.username, emoji: MEDIVALS[req.user.avatar]?.emoji || '👨‍🌾', x: 565, y: 160, hearts: 5, lastShot: 0 };
+  m.status = 'active';
+  broadcastPvp(m);
+  res.json({ matchId: m.id });
+});
+
+app.get('/api/pvp/stream', (req, res) => {
+  const m = pvpMatches.get(req.query.matchId);
+  if (!m) return res.status(404).end();
+  res.setHeader('Content-Type', 'text/event-stream'); res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive'); res.setHeader('X-Accel-Buffering', 'no'); res.flushHeaders?.();
+  m.clients.add(res);
+  sendSSE(res, 'state', pvpSnapshot(m));
+  req.on('close', () => m.clients.delete(res));
+});
+
+app.post('/api/pvp/move', requireAuth, (req, res) => {
+  const m = pvpMatches.get(req.body.matchId);
+  if (!m || m.status !== 'active') return res.json({ ok: false });
+  const p = m.p1.key === req.userKey ? m.p1 : (m.p2 && m.p2.key === req.userKey ? m.p2 : null);
+  if (!p) return res.status(403).end();
+  let nx = Math.max(20, Math.min(620, Number(req.body.x) || p.x));
+  let ny = Math.max(20, Math.min(300, Number(req.body.y) || p.y));
+  if (!PVP_ROCKS.some(rk => Math.hypot(nx - rk.x, ny - rk.y) < rk.r + 14)) { p.x = nx; p.y = ny; }
+  res.json({ ok: true });
+});
+
+app.post('/api/pvp/shoot', requireAuth, (req, res) => {
+  const m = pvpMatches.get(req.body.matchId);
+  if (!m || m.status !== 'active') return res.json({ ok: false });
+  const p = m.p1.key === req.userKey ? m.p1 : (m.p2 && m.p2.key === req.userKey ? m.p2 : null);
+  const now = Date.now();
+  if (!p || now - p.lastShot < 350) return res.json({ ok: false });
+  const dx = Number(req.body.dx) || 0, dy = Number(req.body.dy) || 0, len = Math.hypot(dx, dy) || 1;
+  p.lastShot = now;
+  m.arrows.push({ x: p.x + (dx/len)*20, y: p.y + (dy/len)*20, vx: (dx/len)*430, vy: (dy/len)*430, owner: req.userKey });
+  res.json({ ok: true });
+});
+
+app.post('/api/pvp/leave', requireAuth, (req, res) => {
+  const m = pvpMatches.get(req.body.matchId);
+  if (!m) return res.json({ ok: true });
+  if (m.status === 'waiting' && m.p1.key === req.userKey) { pvpMatches.delete(m.id); }
+  else if (m.status === 'active') {
+    const winner = m.p1.key === req.userKey ? m.p2 : m.p1;
+    m.status = 'finished'; m.winner = winner?.name || null;
+    if (winner && db.users[winner.key]) { addGold(db.users[winner.key], 35); saveDB(); }
+    broadcastPvp(m); setTimeout(() => pvpMatches.delete(m.id), 5000);
+  }
+  res.json({ ok: true });
 });
 
 app.get('/api/leaderboard', (req, res) => {
