@@ -180,6 +180,8 @@ function ensureUserFields(userKey, user) {
   if (typeof user.createdAt !== 'number') user.createdAt = Date.now();
   if (!Array.isArray(user.friends)) user.friends = [];
   if (!Array.isArray(user.friendRequests)) user.friendRequests = [];
+  if (typeof user.bestDragon !== 'number') user.bestDragon = 0;
+  if (typeof user.bestElephant !== 'number') user.bestElephant = 0;
 }
 
 function isStaff(userKey, user) { return userKey === OWNER_KEY || (user.badges || []).includes('co_owner'); }
@@ -191,7 +193,7 @@ function createInitialDB() {
     users: {},
     bazaar: [],
     trades: [],
-    chat: [{ id: 'sys-init', type: 'system', text: '🏰 Welcome to Medivalet! Pass all 15 Castle Run levels to reach the King!', ts: Date.now() }]
+    chat: [{ id: 'sys-init', type: 'system', text: '🏰 Welcome to Medivalet! Try Castle Run, Dragon Escape, and Elephant Rumble!', ts: Date.now() }]
   };
 }
 
@@ -234,7 +236,7 @@ async function flushDB() {
 }
 function saveDB() { flushDB(); }
 
-const questSessions = new Map(), castleRuns = new Map(), chatCooldowns = new Map(), chatClients = new Set();
+const questSessions = new Map(), castleRuns = new Map(), arcadeRuns = new Map(), chatCooldowns = new Map(), chatClients = new Set();
 function sendSSE(res, event, data) { res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`); }
 function broadcastChatEvent(event, data) { for (const c of chatClients) { try { sendSSE(c.res, event, data); } catch { chatClients.delete(c); } } }
 function pushChatMessage(msg) { db.chat.push(msg); if (db.chat.length > 50) db.chat = db.chat.slice(-50); saveDB(); broadcastChatEvent('message', msg); }
@@ -277,6 +279,7 @@ function sanitizeUser(u) {
     avatar: u.avatar, inventory: u.inventory,
     lastHourlyClaim: u.lastHourlyClaim, hourlyStreak: u.hourlyStreak,
     kingWins: u.kingWins || 0, castleUnlocked: u.castleUnlocked || 0,
+    bestDragon: u.bestDragon || 0, bestElephant: u.bestElephant || 0,
     badges: u.badges || [], muted: !!u.muted,
     friends: (u.friends || []).map(fk => db.users[fk] ? { username: db.users[fk].username, avatar: db.users[fk].avatar, badges: db.users[fk].badges || [] } : null).filter(Boolean),
     friendRequests: (u.friendRequests || []).map(fk => db.users[fk] ? { username: db.users[fk].username, avatar: db.users[fk].avatar, badges: db.users[fk].badges || [] } : null).filter(Boolean),
@@ -329,8 +332,8 @@ app.post('/api/register', (req, res) => {
   db.users[key] = {
     username, passwordHash: hashPassword(password), gold: 120, lifetimeGold: 120, packsOpened: 0,
     createdAt: Date.now(), avatar: 'peasant', inventory: { peasant: 1 }, lastHourlyClaim: 0,
-    hourlyStreak: 0, kingWins: 0, castleUnlocked: 0, badges: key === OWNER_KEY ? ['owner'] : [],
-    muted: false, friends: [], friendRequests: [], lastSeen: Date.now()
+    hourlyStreak: 0, kingWins: 0, castleUnlocked: 0, bestDragon: 0, bestElephant: 0,
+    badges: key === OWNER_KEY ? ['owner'] : [], muted: false, friends: [], friendRequests: [], lastSeen: Date.now()
   };
   saveDB(); broadcastSystemChat(`🎺 ${username} has joined Medivalet!`);
   res.json({ token: createToken(key), user: sanitizeUser(db.users[key]) });
@@ -367,12 +370,9 @@ app.post('/api/badges/remove', requireAuth, (req, res) => {
   saveDB(); res.json({ target: sanitizeUser(target) });
 });
 
-// Profiles, Friends & Direct Trades
 app.get('/api/players/search', (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase();
-  const list = Object.values(db.users)
-    .filter(u => !q || u.username.toLowerCase().includes(q))
-    .slice(0, 12)
+  const list = Object.values(db.users).filter(u => !q || u.username.toLowerCase().includes(q)).slice(0, 12)
     .map(u => ({ username: u.username, avatar: u.avatar, badges: u.badges || [], online: Date.now() - (u.lastSeen || 0) < 30000 }));
   res.json({ players: list });
 });
@@ -394,8 +394,8 @@ app.get('/api/profile/:username', (req, res) => {
       username: target.username, avatar: target.avatar, badges: target.badges || [],
       gold: target.gold, lifetimeGold: target.lifetimeGold || target.gold,
       packsOpened: target.packsOpened || 0, createdAt: target.createdAt || Date.now(),
-      kingWins: target.kingWins || 0, inventory: target.inventory || {},
-      online: Date.now() - (target.lastSeen || 0) < 30000,
+      kingWins: target.kingWins || 0, bestDragon: target.bestDragon || 0, bestElephant: target.bestElephant || 0,
+      inventory: target.inventory || {}, online: Date.now() - (target.lastSeen || 0) < 30000,
       friendCount: (target.friends || []).length, friendStatus
     }
   });
@@ -443,30 +443,18 @@ app.post('/api/trade/send', requireAuth, (req, res) => {
   const toKey = String(req.body.toUsername || '').trim().toLowerCase(), toUser = db.users[toKey];
   if (!toUser) return res.status(404).json({ error: 'Player not found.' });
   if (toKey === req.userKey) return res.status(400).json({ error: 'Cannot trade with yourself.' });
-
-  const offerGold = Math.max(0, parseInt(req.body.offerGold, 10) || 0);
-  const wantGold = Math.max(0, parseInt(req.body.wantGold, 10) || 0);
+  const offerGold = Math.max(0, parseInt(req.body.offerGold, 10) || 0), wantGold = Math.max(0, parseInt(req.body.wantGold, 10) || 0);
   const offerItems = {}, wantItems = {};
-  for (const [id, q] of Object.entries(req.body.offerItems || {})) {
-    const qty = parseInt(q, 10);
-    if (MEDIVALS[id] && qty > 0) offerItems[id] = qty;
-  }
-  for (const [id, q] of Object.entries(req.body.wantItems || {})) {
-    const qty = parseInt(q, 10);
-    if (MEDIVALS[id] && qty > 0) wantItems[id] = qty;
-  }
-
-  if (Object.keys(offerItems).length === 0 && offerGold === 0) return res.status(400).json({ error: 'Offer at least 1 Medival or Gold!' });
-  if (Object.keys(wantItems).length === 0 && wantGold === 0) return res.status(400).json({ error: 'Request at least 1 Medival or Gold!' });
+  for (const [id, q] of Object.entries(req.body.offerItems || {})) { const qty = parseInt(q, 10); if (MEDIVALS[id] && qty > 0) offerItems[id] = qty; }
+  for (const [id, q] of Object.entries(req.body.wantItems || {})) { const qty = parseInt(q, 10); if (MEDIVALS[id] && qty > 0) wantItems[id] = qty; }
+  if (!Object.keys(offerItems).length && !offerGold) return res.status(400).json({ error: 'Offer at least 1 Medival or Gold!' });
+  if (!Object.keys(wantItems).length && !wantGold) return res.status(400).json({ error: 'Request at least 1 Medival or Gold!' });
   if (req.user.gold < offerGold) return res.status(400).json({ error: 'Not enough Gold for your offer.' });
   for (const [id, qty] of Object.entries(offerItems)) if ((req.user.inventory[id] || 0) < qty) return res.status(400).json({ error: `Not enough ${MEDIVALS[id].name}.` });
   if (toUser.gold < wantGold) return res.status(400).json({ error: `${toUser.username} does not have enough Gold.` });
   for (const [id, qty] of Object.entries(wantItems)) if ((toUser.inventory[id] || 0) < qty) return res.status(400).json({ error: `${toUser.username} does not have enough ${MEDIVALS[id].name}.` });
-
   const trade = { id: 'T_' + crypto.randomBytes(6).toString('hex'), fromKey: req.userKey, fromName: req.user.username, toKey, toName: toUser.username, offerItems, offerGold, wantItems, wantGold, status: 'pending', createdAt: Date.now() };
-  db.trades.push(trade);
-  if (db.trades.length > 200) db.trades = db.trades.slice(-200);
-  saveDB();
+  db.trades.push(trade); if (db.trades.length > 200) db.trades = db.trades.slice(-200); saveDB();
   res.json({ trade });
 });
 
@@ -474,30 +462,20 @@ app.post('/api/trade/respond', requireAuth, (req, res) => {
   const trade = (db.trades || []).find(t => t.id === req.body.tradeId);
   if (!trade || trade.status !== 'pending') return res.status(404).json({ error: 'Trade no longer active.' });
   const action = req.body.action;
-
-  if (action === 'cancel') {
-    if (trade.fromKey !== req.userKey) return res.status(403).json({ error: 'Not your offer.' });
-    trade.status = 'cancelled'; saveDB(); return res.json({ user: sanitizeUser(req.user) });
-  }
+  if (action === 'cancel') { if (trade.fromKey !== req.userKey) return res.status(403).json({ error: 'Not your offer.' }); trade.status = 'cancelled'; saveDB(); return res.json({ user: sanitizeUser(req.user) }); }
   if (trade.toKey !== req.userKey) return res.status(403).json({ error: 'Not your incoming trade.' });
   if (action === 'decline') { trade.status = 'declined'; saveDB(); return res.json({ user: sanitizeUser(req.user) }); }
 
   const fromUser = db.users[trade.fromKey], toUser = req.user;
   if (!fromUser) { trade.status = 'declined'; saveDB(); return res.status(400).json({ error: 'Sender no longer exists.' }); }
-  if (fromUser.gold < trade.offerGold || toUser.gold < trade.wantGold) return res.status(400).json({ error: 'Someone no longer has enough Gold for this trade.' });
+  if (fromUser.gold < trade.offerGold || toUser.gold < trade.wantGold) return res.status(400).json({ error: 'Someone no longer has enough Gold.' });
   for (const [id, q] of Object.entries(trade.offerItems)) if ((fromUser.inventory[id] || 0) < q) return res.status(400).json({ error: `${fromUser.username} no longer owns ${MEDIVALS[id].name}.` });
   for (const [id, q] of Object.entries(trade.wantItems)) if ((toUser.inventory[id] || 0) < q) return res.status(400).json({ error: `You no longer own ${MEDIVALS[id].name}.` });
 
   fromUser.gold -= trade.offerGold; toUser.gold += trade.offerGold;
   toUser.gold -= trade.wantGold; fromUser.gold += trade.wantGold;
-  for (const [id, q] of Object.entries(trade.offerItems)) {
-    fromUser.inventory[id] -= q; if (fromUser.inventory[id] <= 0) delete fromUser.inventory[id];
-    toUser.inventory[id] = (toUser.inventory[id] || 0) + q;
-  }
-  for (const [id, q] of Object.entries(trade.wantItems)) {
-    toUser.inventory[id] -= q; if (toUser.inventory[id] <= 0) delete toUser.inventory[id];
-    fromUser.inventory[id] = (fromUser.inventory[id] || 0) + q;
-  }
+  for (const [id, q] of Object.entries(trade.offerItems)) { fromUser.inventory[id] -= q; if (fromUser.inventory[id] <= 0) delete fromUser.inventory[id]; toUser.inventory[id] = (toUser.inventory[id] || 0) + q; }
+  for (const [id, q] of Object.entries(trade.wantItems)) { toUser.inventory[id] -= q; if (toUser.inventory[id] <= 0) delete toUser.inventory[id]; fromUser.inventory[id] = (fromUser.inventory[id] || 0) + q; }
   if (!fromUser.inventory[fromUser.avatar]) fromUser.avatar = Object.keys(fromUser.inventory)[0] || 'peasant';
   if (!toUser.inventory[toUser.avatar]) toUser.avatar = Object.keys(toUser.inventory)[0] || 'peasant';
   trade.status = 'accepted'; saveDB();
@@ -648,6 +626,37 @@ app.post('/api/castle/clear', requireAuth, (req, res) => {
     run.expectedLevel += 1;
   }
   saveDB(); res.json({ reward, user: sanitizeUser(req.user) });
+});
+
+// Chase Games (Dragon Escape & Elephant Rumble)
+app.post('/api/arcade/start', requireAuth, (req, res) => {
+  const game = req.body.game === 'elephant' ? 'elephant' : 'dragon';
+  const runId = crypto.randomBytes(10).toString('hex');
+  arcadeRuns.set(runId, { userKey: req.userKey, game, startedAt: Date.now() });
+  res.json({ runId });
+});
+
+app.post('/api/arcade/finish', requireAuth, (req, res) => {
+  const run = arcadeRuns.get(req.body.runId);
+  if (!run || run.userKey !== req.userKey) return res.status(400).json({ error: 'Invalid run.' });
+  arcadeRuns.delete(req.body.runId);
+
+  const elapsedSec = Math.max(1, (Date.now() - run.startedAt) / 1000);
+  const safeDist = Math.min(Math.max(0, parseInt(req.body.distance, 10) || 0), Math.floor(elapsedSec * 100) + 80);
+  const safeCoins = Math.min(Math.max(0, parseInt(req.body.coins, 10) || 0), Math.floor(elapsedSec * 3) + 5);
+  const goldEarned = Math.min(500, Math.floor(safeDist / 40) + safeCoins * 5);
+
+  if (goldEarned > 0) addGold(req.user, goldEarned);
+  if (run.game === 'dragon' && safeDist > (req.user.bestDragon || 0)) req.user.bestDragon = safeDist;
+  if (run.game === 'elephant' && safeDist > (req.user.bestElephant || 0)) req.user.bestElephant = safeDist;
+  saveDB();
+
+  if (safeDist >= 1000) {
+    broadcastSystemChat(run.game === 'dragon'
+      ? `🐉 ${req.user.username} sprinted ${safeDist}m in Dragon Escape! (+${goldEarned} Gold)`
+      : `🐘 ${req.user.username} survived ${safeDist}m in Elephant Rumble! (+${goldEarned} Gold)`);
+  }
+  res.json({ goldEarned, distance: safeDist, user: sanitizeUser(req.user) });
 });
 
 app.get('/api/leaderboard', (req, res) => {
