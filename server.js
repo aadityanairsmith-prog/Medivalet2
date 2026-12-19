@@ -19,107 +19,107 @@ const RARITIES = {
 };
 
 const BADGES = {
-  owner:     { id: 'owner', name: 'Owner', icon: '👑', color: '#f5b935', text: '#2b1d04' },
-  co_owner:  { id: 'co_owner', name: 'Co-Owner', icon: '⚜️', color: '#e91e63', text: '#fff' },
-  mousrees:  { id: 'mousrees', name: 'Mousrees', icon: '🏅', color: '#fb8c00', text: '#fff' },
-  mod:       { id: 'mod', name: 'Guardian', icon: '🛡️', color: '#d32f2f', text: '#fff' },
-  vip:       { id: 'vip', name: 'Royal VIP', icon: '💎', color: '#00acc1', text: '#fff' },
-  champion:  { id: 'champion', name: 'King Slayer', icon: '🏆', color: '#ef6c00', text: '#fff' },
+  owner: { id: 'owner', name: 'Owner', icon: '👑', color: '#f5b935', text: '#2b1d04' },
+  co_owner: { id: 'co_owner', name: 'Co-Owner', icon: '⚜️', color: '#e91e63', text: '#fff' },
+  mousrees: { id: 'mousrees', name: 'Mousrees', icon: '🏅', color: '#fb8c00', text: '#fff' },
+  mod: { id: 'mod', name: 'Guardian', icon: '🛡️', color: '#d32f2f', text: '#fff' },
+  vip: { id: 'vip', name: 'Royal VIP', icon: '💎', color: '#00acc1', text: '#fff' },
+  champion: { id: 'champion', name: 'King Slayer', icon: '🏆', color: '#ef6c00', text: '#fff' },
   collector: { id: 'collector', name: 'Collector', icon: '🎴', color: '#2e7d32', text: '#fff' },
-  founder:   { id: 'founder', name: 'Founder', icon: '⭐', color: '#8e24aa', text: '#fff' },
-  tycoon:    { id: 'tycoon', name: 'Tycoon', icon: '🪙', color: '#fbc02d', text: '#2b1d04' },
-  tester:    { id: 'tester', name: 'Tester', icon: '🧪', color: '#1e88e5', text: '#fff' }
+  founder: { id: 'founder', name: 'Founder', icon: '⭐', color: '#8e24aa', text: '#fff' },
+  tycoon: { id: 'tycoon', name: 'Tycoon', icon: '🪙', color: '#fbc02d', text: '#2b1d04' },
+  tester: { id: 'tester', name: 'Tester', icon: '🧪', color: '#1e88e5', text: '#fff' }
 };
 
 const OWNER_KEY = 'parota12';
 
 const MEDIVALS = {
-  peasant: { id: 'peasant', name: 'Village Farmer', emoji: '👨‍🌾', rarity: 'Common', sellValue: 5, lore: 'Works the royal fields from dawn till dusk.' },
-  baker: { id: 'baker', name: 'Royal Baker', emoji: '🥖', rarity: 'Common', sellValue: 5, lore: 'Bakes loaves tough enough to double as shields.' },
-  blacksmith: { id: 'blacksmith', name: 'Iron Blacksmith', emoji: '⚒️', rarity: 'Uncommon', sellValue: 12, lore: 'Forges blades for the castle garrison.' },
-  bard: { id: 'bard', name: 'Wandering Bard', emoji: '🪕', rarity: 'Rare', sellValue: 25, lore: 'Knows every ballad across seven kingdoms.' },
-  knight: { id: 'knight', name: 'Silver Knight', emoji: '🛡️', rarity: 'Epic', sellValue: 60, lore: 'Sworn defender of the Stone Citadel.' },
-  king: { id: 'king', name: 'King Arthur', emoji: '👑', rarity: 'Legendary', sellValue: 200, lore: 'Wielder of the legendary sword of Camelot.' },
-  golden_crown: { id: 'golden_crown', name: 'Gilded Crown', emoji: '✨', rarity: 'Chroma', sellValue: 800, lore: 'Shimmers with the light of a thousand suns.' },
+  peasant: { id: 'peasant', name: 'Village Farmer', emoji: '👨‍🌾', rarity: 'Common', sellValue: 5, lore: 'Works the royal fields.' },
+  baker: { id: 'baker', name: 'Royal Baker', emoji: '🥖', rarity: 'Common', sellValue: 5, lore: 'Bakes castle loaves.' },
+  blacksmith: { id: 'blacksmith', name: 'Iron Blacksmith', emoji: '⚒️', rarity: 'Uncommon', sellValue: 12, lore: 'Forges blades for guards.' },
+  bard: { id: 'bard', name: 'Wandering Bard', emoji: '🪕', rarity: 'Rare', sellValue: 25, lore: 'Knows every ballad.' },
+  knight: { id: 'knight', name: 'Silver Knight', emoji: '🛡️', rarity: 'Epic', sellValue: 60, lore: 'Defender of the Citadel.' },
+  king: { id: 'king', name: 'King Arthur', emoji: '👑', rarity: 'Legendary', sellValue: 200, lore: 'Wielder of Camelot.' },
+  golden_crown: { id: 'golden_crown', name: 'Gilded Crown', emoji: '✨', rarity: 'Chroma', sellValue: 800, lore: 'Shimmers like the sun.' },
 
-  chariot_scout: { id: 'chariot_scout', name: 'Chariot Scout', emoji: '🐎', rarity: 'Common', sellValue: 6, lore: 'Races across the Indus valley at sunrise.' },
-  spice_merchant: { id: 'spice_merchant', name: 'Spice Merchant', emoji: '🌶️', rarity: 'Common', sellValue: 6, lore: 'Trades cardamom, saffron, and fine silk.' },
-  yoga_sage: { id: 'yoga_sage', name: 'Forest Sage', emoji: '🧘', rarity: 'Uncommon', sellValue: 14, lore: 'Meditates beside ancient sacred banyan trees.' },
-  war_elephant: { id: 'war_elephant', name: 'War Elephant', emoji: '🐘', rarity: 'Rare', sellValue: 35, lore: 'Armored giant of ancient royal armies.' },
-  chakra_warrior: { id: 'chakra_warrior', name: 'Chakra Warrior', emoji: '🌀', rarity: 'Epic', sellValue: 85, lore: 'Wields spinning steel rings with deadly precision.' },
-  chandragupta: { id: 'chandragupta', name: 'Emperor Chandragupta', emoji: '👑', rarity: 'Legendary', sellValue: 280, lore: 'Unifier of the mighty Mauryan Empire.' },
-  lotus_crown: { id: 'lotus_crown', name: 'Sacred Lotus', emoji: '🪷', rarity: 'Chroma', sellValue: 1100, lore: 'Radiates golden wisdom across the Ganges.' },
+  chariot_scout: { id: 'chariot_scout', name: 'Chariot Scout', emoji: '🐎', rarity: 'Common', sellValue: 6, lore: 'Races across the Indus valley.' },
+  spice_merchant: { id: 'spice_merchant', name: 'Spice Merchant', emoji: '🌶️', rarity: 'Common', sellValue: 6, lore: 'Trades saffron and silk.' },
+  yoga_sage: { id: 'yoga_sage', name: 'Forest Sage', emoji: '🧘', rarity: 'Uncommon', sellValue: 14, lore: 'Meditates beside banyan trees.' },
+  war_elephant: { id: 'war_elephant', name: 'War Elephant', emoji: '🐘', rarity: 'Rare', sellValue: 35, lore: 'Armored royal giant.' },
+  chakra_warrior: { id: 'chakra_warrior', name: 'Chakra Warrior', emoji: '🌀', rarity: 'Epic', sellValue: 85, lore: 'Wields spinning steel rings.' },
+  chandragupta: { id: 'chandragupta', name: 'Emperor Chandragupta', emoji: '👑', rarity: 'Legendary', sellValue: 280, lore: 'Unifier of the Mauryan Empire.' },
+  lotus_crown: { id: 'lotus_crown', name: 'Sacred Lotus', emoji: '🪷', rarity: 'Chroma', sellValue: 1100, lore: 'Radiates golden wisdom.' },
 
-  hammer: { id: 'hammer', name: 'Hammer', emoji: '🔨', rarity: 'Uncommon', sellValue: 18, lore: 'Crushes heavy shields and castle doors.' },
-  spear: { id: 'spear', name: 'Spear', emoji: '🔱', rarity: 'Uncommon', sellValue: 18, lore: 'Long iron-tipped shaft used to hold castle walls.' },
-  bow_arrow: { id: 'bow_arrow', name: 'Bow & Arrow', emoji: '🏹', rarity: 'Uncommon', sellValue: 18, lore: 'Strikes invaders from atop the highest watchtower.' },
-  knife: { id: 'knife', name: 'Knife', emoji: '🔪', rarity: 'Rare', sellValue: 45, lore: 'Swift hidden blade carried by royal scouts.' },
-  sword: { id: 'sword', name: 'Sword', emoji: '⚔️', rarity: 'Epic', sellValue: 130, lore: 'Balanced steel forged for frontline knights.' },
-  catana: { id: 'catana', name: 'Catana', emoji: '🗡️', rarity: 'Legendary', sellValue: 450, lore: 'Razor-sharp curved blade of master duelists.' },
-  cannon: { id: 'cannon', name: 'Cannon', emoji: '💣', rarity: 'Chroma', sellValue: 1600, lore: 'Thundering siege artillery that shakes fortress walls!' },
+  hammer: { id: 'hammer', name: 'Hammer', emoji: '🔨', rarity: 'Uncommon', sellValue: 18, lore: 'Crushes heavy shields.' },
+  spear: { id: 'spear', name: 'Spear', emoji: '🔱', rarity: 'Uncommon', sellValue: 18, lore: 'Holds the castle walls.' },
+  bow_arrow: { id: 'bow_arrow', name: 'Bow & Arrow', emoji: '🏹', rarity: 'Uncommon', sellValue: 18, lore: 'Strikes from watchtowers.' },
+  knife: { id: 'knife', name: 'Knife', emoji: '🔪', rarity: 'Rare', sellValue: 45, lore: 'Swift hidden blade.' },
+  sword: { id: 'sword', name: 'Sword', emoji: '⚔️', rarity: 'Epic', sellValue: 130, lore: 'Balanced steel blade.' },
+  catana: { id: 'catana', name: 'Catana', emoji: '🗡️', rarity: 'Legendary', sellValue: 450, lore: 'Curved blade of master duelists.' },
+  cannon: { id: 'cannon', name: 'Cannon', emoji: '💣', rarity: 'Chroma', sellValue: 1600, lore: 'Shakes fortress walls!' },
 
-  ginger_knight: { id: 'ginger_knight', name: 'Gingerbread Knight', emoji: '🍪', rarity: 'Common', sellValue: 12, lore: 'Forged in the royal bakery for winter.' },
-  carol_bard: { id: 'carol_bard', name: 'Winter Caroler', emoji: '🔔', rarity: 'Common', sellValue: 12, lore: 'Sings medieval hymns through snowy streets.' },
-  elf_smith: { id: 'elf_smith', name: 'Toymaker Elf', emoji: '🧝', rarity: 'Uncommon', sellValue: 24, lore: 'Crafts wooden swords and sleigh bells.' },
-  reindeer_steed: { id: 'reindeer_steed', name: 'Royal Reindeer', emoji: '🦌', rarity: 'Rare', sellValue: 55, lore: 'Pulls the King’s golden winter carriage.' },
-  nutcracker: { id: 'nutcracker', name: 'Iron Nutcracker', emoji: '💂', rarity: 'Epic', sellValue: 140, lore: 'Stands watch beside the Great Hall tree.' },
-  yule_king: { id: 'yule_king', name: 'Father Winter', emoji: '🎅', rarity: 'Legendary', sellValue: 450, lore: 'Brings chests of gold to every kingdom.' },
-  frost_crown: { id: 'frost_crown', name: 'Starlight Wreath', emoji: '❄️', rarity: 'Chroma', sellValue: 1750, lore: 'Frozen starlight from the longest winter night.' },
+  ginger_knight: { id: 'ginger_knight', name: 'Gingerbread Knight', emoji: '🍪', rarity: 'Common', sellValue: 12, lore: 'Baked for winter.' },
+  carol_bard: { id: 'carol_bard', name: 'Winter Caroler', emoji: '🔔', rarity: 'Common', sellValue: 12, lore: 'Sings medieval hymns.' },
+  elf_smith: { id: 'elf_smith', name: 'Toymaker Elf', emoji: '🧝', rarity: 'Uncommon', sellValue: 24, lore: 'Crafts wooden swords.' },
+  reindeer_steed: { id: 'reindeer_steed', name: 'Royal Reindeer', emoji: '🦌', rarity: 'Rare', sellValue: 55, lore: 'Pulls the winter carriage.' },
+  nutcracker: { id: 'nutcracker', name: 'Iron Nutcracker', emoji: '💂', rarity: 'Epic', sellValue: 140, lore: 'Guards the Great Hall tree.' },
+  yule_king: { id: 'yule_king', name: 'Father Winter', emoji: '🎅', rarity: 'Legendary', sellValue: 450, lore: 'Brings chests of gold.' },
+  frost_crown: { id: 'frost_crown', name: 'Starlight Wreath', emoji: '❄️', rarity: 'Chroma', sellValue: 1750, lore: 'Frozen starlight.' },
 
-  nord_rower: { id: 'nord_rower', name: 'Longship Rower', emoji: '🚣', rarity: 'Common', sellValue: 14, lore: 'Crosses icy northern seas without fear.' },
-  shieldmaiden: { id: 'shieldmaiden', name: 'Shieldmaiden', emoji: '🛡️', rarity: 'Uncommon', sellValue: 28, lore: 'Holds the northern shield wall unbroken.' },
-  berserker: { id: 'berserker', name: 'Axe Berserker', emoji: '🪓', rarity: 'Rare', sellValue: 65, lore: 'Charges into battle howling at the storm.' },
-  frost_giant: { id: 'frost_giant', name: 'Frost Jotun', emoji: '🧊', rarity: 'Epic', sellValue: 160, lore: 'Towers above the frozen mountain peaks.' },
-  valkyrie: { id: 'valkyrie', name: 'Sky Valkyrie', emoji: '🪽', rarity: 'Legendary', sellValue: 480, lore: 'Rides through aurora skies on winged steeds.' },
-  odin: { id: 'odin', name: 'Allfather Odin', emoji: '🦅', rarity: 'Legendary', sellValue: 620, lore: 'Watches all nine realms with twin ravens.' },
-  mjolnir_chroma: { id: 'mjolnir_chroma', name: 'Storm Hammer', emoji: '⚡', rarity: 'Chroma', sellValue: 1900, lore: 'Crackles with thunder across the northern sky.' },
+  nord_rower: { id: 'nord_rower', name: 'Longship Rower', emoji: '🚣', rarity: 'Common', sellValue: 14, lore: 'Crosses icy northern seas.' },
+  shieldmaiden: { id: 'shieldmaiden', name: 'Shieldmaiden', emoji: '🛡️', rarity: 'Uncommon', sellValue: 28, lore: 'Holds the shield wall.' },
+  berserker: { id: 'berserker', name: 'Axe Berserker', emoji: '🪓', rarity: 'Rare', sellValue: 65, lore: 'Charges into battle.' },
+  frost_giant: { id: 'frost_giant', name: 'Frost Jotun', emoji: '🧊', rarity: 'Epic', sellValue: 160, lore: 'Towers above frozen peaks.' },
+  valkyrie: { id: 'valkyrie', name: 'Sky Valkyrie', emoji: '🪽', rarity: 'Legendary', sellValue: 480, lore: 'Rides through aurora skies.' },
+  odin: { id: 'odin', name: 'Allfather Odin', emoji: '🦅', rarity: 'Legendary', sellValue: 620, lore: 'Watches all nine realms.' },
+  mjolnir_chroma: { id: 'mjolnir_chroma', name: 'Storm Hammer', emoji: '⚡', rarity: 'Chroma', sellValue: 1900, lore: 'Crackles with thunder.' },
 
-  legionary: { id: 'legionary', name: 'Roman Legionary', emoji: '⚔️', rarity: 'Common', sellValue: 8, lore: 'Marches twenty miles a day in full armor.' },
-  gladiator: { id: 'gladiator', name: 'Arena Gladiator', emoji: '🏛️', rarity: 'Uncommon', sellValue: 15, lore: 'Champion of the Colosseum sands.' },
-  charioteer: { id: 'charioteer', name: 'Charioteer', emoji: '🐎', rarity: 'Rare', sellValue: 35, lore: 'Unmatched speed around the Circus Maximus.' },
-  senator: { id: 'senator', name: 'Roman Senator', emoji: '📜', rarity: 'Epic', sellValue: 80, lore: 'Commands the laws and decrees of the Republic.' },
-  centurion: { id: 'centurion', name: 'Iron Centurion', emoji: '🪖', rarity: 'Epic', sellValue: 95, lore: 'Leads eighty soldiers into any storm.' },
-  caesar: { id: 'caesar', name: 'Julius Caesar', emoji: '🌿', rarity: 'Legendary', sellValue: 300, lore: 'Came, saw, and conquered.' },
-  aquila: { id: 'aquila', name: 'Imperial Aquila', emoji: '🦅', rarity: 'Chroma', sellValue: 1000, lore: 'The sacred golden eagle standard of Rome.' },
+  legionary: { id: 'legionary', name: 'Roman Legionary', emoji: '⚔️', rarity: 'Common', sellValue: 8, lore: 'Marches in full armor.' },
+  gladiator: { id: 'gladiator', name: 'Arena Gladiator', emoji: '🏛️', rarity: 'Uncommon', sellValue: 15, lore: 'Colosseum champion.' },
+  charioteer: { id: 'charioteer', name: 'Charioteer', emoji: '🐎', rarity: 'Rare', sellValue: 35, lore: 'Circus Maximus racer.' },
+  senator: { id: 'senator', name: 'Roman Senator', emoji: '📜', rarity: 'Epic', sellValue: 80, lore: 'Commands Roman decrees.' },
+  centurion: { id: 'centurion', name: 'Iron Centurion', emoji: '🪖', rarity: 'Epic', sellValue: 95, lore: 'Leads eighty soldiers.' },
+  caesar: { id: 'caesar', name: 'Julius Caesar', emoji: '🌿', rarity: 'Legendary', sellValue: 300, lore: 'Came, saw, conquered.' },
+  aquila: { id: 'aquila', name: 'Imperial Aquila', emoji: '🦅', rarity: 'Chroma', sellValue: 1000, lore: 'Golden eagle of Rome.' },
 
-  scribe: { id: 'scribe', name: 'Temple Scribe', emoji: '🪶', rarity: 'Common', sellValue: 10, lore: 'Records royal decrees in sacred hieroglyphs.' },
-  mummy: { id: 'mummy', name: 'Tomb Mummy', emoji: '🏺', rarity: 'Uncommon', sellValue: 18, lore: 'Awakens when treasure hunters draw near.' },
-  sphinx: { id: 'sphinx', name: 'Great Sphinx', emoji: '🦁', rarity: 'Rare', sellValue: 40, lore: 'Guards the pyramids with ancient riddles.' },
-  anubis: { id: 'anubis', name: 'Jackal Anubis', emoji: '🐺', rarity: 'Epic', sellValue: 100, lore: 'Guardian of scales and ancient tombs.' },
-  pharaoh: { id: 'pharaoh', name: 'Pharaoh Khufu', emoji: '🔱', rarity: 'Legendary', sellValue: 320, lore: 'Builder of the Great Pyramid of Giza.' },
-  cleopatra: { id: 'cleopatra', name: 'Queen Cleopatra', emoji: '🐍', rarity: 'Legendary', sellValue: 400, lore: 'Master diplomat of the Nile.' },
-  scarab: { id: 'scarab', name: 'Sun Scarab', emoji: '🪲', rarity: 'Chroma', sellValue: 1200, lore: 'Carries the golden essence of Ra.' },
+  scribe: { id: 'scribe', name: 'Temple Scribe', emoji: '🪶', rarity: 'Common', sellValue: 10, lore: 'Writes sacred hieroglyphs.' },
+  mummy: { id: 'mummy', name: 'Tomb Mummy', emoji: '🏺', rarity: 'Uncommon', sellValue: 18, lore: 'Guards ancient tombs.' },
+  sphinx: { id: 'sphinx', name: 'Great Sphinx', emoji: '🦁', rarity: 'Rare', sellValue: 40, lore: 'Keeper of riddles.' },
+  anubis: { id: 'anubis', name: 'Jackal Anubis', emoji: '🐺', rarity: 'Epic', sellValue: 100, lore: 'Guardian of scales.' },
+  pharaoh: { id: 'pharaoh', name: 'Pharaoh Khufu', emoji: '🔱', rarity: 'Legendary', sellValue: 320, lore: 'Builder of Giza.' },
+  cleopatra: { id: 'cleopatra', name: 'Queen Cleopatra', emoji: '🐍', rarity: 'Legendary', sellValue: 400, lore: 'Ruler of the Nile.' },
+  scarab: { id: 'scarab', name: 'Sun Scarab', emoji: '🪲', rarity: 'Chroma', sellValue: 1200, lore: 'Essence of Ra.' },
 
-  hoplite: { id: 'hoplite', name: 'Spartan Hoplite', emoji: '🛡️', rarity: 'Common', sellValue: 10, lore: 'Never breaks formation in the phalanx.' },
-  minotaur: { id: 'minotaur', name: 'Labyrinth Minotaur', emoji: '🐂', rarity: 'Uncommon', sellValue: 20, lore: 'Guards the twisting halls of Crete.' },
-  pegasus: { id: 'pegasus', name: 'Winged Pegasus', emoji: '🪽', rarity: 'Rare', sellValue: 45, lore: 'Soars above Mount Olympus at dawn.' },
-  medusa: { id: 'medusa', name: 'Gorgon Medusa', emoji: '🐍', rarity: 'Epic', sellValue: 110, lore: 'One glance turns foolish heroes into stone.' },
-  athena: { id: 'athena', name: 'Goddess Athena', emoji: '🦉', rarity: 'Legendary', sellValue: 350, lore: 'Patron of wisdom and tactical victory.' },
-  zeus: { id: 'zeus', name: 'Lord Zeus', emoji: '⚡', rarity: 'Legendary', sellValue: 450, lore: 'Hurls thunderbolts from the highest peak.' },
-  golden_fleece: { id: 'golden_fleece', name: 'Golden Fleece', emoji: '🐑', rarity: 'Chroma', sellValue: 1300, lore: 'Prized relic sought by the Argonauts.' },
+  hoplite: { id: 'hoplite', name: 'Spartan Hoplite', emoji: '🛡️', rarity: 'Common', sellValue: 10, lore: 'Holds the phalanx.' },
+  minotaur: { id: 'minotaur', name: 'Labyrinth Minotaur', emoji: '🐂', rarity: 'Uncommon', sellValue: 20, lore: 'Guards Crete.' },
+  pegasus: { id: 'pegasus', name: 'Winged Pegasus', emoji: '🪽', rarity: 'Rare', sellValue: 45, lore: 'Soars above Olympus.' },
+  medusa: { id: 'medusa', name: 'Gorgon Medusa', emoji: '🐍', rarity: 'Epic', sellValue: 110, lore: 'Turns heroes to stone.' },
+  athena: { id: 'athena', name: 'Goddess Athena', emoji: '🦉', rarity: 'Legendary', sellValue: 350, lore: 'Goddess of wisdom.' },
+  zeus: { id: 'zeus', name: 'Lord Zeus', emoji: '⚡', rarity: 'Legendary', sellValue: 450, lore: 'King of Olympus.' },
+  golden_fleece: { id: 'golden_fleece', name: 'Golden Fleece', emoji: '🐑', rarity: 'Chroma', sellValue: 1300, lore: 'Relic of the Argonauts.' },
 
-  squire: { id: 'squire', name: 'Royal Squire', emoji: '🗡️', rarity: 'Common', sellValue: 14, lore: 'Polishes crowns and guards the throne room doors.' },
-  duke: { id: 'duke', name: 'Noble Duke', emoji: '🎩', rarity: 'Uncommon', sellValue: 26, lore: 'Collects taxes across three grand provinces.' },
-  shogun: { id: 'shogun', name: 'Iron Shogun', emoji: '⛩️', rarity: 'Rare', sellValue: 65, lore: 'Supreme military ruler of the eastern islands.' },
-  sultan: { id: 'sultan', name: 'Desert Sultan', emoji: '🕌', rarity: 'Rare', sellValue: 70, lore: 'Commands vast caravans of spice and silk.' },
-  maharaja: { id: 'maharaja', name: 'Grand Maharaja', emoji: '🐘', rarity: 'Epic', sellValue: 160, lore: 'Rides atop armored elephants draped in rubies.' },
-  high_king: { id: 'high_king', name: 'High King', emoji: '👑', rarity: 'Epic', sellValue: 185, lore: 'Crowned sovereign of the seven united realms.' },
-  emperor: { id: 'emperor', name: 'Grand Emperor', emoji: '🦁', rarity: 'Legendary', sellValue: 480, lore: 'Rules an empire stretching from sea to sea.' },
-  empress: { id: 'empress', name: 'Empress Aurelia', emoji: '💎', rarity: 'Legendary', sellValue: 600, lore: 'Outsmarts rival courts with sapphire grace.' },
-  sovereign_chroma: { id: 'sovereign_chroma', name: 'Eternal Sovereign', emoji: '🌟', rarity: 'Chroma', sellValue: 1800, lore: 'The radiant spirit of every ancient throne.' },
+  squire: { id: 'squire', name: 'Royal Squire', emoji: '🗡️', rarity: 'Common', sellValue: 14, lore: 'Guards the throne doors.' },
+  duke: { id: 'duke', name: 'Noble Duke', emoji: '🎩', rarity: 'Uncommon', sellValue: 26, lore: 'Rules three provinces.' },
+  shogun: { id: 'shogun', name: 'Iron Shogun', emoji: '⛩️', rarity: 'Rare', sellValue: 65, lore: 'Eastern warlord.' },
+  sultan: { id: 'sultan', name: 'Desert Sultan', emoji: '🕌', rarity: 'Rare', sellValue: 70, lore: 'Commands silk caravans.' },
+  maharaja: { id: 'maharaja', name: 'Grand Maharaja', emoji: '🐘', rarity: 'Epic', sellValue: 160, lore: 'Rides armored elephants.' },
+  high_king: { id: 'high_king', name: 'High King', emoji: '👑', rarity: 'Epic', sellValue: 185, lore: 'Sovereign of seven realms.' },
+  emperor: { id: 'emperor', name: 'Grand Emperor', emoji: '🦁', rarity: 'Legendary', sellValue: 480, lore: 'Rules from sea to sea.' },
+  empress: { id: 'empress', name: 'Empress Aurelia', emoji: '💎', rarity: 'Legendary', sellValue: 600, lore: 'Sapphire grace.' },
+  sovereign_chroma: { id: 'sovereign_chroma', name: 'Eternal Sovereign', emoji: '🌟', rarity: 'Chroma', sellValue: 1800, lore: 'Spirit of every throne.' },
 
-  goblin: { id: 'goblin', name: 'Cave Goblin', emoji: '👺', rarity: 'Common', sellValue: 15, lore: 'Hoards shiny coins beneath mountain bridges.' },
-  unicorn: { id: 'unicorn', name: 'Sacred Unicorn', emoji: '🦄', rarity: 'Uncommon', sellValue: 28, lore: 'Roams only the purest enchanted forests.' },
-  wizard: { id: 'wizard', name: 'Archmage Merlin', emoji: '🧙', rarity: 'Rare', sellValue: 75, lore: 'Keeps ancient starlight bottled in his tower.' },
-  paladin: { id: 'paladin', name: 'Holy Paladin', emoji: '⚡', rarity: 'Epic', sellValue: 170, lore: 'Strikes down darkness with thunderous zeal.' },
-  dragon: { id: 'dragon', name: 'Crimson Dragon', emoji: '🐉', rarity: 'Legendary', sellValue: 500, lore: 'Slumbers atop mountains of ancient gold.' },
-  phoenix: { id: 'phoenix', name: 'Solar Phoenix', emoji: '🔥', rarity: 'Legendary', sellValue: 650, lore: 'Reborn from embers every century.' },
-  celestial_wyrm: { id: 'celestial_wyrm', name: 'Celestial Wyrm', emoji: '🌌', rarity: 'Chroma', sellValue: 2000, lore: 'Woven from constellations above medieval skies.' },
+  goblin: { id: 'goblin', name: 'Cave Goblin', emoji: '👺', rarity: 'Common', sellValue: 15, lore: 'Hoards shiny coins.' },
+  unicorn: { id: 'unicorn', name: 'Sacred Unicorn', emoji: '🦄', rarity: 'Uncommon', sellValue: 28, lore: 'Pure forest spirit.' },
+  wizard: { id: 'wizard', name: 'Archmage Merlin', emoji: '🧙', rarity: 'Rare', sellValue: 75, lore: 'Bottles starlight.' },
+  paladin: { id: 'paladin', name: 'Holy Paladin', emoji: '⚡', rarity: 'Epic', sellValue: 170, lore: 'Thunderous zeal.' },
+  dragon: { id: 'dragon', name: 'Crimson Dragon', emoji: '🐉', rarity: 'Legendary', sellValue: 500, lore: 'Sleeps on gold.' },
+  phoenix: { id: 'phoenix', name: 'Solar Phoenix', emoji: '🔥', rarity: 'Legendary', sellValue: 650, lore: 'Reborn from embers.' },
+  celestial_wyrm: { id: 'celestial_wyrm', name: 'Celestial Wyrm', emoji: '🌌', rarity: 'Chroma', sellValue: 2000, lore: 'Woven from stars.' },
 
-  twilight_templar: { id: 'twilight_templar', name: 'Twilight Templar', emoji: '🌑', rarity: 'Mystical', sellValue: 4500, lore: 'Crafted only inside the Twilight Bazaar.' },
-  obsidian_pharaoh: { id: 'obsidian_pharaoh', name: 'Obsidian Pharaoh', emoji: '💠', rarity: 'Mystical', sellValue: 5500, lore: 'Ruler of the midnight sands.' },
-  chrono_owl: { id: 'chrono_owl', name: 'Oracle of Delphi', emoji: '🦉', rarity: 'Mystical', sellValue: 6500, lore: 'Sees every era from bronze to iron.' },
-  astral_maharaja: { id: 'astral_maharaja', name: 'Astral Maharaja', emoji: '🪷', rarity: 'Mystical', sellValue: 8000, lore: 'Ascended monarch of the celestial court.' }
+  twilight_templar: { id: 'twilight_templar', name: 'Twilight Templar', emoji: '🌑', rarity: 'Mystical', sellValue: 4500, lore: 'Forged in the Twilight Bazaar.' },
+  obsidian_pharaoh: { id: 'obsidian_pharaoh', name: 'Obsidian Pharaoh', emoji: '💠', rarity: 'Mystical', sellValue: 5500, lore: 'Ruler of midnight sands.' },
+  chrono_owl: { id: 'chrono_owl', name: 'Oracle of Delphi', emoji: '🦉', rarity: 'Mystical', sellValue: 6500, lore: 'Sees every era.' },
+  astral_maharaja: { id: 'astral_maharaja', name: 'Astral Maharaja', emoji: '🪷', rarity: 'Mystical', sellValue: 8000, lore: 'Celestial monarch.' }
 };
 
 const PACKS = [
@@ -170,7 +170,6 @@ const QUESTIONS = [
   { q: 'What mythical creature has the body of a lion and the head of a human?', opts: ['Griffin', 'Minotaur', 'Sphinx', 'Chimera'], a: 2 }
 ];
 
-// 9x Bigger Archer PvP Arena (1920 x 960)
 const PVP_W = 1920, PVP_H = 960;
 const PVP_ROCKS = [
   { x: 360, y: 240, r: 34 }, { x: 360, y: 720, r: 34 },
@@ -198,20 +197,16 @@ function isStaff(userKey, user) { return userKey === OWNER_KEY || (user.badges |
 
 function createInitialDB() {
   return {
-    secret: crypto.randomBytes(32).toString('hex'),
-    nextListingId: 1,
-    users: {}, bazaar: [], trades: [],
+    secret: crypto.randomBytes(32).toString('hex'), nextListingId: 1, users: {}, bazaar: [], trades: [],
     news: [{ id: 'N_init', title: 'Welcome to Medivalet!', body: 'Explore the 9x bigger Archer PvP arena, Snowflake Catch, and the new Mousrees badge!', author: 'Parota12', ts: Date.now() }],
     chat: [{ id: 'sys-init', type: 'system', text: '🏰 Welcome to Medivalet! Check out the 9x larger Archer PvP arena and News in your Profile!', ts: Date.now() }]
   };
 }
 
-let db = createInitialDB();
-let pool = null;
-
+let db = createInitialDB(), pool = null;
 if (DATABASE_URL) {
   pool = new Pool({ connectionString: DATABASE_URL, ssl: { rejectUnauthorized: false } });
-  pool.on('error', err => console.error('PG pool error:', err.message));
+  pool.on('error', err => console.error('PG error:', err.message));
 }
 
 async function initDB() {
@@ -224,10 +219,8 @@ async function initDB() {
   } else if (fs.existsSync(DB_PATH)) {
     try { db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8')); } catch { db = createInitialDB(); }
   }
-  if (!Array.isArray(db.chat)) db.chat = [];
-  if (!Array.isArray(db.bazaar)) db.bazaar = [];
-  if (!Array.isArray(db.trades)) db.trades = [];
-  if (!Array.isArray(db.news)) db.news = [];
+  if (!Array.isArray(db.chat)) db.chat = []; if (!Array.isArray(db.bazaar)) db.bazaar = [];
+  if (!Array.isArray(db.trades)) db.trades = []; if (!Array.isArray(db.news)) db.news = [];
   if (!db.users) db.users = {};
   for (const [k, u] of Object.entries(db.users)) ensureUserFields(k, u);
 }
@@ -302,14 +295,14 @@ function sanitizeUser(u) {
 }
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/app.js', (req, res) => res.sendFile(path.join(__dirname, 'app.js')));
 app.get('/api/config', (req, res) => res.json({ rarities: RARITIES, badges: BADGES, medivals: MEDIVALS, packs: PACKS, twilightTrades: TWILIGHT_TRADES, hourlyCooldownMs: 3600 * 1000, pvpW: PVP_W, pvpH: PVP_H, pvpRocks: PVP_ROCKS }));
 
-// News Routes (Owner posts, everyone reads)
 app.get('/api/news', (req, res) => res.json({ news: (db.news || []).slice().reverse() }));
 app.post('/api/news', requireAuth, (req, res) => {
   if (req.userKey !== OWNER_KEY) return res.status(403).json({ error: 'Only Owner Parota12 can post News!' });
   const title = String(req.body.title || '').trim().slice(0, 80), body = String(req.body.body || '').trim().slice(0, 500);
-  if (!title || !body) return res.status(400).json({ error: 'Title and message are required.' });
+  if (!title || !body) return res.status(400).json({ error: 'Title and message required.' });
   db.news.push({ id: 'N_' + crypto.randomBytes(4).toString('hex'), title, body, author: req.user.username, ts: Date.now() });
   if (db.news.length > 30) db.news = db.news.slice(-30);
   saveDB(); broadcastSystemChat(`📰 Owner ${req.user.username} posted News: ${title}`);
